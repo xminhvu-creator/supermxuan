@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SUPER MXUAN - Giải Cứu Hoàng Tử</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            background: #0c0c10;
+            color: #ffffff;
+            font-family: 'Press Start 2P', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .arcade-shell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 820px;
+            gap: 10px;
+        }
+
+        /* Khung màn hình TV NES */
+        .nes-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 256 / 224;
+            max-height: 76vh;
+            background: #000;
+            border: 4px solid #3a3a4a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 3px #181822,
+                0 14px 40px rgba(0, 0, 0, 0.85);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* Thanh công cụ nhỏ bên ngoài màn hình */
+        .toolbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: clamp(8px, 1.5vw, 10px);
+            color: #b8b8d0;
+        }
+
+        .toolbar-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .retro-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(8px, 1.5vw, 10px);
+            padding: 8px 12px;
+            border: 2px solid #ffffff;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #ffffff;
+            background: #222230;
+            box-shadow: 0 3px 0 #000;
+            transition: transform 0.08s;
+        }
+
+        .retro-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #000;
+        }
+
+        .retro-btn.active {
+            background: #c84c0c;
+        }
+
+        .retro-btn.muted {
+            background: #6b1d2e;
+            border-color: #ff8fa3;
+        }
+
+        /* Nút bấm màn hình Overlay (Title / Game Over / Victory) */
+        .overlay-action {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 11%;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .overlay-action.hidden {
+            display: none;
+        }
+
+        .start-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(10px, 2vw, 14px);
+            padding: 12px 24px;
+            color: #ffffff;
+            background: #c84c0c;
+            border: 3px solid #fc9838;
+            box-shadow: 0 5px 0 #000, inset 0 2px 0 #ffb36b;
+            cursor: pointer;
+            letter-spacing: 1px;
+            animation: blinkGlow 1.1s infinite alternate;
+        }
+
+        .start-btn:hover {
+            background: #e05a14;
+        }
+
+        .start-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #000;
+        }
+
+        @keyframes blinkGlow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.18); }
+        }
+
+        /* Nút điều khiển cảm ứng cho mobile */
+        .touch-controls {
+            width: 100%;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 2px 0;
+        }
+
+        .touch-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .touch-btn {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 3px solid rgba(255, 255, 255, 0.72);
+            color: #fff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 0 #000;
+        }
+
+        .touch-btn.pressed {
+            background: rgba(252, 152, 56, 0.85);
+            color: #000;
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #000;
+        }
+
+        .touch-btn.jump {
+            width: 68px;
+            height: 68px;
+            background: rgba(200, 76, 12, 0.6);
+            font-size: 11px;
+        }
+
+        .key-hint {
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 780px), (hover: none) and (pointer: coarse) {
+            .touch-controls {
+                display: flex;
+            }
+            .key-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="arcade-shell">
+        <div class="nes-frame">
+            <canvas id="gameCanvas" width="256" height="224"></canvas>
+            <div id="overlayAction" class="overlay-action">
+                <button id="mainActionBtn" class="start-btn">PLAY</button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="key-hint">
+                [←/→ hoặc A/D] Di chuyển · [Space/W/↑/Z] Nhảy · [Shift] Chạy nhanh
+            </div>
+            <div class="toolbar-btns">
+                <button id="muteBtn" class="retro-btn">🔊 ÂM THANH: BẬT</button>
+                <button id="restartBtn" class="retro-btn">↺ CHƠI LẠI</button>
+            </div>
+        </div>
+
+        <div class="touch-controls">
+            <div class="touch-group">
+                <button id="tLeft" class="touch-btn" aria-label="Trái">←</button>
+                <button id="tRight" class="touch-btn" aria-label="Phải">→</button>
+            </div>
+            <div class="touch-group">
+                <button id="tJump" class="touch-btn jump" aria-label="Nhảy">NHẢY</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. HỆ THỐNG ÂM THANH CHIPTUNE NES (WEB AUDIO API)
+        // =========================================================================
+        const AudioNES = {
+            ctx: null,
+            muted: false,
+            init() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+            tone(freq, dur, type = 'square', endFreq = null, vol = 0.08, delay = 0) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (endFreq !== null) {
+                        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+                    }
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur);
+                } catch (e) {}
+            },
+            jump() {
+                this.tone(240, 0.14, 'square', 680, 0.07);
+            },
+            coin() {
+                this.tone(988, 0.07, 'square', null, 0.08, 0);
+                this.tone(1319, 0.22, 'square', null, 0.08, 0.07);
+            },
+            bump() {
+                this.tone(140, 0.08, 'triangle', 60, 0.14);
+            },
+            brick() {
+                this.tone(180, 0.09, 'sawtooth', 50, 0.12);
+            },
+            stomp() {
+                this.tone(260, 0.09, 'square', 90, 0.11);
+            },
+            die() {
+                const notes = [494, 440, 392, 330, 262, 196];
+                notes.forEach((n, i) => this.tone(n, 0.14, 'square', n * 0.9, 0.09, i * 0.11));
+            },
+            flagpole() {
+                const notes = [523, 659, 784, 1047, 784, 1047];
+                notes.forEach((n, i) => this.tone(n, 0.14, 'square', null, 0.09, i * 0.095));
+            },
+            victory() {
+                const melody = [
+                    [523, 0.12], [659, 0.12], [784, 0.12], [1047, 0.24],
+                    [784, 0.12], [1047, 0.42]
+                ];
+                let t = 0;
+                melody.forEach(([f, d]) => {
+                    this.tone(f, d, 'square', null, 0.09, t);
+                    this.tone(f / 2, d, 'triangle', null, 0.07, t);
+                    t += d + 0.03;
+                });
+            }
+        };
+
+        // =========================================================================
+        // 2. CẤU HÌNH CANVAS NES CHUẨN (256 x 224)
+        // =========================================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+
+        const W = 256;
+        const H = 224;
+        const T = 16; // 1 tile NES = 16x16 pixel
+        const GROUND_ROW = 12; // Hàng đất bắt đầu từ y = 192 (12 * 16)
+
+        const overlayAction = document.getElementById('overlayAction');
+        const mainActionBtn = document.getElementById('mainActionBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // =========================================================================
+        // 3. TRẠNG THÁI GAME & INPUT
+        // =========================================================================
+        let state = 'title'; // 'title' | 'playing' | 'flagpole' | 'worldintro' | 'gameover' | 'victory'
+        let levelIdx = 0;
+        let score = 0;
+        let coins = 0;
+        let lives = 3;
+        let timeLeft = 400;
+        let timeAccum = 0;
+        let camX = 0;
+        let animT = 0;
+        let worldIntroTimer = 0;
+        let flagAnimTimer = 0;
+
+        const keys = {
+            left: false,
+            right: false,
+            jump: false,
+            jumpJustPressed: false,
+            run: false
+        };
+
+        // Nhân vật Nữ sinh
+        const player = {
+            x: 36, y: 160, w: 12, h: 16,
+            vx: 0, vy: 0,
+            grounded: false,
+            facing: 1,
+            coyote: 0,
+            walkTick: 0,
+            onFlag: false,
+            invuln: 0
+        };
+
+        // Quái vật BÀI KIỂM TRA (0Đ) rượt đuổi
+        const monster = {
+            x: -50, y: 86, w: 38, h: 48,
+            baseSpeed: 28,
+            alive: true,
+            mouthTick: 0
+        };
+
+        // Dữ liệu màn chơi hiện tại
+        let currentWorld = null;
+        let tiles = [];      // {x,y,w,h,type,used,bumpY,broken}
+        let coinList = [];   // {x,y,got}
+        let enemies = [];    // {x,y,w,h,vx,alive,squishT}
+        let piranhas = [];   // {x,y,baseY,h,phase}
+        let firebars = [];   // {cx,cy,angle,speed,len}
+        let bullets = [];    // {x,y,vx,alive}
+        let particles = [];
+        let popups = [];
+        let hearts = [];
+        let flagpole = null;
+        let castle = null;
+        let prince = null;
+        let levelWidth = 0;
+        let bulletTimer = 0;
+
+        // =========================================================================
+        // 4. THIẾT KẾ 3 THẾ GIỚI: 1-1 (OVERWORLD), 1-2 (UNDERGROUND), 8-4 (CASTLE)
+        // =========================================================================
+        function buildLevel(idx) {
+            tiles = [];
+            coinList = [];
+            enemies = [];
+            piranhas = [];
+            firebars = [];
+            bullets = [];
+            particles = [];
+            popups = [];
+            hearts = [];
+            flagpole = null;
+            castle = null;
+            prince = null;
+            bulletTimer = 2.0;
+
+            const addTile = (col, row, type, extra = {}) => {
+                tiles.push({
+                    x: col * T, y: row * T, w: T, h: T,
+                    type, used: false, bumpY: 0, broken: false, ...extra
+                });
+            };
+            const addGroundRange = (cStart, cEnd, type) => {
+                for (let c = cStart; c <= cEnd; c++) {
+                    addTile(c, 12, type);
+                    addTile(c, 13, type);
+                }
+            };
+            const addPipe = (col, heightTiles, hasPiranha = false) => {
+                const topRow = 12 - heightTiles;
+                tiles.push({
+                    x: col * T, y: topRow * T, w: T * 2, h: heightTiles * T,
+                    type: 'pipe', heightTiles, used: false, bumpY: 0, broken: false
+                });
+                if (hasPiranha) {
+                    piranhas.push({
+                        x: col * T + 8,
+                        baseY: topRow * T,
+                        y: topRow * T,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            };
+            const addStair = (startCol, height, dir = 1) => {
+                for (let i = 0; i < height; i++) {
+                    const col = dir === 1 ? startCol + i : startCol + (height - 1 - i);
+                    for (let r = 12 - (i + 1); r < 12; r++) {
+                        addTile(col, r, 'stair');
+                    }
+                }
+            };
+            const addEnemy = (col, row = 11) => {
+                enemies.push({
+                    x: col * T, y: row * T, w: 14, h: 14,
+                    vx: -26 - idx * 8, alive: true, squishT: 0
+                });
+            };
+            const addCoinRow = (cStart, cEnd, row) => {
+                for (let c = cStart; c <= cEnd; c++) {
+                    coinList.push({ x: c * T + 4, y: row * T + 2, got: false });
+                }
+            };
+
+            if (idx === 0) {
+                // ---------------- WORLD 1-1: OVERWORLD ----------------
+                currentWorld = { name: '1-1', theme: 'overworld', time: 399 };
+                levelWidth = 96 * T;
+
+                addGroundRange(0, 29, 'ground_ow');
+                addGroundRange(32, 54, 'ground_ow');
+                addGroundRange(57, 95, 'ground_ow');
+
+                // Khối gạch và ? đầu màn (giống video)
+                addTile(11, 8, 'question');
+                addTile(15, 8, 'brick_ow');
+                addTile(16, 8, 'question');
+                addTile(17, 8, 'brick_ow');
+                addTile(18, 8, 'question');
+                addTile(19, 8, 'brick_ow');
+                addTile(17, 4, 'question');
+
+                addPipe(23, 2, false);
+                addPipe(35, 2, true);
+                addPipe(44, 2.5, true);
+
+                addEnemy(17, 11);
+                addEnemy(28, 11);
+                addEnemy(40, 11);
+                addEnemy(41.5, 11);
+
+                addTile(50, 8, 'brick_ow');
+                addTile(51, 8, 'question');
+                addTile(52, 8, 'brick_ow');
+                addCoinRow(59, 63, 7);
+
+                addTile(60, 8, 'brick_ow');
+                addTile(61, 8, 'brick_ow');
+                addTile(62, 8, 'question');
+
+                addEnemy(61, 11);
+                addEnemy(66, 11);
+
+                // Cầu thang lên cột cờ
+                addStair(70, 6, 1);
+                flagpole = { x: 80 * T, y: 3 * T, bottomY: 11 * T, flagY: 3 * T + 6, reached: false };
+                addTile(80, 11, 'stair');
+                castle = { x: 85 * T, y: 7 * T, theme: 'overworld' };
+
+                monster.baseSpeed = 30;
+            } else if (idx === 1) {
+                // ---------------- WORLD 1-2: UNDERGROUND ----------------
+                currentWorld = { name: '1-2', theme: 'underground', time: 399 };
+                levelWidth = 96 * T;
+
+                // Trần gạch xanh ngọc
+                for (let c = 0; c < 96; c++) {
+                    if (c < 78) addTile(c, 2, 'brick_ug');
+                }
+                addGroundRange(0, 27, 'ground_ug');
+                addGroundRange(30, 50, 'ground_ug');
+                addGroundRange(53, 95, 'ground_ug');
+
+                // Hàng xu vàng trên bệ gạch (như video 1-2)
+                for (let c = 9; c <= 14; c++) addTile(c, 9, 'brick_ug');
+                addCoinRow(9, 14, 7);
+                addCoinRow(9, 14, 5);
+
+                addTile(18, 8, 'question');
+                addTile(19, 8, 'question');
+                addTile(20, 8, 'question');
+                addTile(21, 8, 'question');
+
+                addEnemy(22, 11);
+                addEnemy(24, 11);
+
+                addPipe(32, 2, true);
+                addPipe(40, 2, false);
+                addCoinRow(35, 38, 6);
+
+                addStair(45, 4, 1);
+                addEnemy(43, 11);
+
+                for (let c = 56; c <= 62; c++) addTile(c, 8, 'brick_ug');
+                addCoinRow(56, 62, 6);
+                addEnemy(59, 11);
+                addEnemy(64, 11);
+
+                addPipe(68, 2, true);
+                addStair(72, 5, 1);
+
+                flagpole = { x: 82 * T, y: 3 * T, bottomY: 11 * T, flagY: 3 * T + 6, reached: false };
+                addTile(82, 11, 'stair');
+                castle = { x: 87 * T, y: 7 * T, theme: 'overworld' };
+
+                monster.baseSpeed = 36;
+            } else {
+                // ---------------- WORLD 8-4: CASTLE RESCUE ----------------
+                currentWorld = { name: '8-4', theme: 'castle', time: 399 };
+                levelWidth = 92 * T;
+
+                // Trần đá xám lâu đài
+                for (let c = 0; c < 92; c++) {
+                    addTile(c, 2, 'brick_castle');
+                }
+                addGroundRange(0, 14, 'ground_castle');
+                // Hố dung nham
+                addGroundRange(18, 29, 'ground_castle');
+                addGroundRange(33, 47, 'ground_castle');
+                addGroundRange(51, 66, 'ground_castle');
+                addGroundRange(69, 91, 'ground_castle');
+
+                // Bệ nhảy qua dung nham
+                addTile(15, 10, 'brick_castle');
+                addTile(16, 10, 'brick_castle');
+
+                addTile(22, 8, 'brick_castle');
+                addTile(23, 8, 'question');
+                addTile(24, 8, 'brick_castle');
+
+                // Thanh lửa xoay kiểu Bowser Castle
+                firebars.push({ cx: 26 * T + 8, cy: 10 * T + 8, angle: 0, speed: 2.2, len: 5 });
+                firebars.push({ cx: 42 * T + 8, cy: 9 * T + 8, angle: 1.5, speed: -2.5, len: 5 });
+                firebars.push({ cx: 59 * T + 8, cy: 9 * T + 8, angle: 0.5, speed: 2.7, len: 6 });
+
+                addPipe(35, 2, true);
+                addTile(49, 10, 'brick_castle');
+                addTile(50, 10, 'brick_castle');
+
+                addEnemy(38, 11);
+                addEnemy(55, 11);
+                addEnemy(62, 11);
+
+                addTile(67, 10, 'brick_castle');
+                addTile(68, 10, 'brick_castle');
+
+                // Phòng giải cứu Hoàng tử (cuối màn 8-4)
+                for (let r = 3; r <= 7; r++) {
+                    addTile(72, r, 'brick_castle');
+                }
+                prince = { x: 84 * T, y: 12 * T - 20, w: 12, h: 20 };
+
+                monster.baseSpeed = 41;
+            }
+
+            timeLeft = currentWorld.time;
+            timeAccum = 0;
+            camX = 0;
+
+            player.x = 34;
+            player.y = 12 * T - player.h;
+            player.vx = 0;
+            player.vy = 0;
+            player.grounded = true;
+            player.facing = 1;
+            player.onFlag = false;
+            player.invuln = 0.6;
+
+            monster.x = -56;
+            monster.y = 84;
+            monster.alive = true;
+        }
+
+        // =========================================================================
+        // 5. VẼ SPRITE PIXEL: NỮ SINH, QUÁI KIỂM TRA 0Đ, HOÀNG TỬ
+        // =========================================================================
+        function drawSchoolgirl(x, y, facing, statePose) {
+            ctx.save();
+            const ix = Math.round(x);
+            const iy = Math.round(y);
+            ctx.translate(ix + 6, iy);
+            ctx.scale(facing, 1);
+
+            // Tóc bob ngắn nâu đen có mái
+            ctx.fillStyle = '#241410';
+            ctx.fillRect(-5, 0, 10, 5);
+            ctx.fillRect(-6, 2, 12, 4);
+            ctx.fillRect(-6, 5, 2, 4);
+            ctx.fillRect(4, 5, 2, 3);
+
+            // Khuôn mặt sáng
+            ctx.fillStyle = '#ffdfc4';
+            ctx.fillRect(-4, 3, 8, 5);
+            // Hai mắt đen dễ thương kèm đốm sáng trắng
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(-3, 4, 2, 2);
+            ctx.fillRect(1, 4, 2, 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-3, 4, 1, 1);
+            ctx.fillRect(1, 4, 1, 1);
+            // Hai má hồng nhẹ
+            ctx.fillStyle = '#ff9bb3';
+            ctx.fillRect(-4, 6, 2, 1);
+            ctx.fillRect(2, 6, 2, 1);
+
+            // Áo sơ mi trắng cổ tròn tay ngắn
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-4, 8, 8, 4);
+            ctx.fillRect(-5, 8, 2, 3);
+            ctx.fillRect(3, 8, 2, 3);
+
+            // Nơ đen trên ngực áo
+            ctx.fillStyle = '#18181c';
+            ctx.fillRect(-1, 8, 3, 2);
+            ctx.fillRect(-2, 10, 1, 2);
+            ctx.fillRect(2, 10, 1, 2);
+
+            // Váy xếp ly đen
+            ctx.fillStyle = '#1c1c24';
+            ctx.fillRect(-5, 11, 10, 3);
+            ctx.fillStyle = '#363644';
+            ctx.fillRect(-2, 11, 1, 3);
+            ctx.fillRect(2, 11, 1, 3);
+
+            // Chân & giày
+            ctx.fillStyle = '#ffdfc4';
+            if (statePose === 'jump') {
+                ctx.fillRect(-4, 14, 2, 2);
+                ctx.fillRect(2, 13, 2, 2);
+            } else if (statePose === 'run1') {
+                ctx.fillRect(-5, 14, 2, 2);
+                ctx.fillRect(2, 14, 2, 2);
+            } else if (statePose === 'run2') {
+                ctx.fillRect(-2, 14, 2, 2);
+                ctx.fillRect(0, 14, 2, 2);
+            } else {
+                ctx.fillRect(-3, 14, 2, 2);
+                ctx.fillRect(1, 14, 2, 2);
+            }
+
+            ctx.restore();
+        }
+
+        function drawPrince(x, y) {
+            const ix = Math.round(x);
+            const iy = Math.round(y);
+            ctx.save();
+            ctx.translate(ix, iy);
+
+            // Vương miện vàng nhỏ trên đầu
+            ctx.fillStyle = '#ffd700';
+            ctx.fillRect(2, 0, 8, 2);
+            ctx.fillRect(2, -2, 2, 2);
+            ctx.fillRect(5, -3, 2, 3);
+            ctx.fillRect(8, -2, 2, 2);
+            ctx.fillStyle = '#ff4444';
+            ctx.fillRect(5, 0, 2, 1);
+
+            // Tóc đen hơi rối
+            ctx.fillStyle = '#15151a';
+            ctx.fillRect(1, 2, 10, 4);
+            ctx.fillRect(0, 3, 2, 3);
+            ctx.fillRect(10, 2, 2, 3);
+
+            // Khuôn mặt
+            ctx.fillStyle = '#f5cfa8';
+            ctx.fillRect(2, 4, 8, 5);
+            ctx.fillStyle = '#111';
+            ctx.fillRect(3, 6, 2, 1);
+            ctx.fillRect(7, 6, 2, 1);
+            ctx.fillStyle = '#c47b60';
+            ctx.fillRect(5, 8, 2, 1);
+
+            // Áo thun trắng oversized + chữ ký nhỏ ngực trái
+            ctx.fillStyle = '#f8f8f8';
+            ctx.fillRect(0, 9, 12, 6);
+            ctx.fillRect(-1, 9, 2, 4);
+            ctx.fillRect(11, 9, 2, 4);
+            // Chữ ký nhỏ ngực trái
+            ctx.fillStyle = '#2c2c38';
+            ctx.fillRect(7, 11, 3, 1);
+
+            // Quần cargo màu be/khaki sáng
+            ctx.fillStyle = '#c8bfa6';
+            ctx.fillRect(1, 15, 4, 5);
+            ctx.fillRect(7, 15, 4, 5);
+            ctx.fillStyle = '#a89e85';
+            ctx.fillRect(1, 17, 2, 1);
+            ctx.fillRect(9, 17, 2, 1);
+
+            ctx.restore();
+        }
+
+        function drawExamMonster(x, y) {
+            if (!monster.alive) return;
+            const ix = Math.round(x);
+            const iy = Math.round(y + Math.sin(animT * 6) * 4);
+
+            // Hào quang đỏ hù dọa
+            ctx.fillStyle = 'rgba(255, 0, 40, 0.22)';
+            ctx.fillRect(ix - 3, iy - 3, monster.w + 6, monster.h + 6);
+
+            // Tay quái vật vẫy vẫy
+            const armWave = Math.sin(animT * 10) * 3;
+            ctx.fillStyle = '#d90429';
+            ctx.fillRect(ix + monster.w - 2, iy + 18 + armWave, 8, 4);
+            ctx.fillRect(ix + monster.w + 4, iy + 15 + armWave, 3, 6);
+
+            // Thân giấy kiểm tra trắng ngà
+            ctx.fillStyle = '#f7f3e8';
+            ctx.fillRect(ix, iy, monster.w, monster.h - 4);
+            ctx.strokeStyle = '#222222';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(ix + 0.5, iy + 0.5, monster.w - 1, monster.h - 5);
+
+            // Đuôi rách răng cưa phía dưới
+            ctx.fillStyle = '#f7f3e8';
+            for (let i = 0; i < 6; i++) {
+                ctx.fillRect(ix + i * 6 + 1, iy + monster.h - 4, 4, (i % 2 === 0 ? 4 : 2));
+            }
+
+            // Dòng kẻ ô li trên giấy
+            ctx.fillStyle = '#b9c9e8';
+            for (let ly = 12; ly < monster.h - 6; ly += 6) {
+                ctx.fillRect(ix + 3, iy + ly, monster.w - 6, 1);
+            }
+            // Lề đỏ dọc
+            ctx.fillStyle = '#ef7a85';
+            ctx.fillRect(ix + 7, iy + 2, 1, monster.h - 8);
+
+            // Chữ đỏ "KIỂM TRA"
+            ctx.fillStyle = '#d90429';
+            ctx.font = '5px "Press Start 2P", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('KIỂM', ix + monster.w / 2 + 1, iy + 9);
+            ctx.fillText('TRA', ix + monster.w / 2 + 1, iy + 15);
+
+            // Mắt đỏ giận dữ
+            ctx.fillStyle = '#ff002b';
+            ctx.fillRect(ix + 9, iy + 18, 7, 5);
+            ctx.fillRect(ix + 23, iy + 18, 7, 5);
+            ctx.fillStyle = '#ffff00';
+            ctx.fillRect(ix + 13, iy + 20, 2, 2);
+            ctx.fillRect(ix + 27, iy + 20, 2, 2);
+
+            // Miệng răng nhọn
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(ix + 9, iy + 26, 20, 7);
+            ctx.fillStyle = '#ffffff';
+            const bite = Math.sin(animT * 12) > 0 ? 1 : 0;
+            for (let tx = 0; tx < 4; tx++) {
+                ctx.fillRect(ix + 10 + tx * 5, iy + 26, 2, 2 + bite);
+                ctx.fillRect(ix + 12 + tx * 5, iy + 31 - bite, 2, 2 + bite);
+            }
+
+            // Điểm 0Đ khổng lồ màu đỏ
+            ctx.fillStyle = '#d90429';
+            ctx.font = 'bold 10px "Press Start 2P", monospace';
+            ctx.fillText('0Đ', ix + monster.w / 2 + 1, iy + 43);
+        }
+
+        // =========================================================================
+        // 6. VẼ TILE, MÔI TRƯỜNG & HUD CHUẨN NES
+        // =========================================================================
+        function drawBackground() {
+            const theme = currentWorld ? currentWorld.theme : 'overworld';
+            if (theme === 'overworld') {
+                ctx.fillStyle = '#6b88ff';
+                ctx.fillRect(0, 0, W, H);
+
+                // Đồi xanh & bụi cỏ NES
+                const hillOff = (camX * 0.5) % 256;
+                for (let i = -1; i < 3; i++) {
+                    const hx = i * 256 - hillOff;
+                    drawHill(hx + 16, 192, 48, 32);
+                    drawBush(hx + 138, 192, 3);
+                }
+
+                // Mây trắng pixel
+                const cloudOff = (camX * 0.3) % 256;
+                for (let i = -1; i < 3; i++) {
+                    const cx = i * 256 - cloudOff;
+                    drawCloud(cx + 42, 62);
+                    drawCloud(cx + 166, 48);
+                }
+            } else {
+                // Underground & Castle: nền đen tuyền
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, W, H);
+            }
+        }
+
+        function drawHill(x, baseY, w, h) {
+            ctx.fillStyle = '#00a800';
+            ctx.beginPath();
+            ctx.moveTo(x, baseY);
+            ctx.quadraticCurveTo(x + w / 2, baseY - h * 1.4, x + w, baseY);
+            ctx.fill();
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(x + w / 2 - 4, baseY - 12, 2, 4);
+            ctx.fillRect(x + w / 2 + 2, baseY - 10, 2, 4);
+        }
+
+        function drawBush(x, baseY, count) {
+            ctx.fillStyle = '#00a800';
+            for (let i = 0; i < count; i++) {
+                ctx.beginPath();
+                ctx.arc(x + i * 12, baseY - 4, 8, Math.PI, 0);
+                ctx.fill();
+            }
+            ctx.fillStyle = '#80d010';
+            ctx.fillRect(x + 2, baseY - 8, 3, 2);
+            ctx.fillRect(x + 16, baseY - 10, 3, 2);
+        }
+
+        function drawCloud(x, y) {
+            ctx.fillStyle = '#fcfcfc';
+            ctx.fillRect(x, y + 6, 28, 8);
+            ctx.fillRect(x + 6, y, 16, 8);
+            ctx.fillStyle = '#88b4ff';
+            ctx.fillRect(x + 2, y + 13, 24, 2);
+        }
+
+        function drawTiles() {
+            for (const b of tiles) {
+                if (b.broken) continue;
+                const sx = Math.round(b.x - camX);
+                const sy = Math.round(b.y + b.bumpY);
+                if (sx + b.w < -16 || sx > W + 16) continue;
+
+                if (b.type === 'ground_ow') {
+                    ctx.fillStyle = '#c84c0c';
+                    ctx.fillRect(sx, sy, T, T);
+                    ctx.fillStyle = '#fcbcb0';
+                    ctx.fillRect(sx, sy, T, 1);
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(sx, sy + 7, T, 1);
+                    ctx.fillRect(sx + 7, sy, 1, 8);
+                    ctx.fillRect(sx + 15, sy + 8, 1, 8);
+                    ctx.fillRect(sx, sy + 15, T, 1);
+                } else if (b.type === 'brick_ow') {
+                    ctx.fillStyle = '#c84c0c';
+                    ctx.fillRect(sx, sy, T, T);
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(sx, sy + 4, T, 1);
+                    ctx.fillRect(sx, sy + 10, T, 1);
+                    ctx.fillRect(sx, sy + 15, T, 1);
+                    ctx.fillRect(sx + 7, sy, 1, 4);
+                    ctx.fillRect(sx + 3, sy + 4, 1, 6);
+                    ctx.fillRect(sx + 11, sy + 4, 1, 6);
+                    ctx.fillRect(sx + 7, sy + 10, 1, 5);
+                } else if (b.type === 'ground_ug' || b.type === 'brick_ug') {
+                    ctx.fillStyle = '#008088';
+                    ctx.fillRect(sx, sy, T, T);
+                    ctx.fillStyle = '#9cfcfc';
+                    ctx.fillRect(sx, sy, T, 1);
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(sx, sy + 7, T, 1);
+                    ctx.fillRect(sx + 7, sy, 1, 8);
+                    ctx.fillRect(sx + 15, sy + 8, 1, 8);
+                    ctx.fillRect(sx, sy + 15, T, 1);
+                } else if (b.type === 'ground_castle' || b.type === 'brick_castle') {
+                    ctx.fillStyle = '#9c9c9c';
+                    ctx.fillRect(sx, sy, T, T);
+                    ctx.fillStyle = '#dcdcdc';
+                    ctx.fillRect(sx, sy, T, 1);
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(sx, sy + 7, T, 1);
+                    ctx.fillRect(sx + 7, sy, 1, 8);
+                    ctx.fillRect(sx + 15, sy + 8, 1, 8);
+                    ctx.fillRect(sx, sy + 15, T, 1);
+                } else if (b.type === 'stair') {
+                    ctx.fillStyle = '#c84c0c';
+                    ctx.fillRect(sx, sy, T, T);
+                    ctx.fillStyle = '#fcbcb0';
+                    ctx.fillRect(sx, sy, T, 2);
+                    ctx.fillRect(sx, sy, 2, T);
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(sx + 4, sy + 4, 8, 8);
+                    ctx.fillStyle = '#c84c0c';
+                    ctx.fillRect(sx + 5, sy + 5, 6, 6);
+                } else if (b.type === 'question') {
+                    if (b.used) {
+                        ctx.fillStyle = '#9c4a00';
+                        ctx.fillRect(sx, sy, T, T);
+                        ctx.strokeStyle = '#000';
+                        ctx.strokeRect(sx + 0.5, sy + 0.5, T - 1, T - 1);
+                    } else {
+                        const pulse = Math.floor(animT * 5) % 3;
+                        ctx.fillStyle = pulse === 0 ? '#fc9838' : (pulse === 1 ? '#e48224' : '#ffb85c');
+                        ctx.fillRect(sx, sy, T, T);
+                        ctx.strokeStyle = '#000';
+                        ctx.strokeRect(sx + 0.5, sy + 0.5, T - 1, T - 1);
+                        // 4 đinh tán góc
+                        ctx.fillStyle = '#000';
+                        ctx.fillRect(sx + 2, sy + 2, 1, 1);
+                        ctx.fillRect(sx + 13, sy + 2, 1, 1);
+                        ctx.fillRect(sx + 2, sy + 13, 1, 1);
+                        ctx.fillRect(sx + 13, sy + 13, 1, 1);
+                        // Dấu ?
+                        ctx.fillStyle = '#000';
+                        ctx.font = '9px "Press Start 2P", monospace';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('?', sx + 9, sy + 13);
+                        ctx.fillStyle = '#fff';
+                        ctx.fillText('?', sx + 8, sy + 12);
+                    }
+                } else if (b.type === 'pipe') {
+                    // Thân ống xanh bóng chuẩn NES
+                    ctx.fillStyle = '#00a800';
+                    ctx.fillRect(sx + 2, sy + 10, b.w - 4, b.h - 10);
+                    ctx.fillStyle = '#80d010';
+                    ctx.fillRect(sx + 5, sy + 10, 5, b.h - 10);
+                    ctx.strokeStyle = '#000';
+                    ctx.strokeRect(sx + 2.5, sy + 10.5, b.w - 5, b.h - 11);
+                    // Vành miệng ống
+                    ctx.fillStyle = '#00a800';
+                    ctx.fillRect(sx, sy, b.w, 10);
+                    ctx.fillStyle = '#80d010';
+                    ctx.fillRect(sx + 3, sy + 1, 6, 8);
+                    ctx.strokeRect(sx + 0.5, sy + 0.5, b.w - 1, 9);
+                }
+            }
+        }
+
+        function drawLava() {
+            if (!currentWorld || currentWorld.theme !== 'castle') return;
+            const gaps = [[15, 17], [30, 32], [48, 50], [67, 68]];
+            for (const [c1, c2] of gaps) {
+                const sx = c1 * T - camX;
+                const sw = (c2 - c1 + 1) * T;
+                ctx.fillStyle = '#d82800';
+                ctx.fillRect(sx, 206, sw, 18);
+                ctx.fillStyle = '#fc9838';
+                for (let x = 0; x < sw; x += 8) {
+                    const wave = Math.sin(animT * 6 + x * 0.2) * 2;
+                    ctx.fillRect(sx + x, 204 + wave, 6, 3);
+                }
+            }
+        }
+
+        function drawFlagAndCastle() {
+            if (flagpole) {
+                const sx = Math.round(flagpole.x - camX);
+                ctx.fillStyle = '#80d010';
+                ctx.fillRect(sx + 6, flagpole.y, 4, flagpole.bottomY - flagpole.y);
+                ctx.fillStyle = '#00a800';
+                ctx.fillRect(sx + 5, flagpole.y - 4, 6, 6);
+                // Lá cờ
+                ctx.fillStyle = '#fcfcfc';
+                ctx.fillRect(sx - 6, flagpole.flagY, 12, 8);
+                ctx.fillStyle = '#00a800';
+                ctx.fillRect(sx - 3, flagpole.flagY + 2, 5, 4);
+            }
+            if (castle) {
+                const sx = Math.round(castle.x - camX);
+                const sy = castle.y;
+                ctx.fillStyle = '#c84c0c';
+                ctx.fillRect(sx, sy + 20, 64, 60);
+                ctx.fillRect(sx + 14, sy, 36, 20);
+                ctx.fillStyle = '#000';
+                // Cửa vòm
+                ctx.fillRect(sx + 24, sy + 56, 16, 24);
+                // Cửa sổ
+                ctx.fillRect(sx + 20, sy + 8, 6, 8);
+                ctx.fillRect(sx + 38, sy + 8, 6, 8);
+                // Răng cưa đỉnh lâu đài
+                ctx.fillStyle = '#c84c0c';
+                for (let i = 0; i < 4; i++) {
+                    ctx.fillRect(sx + 14 + i * 10, sy - 6, 6, 6);
+                }
+            }
+        }
+
+        function drawHUD() {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '8px "Press Start 2P", monospace';
+            ctx.textAlign = 'left';
+
+            ctx.fillText('MXUAN', 14, 16);
+            ctx.fillText(String(score).padStart(6, '0'), 14, 26);
+
+            // Biểu tượng xu nhỏ nhấp nháy
+            ctx.fillStyle = '#fc9838';
+            ctx.fillRect(88, 19, 5, 7);
+            ctx.fillStyle = '#fff';
+            ctx.fillText('x' + String(coins).padStart(2, '0'), 96, 26);
+
+            ctx.textAlign = 'center';
+            ctx.fillText('WORLD', 162, 16);
+            ctx.fillText(currentWorld ? currentWorld.name : '1-1', 162, 26);
+
+            ctx.textAlign = 'right';
+            ctx.fillText('TIME', 242, 16);
+            ctx.fillText(String(Math.max(0, Math.ceil(timeLeft))).padStart(3, '0'), 242, 26);
+
+            // Cảnh báo quái vật nếu ở gần mép trái
+            if (state === 'playing' && monster.alive) {
+                const msx = monster.x - camX;
+                if (msx < -30) {
+                    const blink = Math.floor(animT * 8) % 2 === 0;
+                    if (blink) {
+                        ctx.fillStyle = '#ff002b';
+                        ctx.font = '6px "Press Start 2P", monospace';
+                        ctx.textAlign = 'left';
+                        ctx.fillText('! 0Đ', 6, 44);
+                    }
+                }
+            }
+        }
+
+        function drawTitleScreen() {
+            drawBackground();
+            // Mặt đất mẫu
+            for (let c = 0; c < 16; c++) {
+                const sx = c * T;
+                ctx.fillStyle = '#c84c0c';
+                ctx.fillRect(sx, 192, T, 32);
+                ctx.fillStyle = '#000';
+                ctx.fillRect(sx, 199, T, 1);
+                ctx.fillRect(sx + 7, 192, 1, 8);
+                ctx.fillRect(sx + 15, 200, 1, 8);
+            }
+            // Nhân vật đứng trên màn hình chính
+            drawSchoolgirl(64, 176, 1, 'idle');
+            drawExamMonster(14, 134);
+
+            // Logo nâu chuẩn NES: SUPER NỮ SINH
+            ctx.fillStyle = '#c84c0c';
+            ctx.fillRect(26, 42, 204, 62);
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(27, 43, 202, 60);
+            ctx.strokeStyle = '#fcbcb0';
+            ctx.strokeRect(29, 45, 198, 56);
+
+            ctx.fillStyle = '#fcbcb0';
+            ctx.textAlign = 'center';
+            ctx.font = '14px "Press Start 2P", monospace';
+            ctx.fillText('SUPER', 128, 68);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '18px "Press Start 2P", monospace';
+            ctx.fillText('MXUAN', 128, 92);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '6px "Press Start 2P", monospace';
+            ctx.fillText('TRỐN BÀI KIỂM TRA 0Đ', 128, 122);
+            ctx.fillStyle = '#ffd700';
+            ctx.fillText('GIẢI CỨU HOÀNG TỬ!', 128, 134);
+
+            drawHUD();
+        }
+
+        // =========================================================================
+        // 7. VÒNG LẶP CẬP NHẬT VẬT LÝ & LOGIC
+        // =========================================================================
+        function overlap(a, b) {
+            return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+        }
+
+        function spawnParticles(x, y, color, count = 8) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 140,
+                    vy: -Math.random() * 140 - 40,
+                    color, life: 0.5 + Math.random() * 0.4
+                });
+            }
+        }
+
+        function spawnPopup(x, y, text, color = '#fff') {
+            popups.push({ x, y, text, color, life: 0.8 });
+        }
+
+        function triggerGameOver() {
+            lives--;
+            AudioNES.die();
+            if (lives > 0) {
+                // Còn mạng: hồi sinh ngay tại màn chơi hiện tại, giữ nguyên điểm và xu
+                buildLevel(levelIdx);
+                state = 'worldintro';
+                worldIntroTimer = 1.6;
+                return;
+            }
+            // Hết sạch 3 mạng: Game Over thực sự
+            state = 'gameover';
+            mainActionBtn.textContent = 'CHƠI LẠI';
+            overlayAction.classList.remove('hidden');
+        }
+
+        function triggerVictory() {
+            state = 'victory';
+            monster.alive = false;
+            spawnParticles(monster.x + 19, monster.y + 24, '#ffd700', 22);
+            spawnParticles(monster.x + 19, monster.y + 24, '#ff4d6d', 16);
+            AudioNES.victory();
+            mainActionBtn.textContent = 'CHƠI LẠI';
+            overlayAction.classList.remove('hidden');
+        }
+
+        function update(dt) {
+            animT += dt;
+
+            if (state === 'worldintro') {
+                worldIntroTimer -= dt;
+                if (worldIntroTimer <= 0) state = 'playing';
+                return;
+            }
+
+            if (state === 'flagpole') {
+                flagAnimTimer -= dt;
+                if (player.y < flagpole.bottomY - player.h) {
+                    player.y += 95 * dt;
+                }
+                if (flagpole.flagY < flagpole.bottomY - 12) {
+                    flagpole.flagY += 95 * dt;
+                }
+                if (flagAnimTimer <= 0) {
+                    if (levelIdx + 1 < 3) {
+                        levelIdx++;
+                        buildLevel(levelIdx);
+                        state = 'worldintro';
+                        worldIntroTimer = 1.6;
+                    } else {
+                        triggerVictory();
+                    }
+                }
+                return;
+            }
+
+            if (state === 'victory') {
+                if (Math.random() < dt * 5) {
+                    hearts.push({
+                        x: prince.x - 10 + Math.random() * 28,
+                        y: prince.y - 4,
+                        vy: -24 - Math.random() * 14,
+                        life: 1.5
+                    });
+                }
+                for (let i = hearts.length - 1; i >= 0; i--) {
+                    hearts[i].y += hearts[i].vy * dt;
+                    hearts[i].life -= dt;
+                    if (hearts[i].life <= 0) hearts.splice(i, 1);
+                }
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].x += particles[i].vx * dt;
+                    particles[i].y += particles[i].vy * dt;
+                    particles[i].vy += 280 * dt;
+                    particles[i].life -= dt;
+                    if (particles[i].life <= 0) particles.splice(i, 1);
+                }
+                return;
+            }
+
+            if (state !== 'playing') return;
+
+            // Đếm ngược thời gian
+            timeAccum += dt;
+            if (timeAccum >= 1) {
+                timeAccum -= 1;
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    triggerGameOver();
+                    return;
+                }
+            }
+
+            if (player.invuln > 0) player.invuln -= dt;
+
+            // Điều khiển nhân vật
+            const maxSpd = keys.run ? 132 : 98;
+            if (keys.left) {
+                player.vx = -maxSpd;
+                player.facing = -1;
+            } else if (keys.right) {
+                player.vx = maxSpd;
+                player.facing = 1;
+            } else {
+                player.vx *= 0.7;
+                if (Math.abs(player.vx) < 4) player.vx = 0;
+            }
+
+            // Coyote time & Nhảy
+            if (player.grounded) player.coyote = 0.09;
+            else player.coyote -= dt;
+
+            if (keys.jumpJustPressed && player.coyote > 0) {
+                player.vy = -278;
+                player.grounded = false;
+                player.coyote = 0;
+                AudioNES.jump();
+            }
+            keys.jumpJustPressed = false;
+
+            // Giữ nút nhảy cao hơn (variable jump height)
+            if (!keys.jump && player.vy < -90) {
+                player.vy *= 0.86;
+            }
+
+            player.vy += 680 * dt;
+            if (player.vy > 360) player.vy = 360;
+
+            // Va chạm trục X
+            player.x += player.vx * dt;
+            if (player.x < camX) player.x = camX;
+            if (player.x + player.w > levelWidth) player.x = levelWidth - player.w;
+
+            for (const b of tiles) {
+                if (b.broken) continue;
+                if (overlap(player, b)) {
+                    if (player.vx > 0) player.x = b.x - player.w;
+                    else if (player.vx < 0) player.x = b.x + b.w;
+                    player.vx = 0;
+                }
+            }
+
+            // Va chạm trục Y
+            player.y += player.vy * dt;
+            player.grounded = false;
+            for (const b of tiles) {
+                if (b.broken) continue;
+                if (overlap(player, b)) {
+                    if (player.vy > 0) {
+                        player.y = b.y - player.h;
+                        player.vy = 0;
+                        player.grounded = true;
+                    } else if (player.vy < 0) {
+                        player.y = b.y + b.h;
+                        player.vy = 0;
+                        if (b.type === 'question' && !b.used) {
+                            b.used = true;
+                            b.bumpY = -5;
+                            coins++;
+                            score += 200;
+                            AudioNES.coin();
+                            spawnPopup(b.x + 8, b.y - 6, '200');
+                        } else if (b.type.startsWith('brick_')) {
+                            b.broken = true;
+                            score += 50;
+                            AudioNES.brick();
+                            spawnParticles(b.x + 8, b.y + 8, b.type === 'brick_ug' ? '#008088' : '#c84c0c', 6);
+                        } else {
+                            AudioNES.bump();
+                        }
+                    }
+                }
+            }
+
+            if (Math.abs(player.vx) > 10 && player.grounded) {
+                player.walkTick += dt * 10;
+            }
+
+            // Hồi phục bumpY
+            for (const b of tiles) {
+                if (b.bumpY < 0) {
+                    b.bumpY += 40 * dt;
+                    if (b.bumpY > 0) b.bumpY = 0;
+                }
+            }
+
+            // Rơi xuống hố / dung nham
+            if (player.y > H + 12) {
+                triggerGameOver();
+                return;
+            }
+
+            // Ăn xu
+            for (const c of coinList) {
+                if (c.got) continue;
+                if (overlap(player, { x: c.x, y: c.y, w: 8, h: 12 })) {
+                    c.got = true;
+                    coins++;
+                    score += 100;
+                    AudioNES.coin();
+                    spawnPopup(c.x, c.y, '100');
+                }
+            }
+
+            // Quái vật nấm tuần tra
+            for (const e of enemies) {
+                if (!e.alive) {
+                    e.squishT -= dt;
+                    continue;
+                }
+                e.x += e.vx * dt;
+                for (const b of tiles) {
+                    if (b.broken) continue;
+                    if (overlap(e, b)) {
+                        e.vx = -e.vx;
+                        break;
+                    }
+                }
+                if (overlap(player, e)) {
+                    if (player.vy > 0 && player.y + player.h - player.vy * dt <= e.y + 6) {
+                        e.alive = false;
+                        e.squishT = 0.5;
+                        player.vy = -190;
+                        score += 100;
+                        AudioNES.stomp();
+                        spawnPopup(e.x + 6, e.y - 4, '100');
+                    } else if (player.invuln <= 0) {
+                        triggerGameOver();
+                        return;
+                    }
+                }
+            }
+
+            // Hoa ăn thịt trong ống cống
+            for (const p of piranhas) {
+                const offset = Math.max(0, Math.sin(animT * 2.2 + p.phase) * 14);
+                p.y = p.baseY - offset;
+                if (offset > 6 && overlap(player, { x: p.x + 2, y: p.y + 2, w: 12, h: 14 })) {
+                    if (player.invuln <= 0) {
+                        triggerGameOver();
+                        return;
+                    }
+                }
+            }
+
+            // Thanh lửa xoay trong lâu đài
+            for (const fb of firebars) {
+                fb.angle += fb.speed * dt;
+                for (let i = 1; i <= fb.len; i++) {
+                    const fx = fb.cx + Math.cos(fb.angle) * (i * 8);
+                    const fy = fb.cy + Math.sin(fb.angle) * (i * 8);
+                    if (overlap(player, { x: fx - 3, y: fy - 3, w: 6, h: 6 })) {
+                        if (player.invuln <= 0) {
+                            triggerGameOver();
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Đạn mực/bút bay ở màn 8-4
+            if (currentWorld.theme === 'castle' && player.x < 68 * T) {
+                bulletTimer -= dt;
+                if (bulletTimer <= 0) {
+                    bulletTimer = 3.2;
+                    bullets.push({ x: camX + W + 10, y: 120 + (Math.random() > 0.5 ? 20 : 48), vx: -85, alive: true });
+                }
+            }
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                const bl = bullets[i];
+                bl.x += bl.vx * dt;
+                if (overlap(player, { x: bl.x, y: bl.y, w: 12, h: 8 })) {
+                    triggerGameOver();
+                    return;
+                }
+                if (bl.x < camX - 40) bullets.splice(i, 1);
+            }
+
+            // QUÁI VẬT BÀI KIỂM TRA 0Đ ĐUỔI THEO
+            if (monster.alive) {
+                const dist = player.x - (monster.x + monster.w);
+                const chaseSpeed = dist > 120 ? monster.baseSpeed * 1.45 : monster.baseSpeed;
+                monster.x += chaseSpeed * dt;
+                // Mục tiêu Y đuổi mượt theo người chơi
+                monster.y += ((player.y - 18) - monster.y) * dt * 1.8;
+
+                if (overlap(player, {
+                    x: monster.x + 6, y: monster.y + 6,
+                    w: monster.w - 12, h: monster.h - 12
+                })) {
+                    triggerGameOver();
+                    return;
+                }
+            }
+
+            // Chạm cột cờ cuối màn 1-1 / 1-2
+            if (flagpole && !flagpole.reached && overlap(player, { x: flagpole.x + 2, y: flagpole.y, w: 12, h: flagpole.bottomY - flagpole.y })) {
+                flagpole.reached = true;
+                score += 5000;
+                spawnPopup(flagpole.x, player.y, '5000', '#ffd700');
+                AudioNES.flagpole();
+                state = 'flagpole';
+                flagAnimTimer = 1.8;
+                return;
+            }
+
+            // Chạm Hoàng tử ở cuối màn 8-4
+            if (prince && overlap(player, { x: prince.x - 4, y: prince.y, w: 20, h: 20 })) {
+                score += 10000;
+                triggerVictory();
+                return;
+            }
+
+            // Cập nhật particles & popups
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].x += particles[i].vx * dt;
+                particles[i].y += particles[i].vy * dt;
+                particles[i].vy += 320 * dt;
+                particles[i].life -= dt;
+                if (particles[i].life <= 0) particles.splice(i, 1);
+            }
+            for (let i = popups.length - 1; i >= 0; i--) {
+                popups[i].y -= 24 * dt;
+                popups[i].life -= dt;
+                if (popups[i].life <= 0) popups.splice(i, 1);
+            }
+
+            // Camera theo nhân vật
+            const targetCam = Math.max(camX, player.x - 108);
+            camX = Math.max(0, Math.min(levelWidth - W, targetCam));
+        }
+
+        // =========================================================================
+        // 8. RENDER KHUNG HÌNH
+        // =========================================================================
+        function render() {
+            if (state === 'title') {
+                drawTitleScreen();
+                return;
+            }
+
+            if (state === 'worldintro') {
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, W, H);
+                drawHUD();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '10px "Press Start 2P", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('WORLD ' + currentWorld.name, W / 2, 102);
+                drawSchoolgirl(W / 2 - 26, 122, 1, 'idle');
+                ctx.fillText('x  ' + lives, W / 2 + 12, 134);
+                return;
+            }
+
+            drawBackground();
+            drawLava();
+            drawFlagAndCastle();
+            drawTiles();
+
+            // Xu vàng
+            for (const c of coinList) {
+                if (c.got) continue;
+                const sx = Math.round(c.x - camX);
+                const sy = Math.round(c.y + Math.sin(animT * 6 + c.x) * 2);
+                ctx.fillStyle = '#fc9838';
+                ctx.fillRect(sx, sy, 8, 11);
+                ctx.fillStyle = '#fff59d';
+                ctx.fillRect(sx + 2, sy + 2, 2, 7);
+            }
+
+            // Hoa ăn thịt
+            for (const p of piranhas) {
+                if (p.y < p.baseY) {
+                    const sx = Math.round(p.x - camX);
+                    const sy = Math.round(p.y);
+                    ctx.fillStyle = '#00a800';
+                    ctx.fillRect(sx + 5, sy + 10, 6, 10);
+                    ctx.fillStyle = '#e40058';
+                    ctx.fillRect(sx + 1, sy, 14, 10);
+                    ctx.fillStyle = '#fff';
+                    ctx.fillRect(sx + 3, sy + 2, 2, 2);
+                    ctx.fillRect(sx + 10, sy + 3, 2, 2);
+                }
+            }
+
+            // Quái nấm
+            for (const e of enemies) {
+                if (!e.alive && e.squishT <= 0) continue;
+                const sx = Math.round(e.x - camX);
+                const sy = Math.round(e.y);
+                if (!e.alive) {
+                    ctx.fillStyle = '#9c4a00';
+                    ctx.fillRect(sx, sy + 9, 14, 5);
+                } else {
+                    ctx.fillStyle = '#9c4a00';
+                    ctx.fillRect(sx + 1, sy, 12, 8);
+                    ctx.fillStyle = '#f8d8b8';
+                    ctx.fillRect(sx + 3, sy + 8, 8, 4);
+                    ctx.fillStyle = '#000';
+                    ctx.fillRect(sx + 3, sy + 4, 2, 2);
+                    ctx.fillRect(sx + 9, sy + 4, 2, 2);
+                    const step = Math.sin(animT * 10) > 0 ? 1 : -1;
+                    ctx.fillRect(sx + 2, sy + 12 + (step > 0 ? 0 : -1), 4, 2);
+                    ctx.fillRect(sx + 8, sy + 12 + (step < 0 ? 0 : -1), 4, 2);
+                }
+            }
+
+            // Thanh lửa xoay
+            for (const fb of firebars) {
+                for (let i = 0; i <= fb.len; i++) {
+                    const fx = Math.round(fb.cx + Math.cos(fb.angle) * (i * 8) - camX);
+                    const fy = Math.round(fb.cy + Math.sin(fb.angle) * (i * 8));
+                    ctx.fillStyle = (Math.floor(animT * 10) + i) % 2 === 0 ? '#ff3800' : '#ffd700';
+                    ctx.fillRect(fx - 3, fy - 3, 6, 6);
+                }
+            }
+
+            // Đạn mực / bút bay
+            for (const bl of bullets) {
+                const sx = Math.round(bl.x - camX);
+                const sy = Math.round(bl.y);
+                ctx.fillStyle = '#222';
+                ctx.fillRect(sx, sy, 12, 8);
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(sx + 3, sy + 2, 3, 3);
+            }
+
+            // Hoàng tử
+            if (prince) {
+                drawPrince(prince.x - camX, prince.y);
+            }
+
+            // Nhân vật Nữ sinh
+            let pose = 'idle';
+            if (!player.grounded) pose = 'jump';
+            else if (Math.abs(player.vx) > 10) pose = Math.floor(player.walkTick) % 2 === 0 ? 'run1' : 'run2';
+            drawSchoolgirl(player.x - camX, player.y, player.facing, pose);
+
+            // Quái vật BÀI KIỂM TRA 0Đ
+            drawExamMonster(monster.x - camX, monster.y);
+
+            // Particles & Popups
+            for (const p of particles) {
+                ctx.fillStyle = p.color;
+                ctx.fillRect(Math.round(p.x - camX), Math.round(p.y), 4, 4);
+            }
+            ctx.font = '6px "Press Start 2P", monospace';
+            ctx.textAlign = 'center';
+            for (const pop of popups) {
+                ctx.fillStyle = pop.color;
+                ctx.fillText(pop.text, Math.round(pop.x - camX), Math.round(pop.y));
+            }
+
+            // Tim bay khi chiến thắng
+            for (const h of hearts) {
+                const hx = Math.round(h.x - camX);
+                const hy = Math.round(h.y);
+                ctx.fillStyle = '#ff4d6d';
+                ctx.fillRect(hx + 1, hy, 2, 2);
+                ctx.fillRect(hx + 4, hy, 2, 2);
+                ctx.fillRect(hx, hy + 1, 7, 3);
+                ctx.fillRect(hx + 1, hy + 4, 5, 1);
+                ctx.fillRect(hx + 2, hy + 5, 3, 1);
+            }
+
+            drawHUD();
+
+            if (state === 'gameover') {
+                ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#ff4d6d';
+                ctx.font = '14px "Press Start 2P", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('GAME OVER', W / 2, 98);
+                ctx.fillStyle = '#fff';
+                ctx.font = '7px "Press Start 2P", monospace';
+                ctx.fillText('HẾT 3 MẠNG RỒI!', W / 2, 118);
+                ctx.fillStyle = '#ffd700';
+                ctx.font = '6px "Press Start 2P", monospace';
+                ctx.fillText('BỊ ĐIỂM 0Đ BẮT RỒI!', W / 2, 134);
+            }
+
+            if (state === 'victory') {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '10px "Press Start 2P", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('THANK YOU!', W / 2, 74);
+                ctx.fillStyle = '#ffd700';
+                ctx.font = '7px "Press Start 2P", monospace';
+                ctx.fillText('BẠN ĐÃ GIẢI CỨU HOÀNG TỬ!', W / 2, 94);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '6px "Press Start 2P", monospace';
+                ctx.fillText('ĐIỂM: ' + score + '   THỜI GIAN: ' + Math.ceil(timeLeft), W / 2, 114);
+            }
+        }
+
+        // =========================================================================
+        // 9. VÒNG LẶP CHÍNH & SỰ KIỆN
+        // =========================================================================
+        let lastTime = 0;
+        function loop(ts) {
+            if (!lastTime) lastTime = ts;
+            const dt = Math.min((ts - lastTime) / 1000, 0.05);
+            lastTime = ts;
+            update(dt);
+            render();
+            requestAnimationFrame(loop);
+        }
+
+        function startGame() {
+            AudioNES.init();
+            score = 0;
+            coins = 0;
+            lives = 3;
+            levelIdx = 0;
+            buildLevel(0);
+            state = 'worldintro';
+            worldIntroTimer = 1.4;
+            overlayAction.classList.add('hidden');
+        }
+
+        mainActionBtn.addEventListener('click', startGame);
+        restartBtn.addEventListener('click', startGame);
+        muteBtn.addEventListener('click', () => {
+            AudioNES.init();
+            AudioNES.muted = !AudioNES.muted;
+            muteBtn.textContent = AudioNES.muted ? '🔇 ÂM THANH: TẮT' : '🔊 ÂM THANH: BẬT';
+            muteBtn.classList.toggle('muted', AudioNES.muted);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', ' ', 'Space'].includes(e.key)) {
+                e.preventDefault();
+            }
+            AudioNES.init();
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+            if (e.key === 'Shift') keys.run = true;
+            if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'z' || e.key === 'Z') {
+                if (!keys.jump) keys.jumpJustPressed = true;
+                keys.jump = true;
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+            if (e.key === 'Shift') keys.run = false;
+            if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'z' || e.key === 'Z') {
+                keys.jump = false;
+            }
+        });
+
+        function bindTouch(id, down, up) {
+            const el = document.getElementById(id);
+            const onS = (e) => { e.preventDefault(); AudioNES.init(); el.classList.add('pressed'); down(); };
+            const onE = (e) => { e.preventDefault(); el.classList.remove('pressed'); up(); };
+            el.addEventListener('touchstart', onS, { passive: false });
+            el.addEventListener('touchend', onE, { passive: false });
+            el.addEventListener('touchcancel', onE, { passive: false });
+            el.addEventListener('mousedown', onS);
+            el.addEventListener('mouseup', onE);
+            el.addEventListener('mouseleave', onE);
+        }
+        bindTouch('tLeft', () => { keys.left = true; }, () => { keys.left = false; });
+        bindTouch('tRight', () => { keys.right = true; }, () => { keys.right = false; });
+        bindTouch('tJump', () => { if (!keys.jump) keys.jumpJustPressed = true; keys.jump = true; }, () => { keys.jump = false; });
+
+        window.onload = () => {
+            requestAnimationFrame(loop);
+        };
+    </script>
+</body>
+</html>
