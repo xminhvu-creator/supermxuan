@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SUPER MXUAN - MXUAN Giải Cứu Hoàng Tử</title>
+  <title>SUPER MXUAN - Giải Cứu Hoàng Tử</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: #0d111d;
+      background: #07070c;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -30,19 +30,18 @@
       color: #fff;
     }
 
-    /* True 16:9 responsive viewport */
+    /* True 16:9 responsive container */
     #game-wrap {
       position: relative;
-      width: min(100vw, calc(100vh * 16 / 9));
       width: min(100vw, calc(100dvh * 16 / 9));
+      height: auto;
       aspect-ratio: 16 / 9;
       max-width: 100vw;
-      max-height: 100vh;
       max-height: 100dvh;
       background: #5c94fc;
       overflow: hidden;
       border-radius: 6px;
-      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.78), 0 0 0 2px #2c3554;
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.92), 0 0 0 2px #262b40;
     }
 
     canvas#game {
@@ -53,7 +52,7 @@
       image-rendering: crisp-edges;
     }
 
-    /* HUD */
+    /* Crisp HTML/CSS DOM HUD */
     #hud {
       position: absolute;
       top: 0;
@@ -63,63 +62,58 @@
       justify-content: space-between;
       align-items: flex-start;
       padding: 1.4% 3%;
-      font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(9px, 2.1vw, 15px);
-      line-height: 1.15;
+      font-size: clamp(10px, 2.05vw, 17px);
+      line-height: 1.12;
       letter-spacing: 0.4px;
-      text-shadow: 2px 2px 0 #000, -1px -1px 0 rgba(0, 0, 0, 0.55);
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.95), -1px -1px 0 rgba(0, 0, 0, 0.65);
       pointer-events: none;
       z-index: 6;
     }
-
     .hud-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 13%;
+      min-width: 12%;
     }
     .hud-col.left { align-items: flex-start; }
     .hud-col.right { align-items: flex-end; }
-    .hud-label { color: #ffe082; font-size: 0.86em; }
+    .hud-label { color: #ffd54f; font-size: 0.8em; }
     .hud-val { display: inline-flex; align-items: center; gap: 4px; }
 
     .mini-coin {
       display: inline-block;
-      width: 0.55em;
+      width: 0.56em;
       height: 0.76em;
       background: #ffd54f;
       border: 1.5px solid #000;
       border-radius: 2px;
-      box-shadow: inset 1px 0 0 #fff9c4;
+      box-shadow: inset 1.5px 0 0 #fff9c4;
     }
-
     .mini-heart {
-      color: #ff5252;
+      color: #ff4d6d;
       font-size: 0.95em;
       line-height: 1;
-      text-shadow: 1px 1px 0 #000;
     }
 
-    /* Utility Buttons below HUD */
+    /* Compact utility icon buttons */
     #util-bar {
       position: absolute;
-      top: 12.5%;
-      right: 2.2%;
+      top: 12%;
+      right: 2.4%;
       display: flex;
-      gap: 5px;
-      z-index: 16;
+      gap: 6px;
+      z-index: 18;
     }
-
     .util-btn {
       font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(9px, 1.6vw, 12px);
-      background: rgba(12, 16, 30, 0.58);
+      font-size: clamp(9px, 1.45vw, 12px);
+      background: rgba(9, 12, 24, 0.68);
       color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
       border-radius: 6px;
-      padding: 3px 7px;
+      padding: 3px 8px;
       cursor: pointer;
       backdrop-filter: blur(2px);
       text-shadow: 1px 1px 0 #000;
@@ -128,10 +122,69 @@
       justify-content: center;
       gap: 3px;
     }
-    .util-btn:hover { background: rgba(24, 34, 64, 0.85); }
-    .util-btn.active { background: rgba(255, 213, 79, 0.38); border-color: #ffe082; }
+    .util-btn:hover { background: rgba(24, 30, 58, 0.9); }
+    .util-btn.active { background: rgba(255, 213, 79, 0.35); border-color: #ffe082; }
 
-    /* Light Overlay so live World 1-1 shines through */
+    /* Off-screen chasing monster warning badge */
+    #danger-badge {
+      position: absolute;
+      left: 1.8%;
+      top: 14.5%;
+      background: rgba(185, 28, 28, 0.94);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-weight: 700;
+      font-size: clamp(10px, 1.75vw, 14px);
+      text-shadow: 1px 1px 0 #000;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+      z-index: 9;
+      pointer-events: none;
+      display: none;
+      animation: dangerPulse 0.45s ease-in-out infinite alternate;
+    }
+    #danger-badge.show { display: inline-flex; align-items: center; gap: 4px; }
+    @keyframes dangerPulse {
+      from { transform: scale(1); opacity: 0.9; }
+      to { transform: scale(1.07); opacity: 1; }
+    }
+
+    /* World Transition Card */
+    #transition-card {
+      position: absolute;
+      inset: 0;
+      background: #090b14;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 15;
+    }
+    #transition-card.show { display: flex; }
+    #tr-world {
+      font-size: clamp(24px, 4.8vw, 40px);
+      font-weight: 700;
+      color: #ffd54f;
+      text-shadow: 0 4px 0 #8c2d00;
+    }
+    #tr-subtitle {
+      font-size: clamp(12px, 2vw, 17px);
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+    #tr-info {
+      font-size: clamp(14px, 2.5vw, 22px);
+      font-weight: 700;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Dynamic Overlay Modes */
     #overlay {
       position: absolute;
       inset: 0;
@@ -139,171 +192,196 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 5% 4% 3%;
+      padding: 4% 4% 3%;
       text-align: center;
       z-index: 12;
       pointer-events: none;
     }
     #overlay.hidden { display: none; }
-    #overlay.mode-title { background: rgba(0, 0, 0, 0.12); }
-    #overlay.mode-gameover { background: rgba(10, 12, 22, 0.68); }
+    #overlay.mode-title { background: rgba(5, 6, 16, 0.25); }
+    #overlay.mode-gameover { background: rgba(6, 7, 15, 0.68); }
     #overlay.mode-rescue {
-      justify-content: flex-end;
-      padding-bottom: 4%;
+      justify-content: space-between;
+      padding: 12.5% 4% 5%;
       background: transparent;
     }
     #overlay.mode-sunset {
-      justify-content: flex-end;
-      align-items: flex-end;
-      padding: 3%;
+      justify-content: space-between;
+      padding: 8.5% 3.5% 3.5%;
       background: transparent;
     }
 
     #ov-title {
-      font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(20px, 4.6vw, 40px);
+      font-size: clamp(22px, 4.7vw, 42px);
       color: #ffd54f;
-      text-shadow: 0 4px 0 #b71c1c, 3px 3px 0 #000, -1px -1px 0 #000;
-      letter-spacing: 1.2px;
+      text-shadow: 0 4px 0 #991b1b, 3px 3px 0 #000, -1px -1px 0 #000;
+      letter-spacing: 1px;
       margin-bottom: 4px;
-      line-height: 1.05;
+      line-height: 1.06;
     }
-
     #ov-sub {
-      font-family: 'Pixelify Sans', sans-serif;
       font-weight: 500;
-      font-size: clamp(9.5px, 1.8vw, 14px);
+      font-size: clamp(10px, 1.8vw, 15px);
       color: #fff;
-      background: rgba(12, 16, 30, 0.62);
+      background: rgba(8, 10, 22, 0.72);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       border-radius: 999px;
-      padding: 2px 12px;
+      padding: 3px 14px;
       text-shadow: 1px 1px 0 #000;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       max-width: 94%;
     }
 
-    /* Title Controls Panel (Name + Role) */
+    /* Floating Captions for Rescue & Secret Ending */
+    #ending-caption {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      pointer-events: none;
+    }
+    #overlay.mode-rescue #ending-caption,
+    #overlay.mode-sunset #ending-caption { display: flex; }
+    #ec-kicker {
+      font-size: clamp(9px, 1.55vw, 13px);
+      font-weight: 700;
+      color: #fff59d;
+      letter-spacing: 1.6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    #ec-main {
+      font-size: clamp(18px, 3.6vw, 32px);
+      font-weight: 700;
+      color: #ffe082;
+      text-shadow: 0 3px 0 rgba(110, 35, 0, 0.92), 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+    #ec-sub {
+      font-size: clamp(11px, 2vw, 16px);
+      font-weight: 500;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Title Form */
     #title-form {
       pointer-events: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 7px;
+      gap: 7px;
+      margin-bottom: 8px;
     }
     #overlay:not(.mode-title) #title-form { display: none; }
 
     #name-input {
       font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(11px, 1.9vw, 14px);
+      font-size: clamp(11px, 1.85vw, 15px);
       color: #fff;
-      background: rgba(12, 18, 36, 0.82);
+      background: rgba(10, 14, 28, 0.88);
       border: 2px solid #ffe082;
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 4px 10px;
-      width: clamp(155px, 28vw, 220px);
+      width: clamp(160px, 28vw, 230px);
       text-align: center;
       outline: none;
       text-transform: uppercase;
-      box-shadow: 0 2px 0 #000;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.8);
       user-select: text;
       -webkit-user-select: text;
     }
-    #name-input::placeholder { color: #b0bec5; text-transform: none; font-weight: 500; }
-    #name-input:focus { border-color: #fff; background: rgba(20, 30, 58, 0.92); }
+    #name-input::placeholder { color: #94a3b8; text-transform: none; font-weight: 500; }
+    #name-input:focus { border-color: #fff; background: rgba(20, 28, 52, 0.96); }
 
     .role-row {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
     }
-
     .role-pill {
       font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(9px, 1.55vw, 12px);
-      color: #e0e0e0;
-      background: rgba(12, 18, 36, 0.78);
-      border: 2px solid rgba(255, 255, 255, 0.5);
+      font-size: clamp(9.5px, 1.55vw, 13px);
+      color: #e2e8f0;
+      background: rgba(10, 14, 28, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.52);
       border-radius: 8px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       text-shadow: 1px 1px 0 #000;
-      transition: transform 0.08s, border-color 0.12s, background 0.12s;
     }
-    .role-pill:hover { border-color: #ffe082; transform: translateY(-1px); }
+    .role-pill:hover { border-color: #ffe082; }
     .role-pill.active {
-      background: linear-gradient(to bottom, #ff8f00, #e65100);
+      background: linear-gradient(to bottom, #f59e0b, #b45309);
       border-color: #fff;
       color: #fff;
-      box-shadow: 0 2px 0 #7f2000;
+      box-shadow: 0 2px 0 #5c2400;
     }
-    .role-icon {
-      width: 16px;
-      height: 16px;
-      image-rendering: pixelated;
-      display: block;
-    }
+    .role-icon { width: 16px; height: 16px; image-rendering: pixelated; display: block; }
 
     .btn-row {
       pointer-events: auto;
       display: flex;
-      gap: 8px;
+      gap: 9px;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
+    }
+    #overlay.mode-sunset .btn-row {
+      align-self: flex-end;
     }
 
     .btn {
       pointer-events: auto;
       font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(12px, 2.1vw, 17px);
-      background: linear-gradient(to bottom, #ff7043, #d84315);
+      font-size: clamp(12px, 2.05vw, 17px);
+      background: linear-gradient(to bottom, #ea580c, #9a3412);
       color: #fff;
       border: 2.5px solid #fff;
       border-radius: 8px;
       padding: 6px 20px;
       cursor: pointer;
-      box-shadow: 0 4px 0 #7f2000, 0 6px 14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 0 #431407, 0 6px 14px rgba(0, 0, 0, 0.5);
       letter-spacing: 0.6px;
       text-shadow: 1px 1px 0 #000;
     }
     .btn.secondary {
-      background: linear-gradient(to bottom, #42a5f5, #1565c0);
-      box-shadow: 0 4px 0 #0d47a1, 0 6px 14px rgba(0, 0, 0, 0.45);
-      font-size: clamp(10px, 1.7vw, 13px);
-      padding: 5px 14px;
+      background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+      box-shadow: 0 4px 0 #1e3a8a, 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+    .btn.gold {
+      background: linear-gradient(to bottom, #fbbf24, #d97706);
+      box-shadow: 0 4px 0 #78350f, 0 6px 14px rgba(0, 0, 0, 0.5);
     }
     .btn.small {
-      font-size: clamp(9.5px, 1.6vw, 12.5px);
+      font-size: clamp(9.5px, 1.5vw, 12.5px);
       padding: 4px 12px;
+      border-width: 2px;
     }
-    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f2000; }
+    .btn:active { transform: translateY(2px); }
+    .hidden { display: none !important; }
 
-    /* Stage quick-select pills on title screen */
+    /* Stage Quick-Select Pills */
     #world-select {
       pointer-events: auto;
       display: flex;
       gap: 6px;
-      margin-top: 7px;
+      margin-top: 8px;
       flex-wrap: wrap;
       justify-content: center;
     }
     #overlay:not(.mode-title) #world-select { display: none; }
-
     .stage-pill {
       font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(8.5px, 1.5vw, 11.5px);
-      background: rgba(14, 22, 48, 0.72);
+      font-size: clamp(9px, 1.45vw, 12px);
+      background: rgba(12, 16, 36, 0.8);
       color: #ffe082;
       border: 1.5px solid rgba(255, 255, 255, 0.65);
       border-radius: 999px;
@@ -311,9 +389,9 @@
       cursor: pointer;
       text-shadow: 1px 1px 0 #000;
     }
-    .stage-pill:hover { background: rgba(41, 98, 255, 0.8); color: #fff; }
+    .stage-pill:hover { background: rgba(79, 70, 229, 0.88); color: #fff; }
 
-    /* In-Screen Touch Controls inside #game-wrap */
+    /* In-Screen Touch Controls */
     #touch-controls {
       position: absolute;
       inset: 0;
@@ -322,27 +400,25 @@
       display: none;
     }
     #touch-controls.show { display: block; }
-
     .tc-left {
       position: absolute;
       left: 3%;
       bottom: 6%;
       display: flex;
-      gap: clamp(8px, 2vw, 15px);
+      gap: clamp(8px, 2vw, 16px);
     }
     .tc-right {
       position: absolute;
       right: 3.5%;
       bottom: 6%;
     }
-
     .tc-btn {
       pointer-events: auto;
-      width: clamp(42px, 11vh, 60px);
-      height: clamp(42px, 11vh, 60px);
+      width: clamp(44px, 11.5vh, 62px);
+      height: clamp(44px, 11.5vh, 62px);
       border-radius: 50%;
-      background: rgba(15, 20, 38, 0.44);
-      border: 2px solid rgba(255, 255, 255, 0.76);
+      background: rgba(12, 15, 28, 0.48);
+      border: 2px solid rgba(255, 255, 255, 0.78);
       color: #fff;
       backdrop-filter: blur(2px);
       text-shadow: 0 2px 0 #000;
@@ -358,37 +434,36 @@
       cursor: pointer;
     }
     .tc-btn.jump {
-      width: clamp(48px, 13vh, 70px);
-      height: clamp(48px, 13vh, 70px);
-      background: rgba(216, 67, 21, 0.46);
-      border-color: rgba(255, 236, 179, 0.88);
+      width: clamp(50px, 13.5vh, 72px);
+      height: clamp(50px, 13.5vh, 72px);
+      background: rgba(194, 65, 12, 0.5);
+      border-color: rgba(255, 236, 179, 0.9);
     }
     .tc-sub { font-size: clamp(7px, 1.4vh, 9px); margin-top: 2px; }
     .tc-btn:active, .tc-btn.pressed {
-      background: rgba(255, 213, 79, 0.8);
-      color: #141824;
+      background: rgba(255, 213, 79, 0.85);
+      color: #0b0e18;
       text-shadow: none;
       border-color: #fff;
       transform: scale(0.94);
     }
 
-    /* Dismissible Portrait Hint */
+    /* Subtle rotate-phone hint */
     #rotate-banner {
       display: none;
       position: fixed;
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(18, 24, 46, 0.94);
+      background: rgba(12, 16, 30, 0.94);
       color: #ffe082;
-      border: 1.5px solid rgba(255, 224, 130, 0.75);
+      border: 1.5px solid rgba(255, 224, 130, 0.72);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       z-index: 30;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
       cursor: pointer;
     }
     @media (orientation: portrait) and (max-width: 720px) {
@@ -398,9 +473,9 @@
 </head>
 <body>
   <div id="game-wrap">
-    <canvas id="game" width="426" height="240"></canvas>
+    <canvas id="game" width="512" height="288"></canvas>
 
-    <!-- HUD -->
+    <!-- Crisp HTML/CSS HUD -->
     <div id="hud">
       <div class="hud-col left">
         <span class="hud-label" id="hud-name">MXUAN</span>
@@ -424,6 +499,9 @@
       </div>
     </div>
 
+    <!-- Off-screen monster danger badge -->
+    <div id="danger-badge">⚠ 0Đ!</div>
+
     <!-- Utility Bar -->
     <div id="util-bar">
       <button class="util-btn" id="sound-btn" title="Bật/Tắt âm thanh">🔊 ON</button>
@@ -431,7 +509,14 @@
       <button class="util-btn" id="fs-btn" title="Toàn màn hình">⛶</button>
     </div>
 
-    <!-- On-Screen Touch Controls inside #game-wrap -->
+    <!-- Crisp DOM World Transition Card -->
+    <div id="transition-card">
+      <div id="tr-world">WORLD 1-1</div>
+      <div id="tr-subtitle">Thành Cổ Hoàng Hôn</div>
+      <div id="tr-info"><span class="mini-heart">♥</span> <span id="tr-lives">MXUAN x 3</span></div>
+    </div>
+
+    <!-- On-Screen Touch Controls -->
     <div id="touch-controls">
       <div class="tc-left">
         <button class="tc-btn" id="btn-left" aria-label="Trái">◀</button>
@@ -445,19 +530,25 @@
       </div>
     </div>
 
-    <!-- Dynamic Overlay (Title / Game Over / Rescue / Sunset) -->
+    <!-- Dynamic Overlay (Title / Game Over / Rescue / Strictly Locked Secret Ending) -->
     <div id="overlay" class="mode-title">
+      <div id="ending-caption">
+        <div id="ec-kicker"></div>
+        <div id="ec-main"></div>
+        <div id="ec-sub"></div>
+      </div>
+
       <h1 id="ov-title">SUPER MXUAN</h1>
       <p id="ov-sub">Bị Bài Kiểm Tra 0Đ dí — MXUAN giải cứu Hoàng Tử!</p>
 
       <div id="title-form">
         <input id="name-input" type="text" maxlength="12" placeholder="Nhập tên của bạn..." value="MXUAN" autocomplete="off" />
         <div class="role-row">
-          <button type="button" class="role-pill active" id="role-princess" title="Giải cứu Hoàng tử">
+          <button type="button" class="role-pill active" id="role-princess">
             <canvas class="role-icon" id="icon-princess" width="16" height="16"></canvas>
             <span>1. CÔNG CHÚA</span>
           </button>
-          <button type="button" class="role-pill" id="role-prince" title="Giải cứu Công chúa">
+          <button type="button" class="role-pill" id="role-prince">
             <canvas class="role-icon" id="icon-prince" width="16" height="16"></canvas>
             <span>2. HOÀNG TỬ</span>
           </button>
@@ -467,14 +558,15 @@
       <div class="btn-row" id="ov-buttons">
         <button class="btn" id="play-btn">BẮT ĐẦU</button>
         <button class="btn secondary hidden" id="change-btn">ĐỔI VAI / TÊN</button>
-        <button class="btn small hidden" id="sunset-btn">NGẮM BÌNH MINH LẶN 🌅</button>
+        <button class="btn gold small hidden" id="secret-btn">NGẮM BÌNH MINH LẶN ✨</button>
       </div>
 
       <div id="world-select">
         <button type="button" class="stage-pill" data-stage="0">1-1</button>
         <button type="button" class="stage-pill" data-stage="1">1-2</button>
         <button type="button" class="stage-pill" data-stage="2">2-2 🌊</button>
-        <button type="button" class="stage-pill" data-stage="3">8-4</button>
+        <button type="button" class="stage-pill" data-stage="3">3-1 🌲</button>
+        <button type="button" class="stage-pill" data-stage="4">8-4 🔥</button>
       </div>
     </div>
   </div>
@@ -489,57 +581,59 @@
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
 
-  const W = 426;
-  const H = 240;
+  const W = 512;
+  const H = 288;
   const TILE = 16;
-  const GROUND_Y = 13 * TILE;
+  const GROUND_ROW = 15;
+  const GROUND_Y = GROUND_ROW * TILE; // 240px (48px below ground for terrain/river/lava)
   const WATER_TOP_Y = 2.6 * TILE;
 
-  // DOM elements
+  // DOM References
   const gameWrap = document.getElementById('game-wrap');
-  const hudName  = document.getElementById('hud-name');
+  const hudName = document.getElementById('hud-name');
   const hudScore = document.getElementById('score');
   const hudCoins = document.getElementById('coins');
   const hudWorld = document.getElementById('world');
   const hudLives = document.getElementById('lives');
-  const hudTime  = document.getElementById('time');
+  const hudTime = document.getElementById('time');
+  const dangerBadge = document.getElementById('danger-badge');
   const soundBtn = document.getElementById('sound-btn');
   const touchToggleBtn = document.getElementById('touch-toggle-btn');
   const fsBtn = document.getElementById('fs-btn');
+  const trCard = document.getElementById('transition-card');
+  const trWorld = document.getElementById('tr-world');
+  const trSubtitle = document.getElementById('tr-subtitle');
+  const trLives = document.getElementById('tr-lives');
   const touchControls = document.getElementById('touch-controls');
   const jumpLabel = document.getElementById('jump-label');
   const overlay = document.getElementById('overlay');
   const ovTitle = document.getElementById('ov-title');
-  const ovSub   = document.getElementById('ov-sub');
+  const ovSub = document.getElementById('ov-sub');
+  const ecKicker = document.getElementById('ec-kicker');
+  const ecMain = document.getElementById('ec-main');
+  const ecSub = document.getElementById('ec-sub');
   const nameInput = document.getElementById('name-input');
   const rolePrincessBtn = document.getElementById('role-princess');
-  const rolePrinceBtn   = document.getElementById('role-prince');
+  const rolePrinceBtn = document.getElementById('role-prince');
   const playBtn = document.getElementById('play-btn');
   const changeBtn = document.getElementById('change-btn');
-  const sunsetBtn = document.getElementById('sunset-btn');
+  const secretBtn = document.getElementById('secret-btn');
   const rotateBanner = document.getElementById('rotate-banner');
 
   rotateBanner.addEventListener('click', () => rotateBanner.classList.add('dismissed'));
 
-  // --- Player Identity (Persisted in localStorage) ---
+  // --- Player Identity ---
   let playerName = 'MXUAN';
-  let selectedRole = 'princess'; // 'princess' | 'prince'
-
+  let selectedRole = 'princess';
   try {
-    const savedName = localStorage.getItem('super_mxuan_name');
-    const savedRole = localStorage.getItem('super_mxuan_role');
-    if (savedName && savedName.trim()) playerName = savedName.trim().toUpperCase().slice(0, 12);
-    if (savedRole === 'prince' || savedRole === 'princess') selectedRole = savedRole;
+    const sn = localStorage.getItem('super_mxuan_name');
+    const sr = localStorage.getItem('super_mxuan_role');
+    if (sn && sn.trim()) playerName = sn.trim().toUpperCase().slice(0, 12);
+    if (sr === 'prince' || sr === 'princess') selectedRole = sr;
   } catch (e) {}
-
   nameInput.value = playerName;
 
-  function getTargetTitle() {
-    return selectedRole === 'princess' ? 'Hoàng Tử' : 'Công Chúa';
-  }
-  function getTargetUpper() {
-    return selectedRole === 'princess' ? 'HOÀNG TỬ' : 'CÔNG CHÚA';
-  }
+  function partnerTitle() { return selectedRole === 'princess' ? 'Hoàng Tử' : 'Công Chúa'; }
   function saveIdentity() {
     try {
       localStorage.setItem('super_mxuan_name', playerName);
@@ -548,69 +642,62 @@
   }
 
   function applyIdentityUI() {
-    const targetTitle = getTargetTitle();
-    document.title = `SUPER ${playerName} - ${playerName} Giải Cứu ${targetTitle}`;
+    const partner = partnerTitle();
+    document.title = `SUPER ${playerName} - Giải Cứu ${partner}`;
     hudName.textContent = playerName;
     rolePrincessBtn.classList.toggle('active', selectedRole === 'princess');
     rolePrinceBtn.classList.toggle('active', selectedRole === 'prince');
     if (state === 'title') {
       ovTitle.textContent = `SUPER ${playerName}`;
-      ovSub.textContent = `Bị Bài Kiểm Tra 0Đ dí — ${playerName} giải cứu ${targetTitle}!`;
+      ovSub.textContent = `Bị Bài Kiểm Tra 0Đ dí — ${playerName} giải cứu ${partner}!`;
     }
   }
 
   nameInput.addEventListener('input', () => {
-    const raw = nameInput.value.trim().toUpperCase().slice(0, 12);
-    playerName = raw || 'MXUAN';
+    playerName = nameInput.value.trim().toUpperCase().slice(0, 12) || 'MXUAN';
     saveIdentity();
     applyIdentityUI();
   });
   nameInput.addEventListener('keydown', e => {
     e.stopPropagation();
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      nameInput.blur();
-      startAtStage(0);
-    }
+    if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); startAtStage(0); }
   });
   nameInput.addEventListener('keyup', e => e.stopPropagation());
 
-  rolePrincessBtn.addEventListener('click', () => {
-    selectedRole = 'princess';
-    saveIdentity();
-    applyIdentityUI();
-  });
-  rolePrinceBtn.addEventListener('click', () => {
-    selectedRole = 'prince';
-    saveIdentity();
-    applyIdentityUI();
-  });
+  rolePrincessBtn.addEventListener('click', () => { selectedRole = 'princess'; saveIdentity(); applyIdentityUI(); });
+  rolePrinceBtn.addEventListener('click', () => { selectedRole = 'prince'; saveIdentity(); applyIdentityUI(); });
 
-  // Draw crisp mini pixel icons inside the two role buttons
   function drawRoleIcons() {
+    // Icon Công Chúa với 2 búi tóc củ tỏi hạ thấp ngang tai
     const icP = document.getElementById('icon-princess').getContext('2d');
     icP.imageSmoothingEnabled = false;
+    icP.clearRect(0, 0, 16, 16);
+    icP.fillStyle = '#1a0e0a';
+    icP.fillRect(0, 5, 4, 5); icP.fillRect(12, 5, 4, 5);
+    icP.fillRect(3, 1, 10, 9);
     icP.fillStyle = '#3b241d';
-    icP.fillRect(1, 1, 5, 5); icP.fillRect(10, 1, 5, 5);
-    icP.fillRect(3, 3, 10, 8);
-    icP.fillStyle = '#d32f2f';
-    icP.fillRect(4, 4, 2, 1); icP.fillRect(10, 4, 2, 1);
-    icP.fillStyle = '#ffe0c7';
-    icP.fillRect(4, 5, 8, 6);
-    icP.fillStyle = '#181010';
-    icP.fillRect(5, 7, 2, 2); icP.fillRect(9, 7, 2, 2);
+    icP.fillRect(1, 6, 2, 3); icP.fillRect(13, 6, 2, 3);
+    icP.fillRect(4, 2, 8, 7);
+    icP.fillStyle = '#e53935';
+    icP.fillRect(3, 6, 1, 2); icP.fillRect(12, 6, 1, 2);
+    icP.fillStyle = '#ffe0c7'; icP.fillRect(4, 5, 8, 6);
+    icP.fillStyle = '#4a2e25'; icP.fillRect(4, 3, 8, 2);
+    icP.fillStyle = '#181010'; icP.fillRect(5, 7, 2, 2); icP.fillRect(9, 7, 2, 2);
     icP.fillStyle = '#f8f9fa'; icP.fillRect(4, 11, 8, 3);
     icP.fillStyle = '#1e2228'; icP.fillRect(3, 13, 10, 2);
 
+    // Icon Hoàng Tử với tóc side part 7/3 rõ ngôi
     const icB = document.getElementById('icon-prince').getContext('2d');
     icB.imageSmoothingEnabled = false;
-    icB.fillStyle = '#ffd54f';
-    icB.fillRect(4, 0, 8, 3); icB.fillRect(7, 0, 2, 1);
+    icB.clearRect(0, 0, 16, 16);
+    icB.fillStyle = '#ffd54f'; icB.fillRect(4, 0, 8, 3); icB.fillRect(7, 0, 2, 1);
     icB.fillStyle = '#ff5252'; icB.fillRect(7, 2, 2, 1);
     icB.fillStyle = '#1c1c24'; icB.fillRect(3, 3, 10, 4);
     icB.fillStyle = '#f6cfa9'; icB.fillRect(4, 5, 8, 6);
-    icB.fillStyle = '#1a1a1a';
-    icB.fillRect(5, 7, 2, 2); icB.fillRect(9, 7, 2, 2);
+    // Ngôi rẽ lệch 7/3: bên trái (7 phần) phủ dài hơn, có khe rẽ sáng, bên phải (3 phần) gọn
+    icB.fillStyle = '#f6cfa9'; icB.fillRect(9, 4, 1, 2);
+    icB.fillStyle = '#1c1c24'; icB.fillRect(3, 5, 5, 3); icB.fillRect(11, 5, 2, 2);
+    icB.fillStyle = '#1a1a1a'; icB.fillRect(5, 8, 2, 2); icB.fillRect(9, 8, 2, 2);
     icB.fillStyle = '#f8f9fa'; icB.fillRect(4, 11, 8, 3);
     icB.fillStyle = '#b9b09a'; icB.fillRect(4, 14, 8, 2);
   }
@@ -624,10 +711,7 @@
     touchControls.classList.toggle('show', manualTouchPref && state === 'playing');
     touchToggleBtn.classList.toggle('active', manualTouchPref);
   }
-  touchToggleBtn.addEventListener('click', () => {
-    manualTouchPref = !manualTouchPref;
-    syncTouchControls();
-  });
+  touchToggleBtn.addEventListener('click', () => { manualTouchPref = !manualTouchPref; syncTouchControls(); });
 
   fsBtn.addEventListener('click', async () => {
     try {
@@ -644,11 +728,8 @@
     } catch (e) {}
   });
 
-  // --- Web Audio API Retro SFX + Gentle Sunset Lullaby ---
-  let audioCtx = null;
-  let soundOn = true;
-  let lullabyTimer = null;
-  let lullabyStep = 0;
+  // --- Web Audio API Retro SFX + Twilight Lullaby ---
+  let audioCtx = null, soundOn = true, lullabyTimer = null, lullabyStep = 0;
 
   function ensureAudio() {
     try {
@@ -660,12 +741,11 @@
     } catch (e) {}
   }
 
-  function playTone(freq, dur, type = 'square', vol = 0.055, endFreq = null, delay = 0) {
+  function playTone(freq, dur, type = 'square', vol = 0.052, endFreq = null, delay = 0) {
     if (!soundOn || !audioCtx) return;
     try {
       const now = audioCtx.currentTime + delay;
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = type;
       o.frequency.setValueAtTime(freq, now);
       if (endFreq !== null) o.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
@@ -676,42 +756,39 @@
     } catch (e) {}
   }
 
-  function stopLullaby() {
-    if (lullabyTimer) { clearInterval(lullabyTimer); lullabyTimer = null; }
-  }
+  function stopLullaby() { if (lullabyTimer) { clearInterval(lullabyTimer); lullabyTimer = null; } }
   function startLullaby() {
     stopLullaby();
-    const notes = [261.6, 329.6, 392.0, 493.9, 392.0, 329.6, 293.7, 349.2, 440.0, 523.3, 440.0, 349.2];
+    const notes = [261.6, 329.6, 392.0, 493.9, 392.0, 329.6, 293.7, 349.2, 440.0, 523.3, 440.0, 349.2, 246.9, 293.7, 392.0, 493.9];
     lullabyStep = 0;
     lullabyTimer = setInterval(() => {
-      if (!soundOn || state !== 'sunset') return;
+      if (!soundOn || state !== 'secret_ending') return;
       const f = notes[lullabyStep % notes.length];
-      playTone(f, 0.55, 'sine', 0.045);
-      if (lullabyStep % 6 === 0) playTone(f / 2, 1.4, 'triangle', 0.03);
+      playTone(f, 0.62, 'sine', 0.045);
+      if (lullabyStep % 4 === 0) playTone(f / 2, 1.4, 'triangle', 0.028);
       lullabyStep++;
     }, 520);
   }
 
   const sfx = {
-    jump:   () => playTone(260, 0.14, 'square', 0.05, 600),
+    jump:   () => playTone(260, 0.14, 'square', 0.05, 620),
     swim:   () => playTone(320, 0.09, 'sine', 0.06, 520),
     coin:   () => { playTone(988, 0.07, 'square', 0.05, null, 0); playTone(1319, 0.15, 'square', 0.05, null, 0.07); },
+    power:  () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.09, 'triangle', 0.07, null, i * 0.06)),
     stomp:  () => playTone(210, 0.09, 'triangle', 0.1, 75),
     kick:   () => playTone(160, 0.08, 'sawtooth', 0.08, 360),
     bump:   () => playTone(125, 0.08, 'triangle', 0.1, 55),
     hammer: () => playTone(440, 0.05, 'triangle', 0.04, 220),
-    axe:    () => { playTone(220, 0.12, 'sawtooth', 0.09, 60, 0); playTone(660, 0.25, 'square', 0.06, 330, 0.12); },
+    axe:    () => { playTone(220, 0.14, 'sawtooth', 0.09, 55, 0); playTone(660, 0.25, 'square', 0.06, 330, 0.12); },
     die:    () => [494, 440, 392, 330, 262, 196].forEach((f, i) => playTone(f, 0.11, 'square', 0.06, f * 0.88, i * 0.085)),
     clear:  () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.14, 'square', 0.06, null, i * 0.11)),
     win:    () => {
-      const seq = [[523,0.12],[659,0.12],[784,0.12],[1047,0.22],[784,0.11],[1047,0.42]];
       let t = 0;
-      seq.forEach(([f, d]) => {
-        playTone(f, d, 'square', 0.065, null, t);
-        playTone(f / 2, d, 'triangle', 0.04, null, t);
-        t += d + 0.03;
+      [[523,0.12],[659,0.12],[784,0.12],[1047,0.22],[784,0.11],[1047,0.42]].forEach(([f, d]) => {
+        playTone(f, d, 'square', 0.065, null, t); playTone(f / 2, d, 'triangle', 0.04, null, t); t += d + 0.03;
       });
-    }
+    },
+    heart:  () => [659, 880, 1175].forEach((f, i) => playTone(f, 0.11, 'triangle', 0.08, null, i * 0.07))
   };
 
   soundBtn.addEventListener('click', () => {
@@ -721,197 +798,228 @@
   });
 
   // --- Physics Constants ---
-  const GRAVITY = 680;
-  const JUMP_VY = -282;
-  const MOVE_SPEED = 104;
-  const COYOTE_MAX = 0.08;
-  const BUFFER_MAX = 0.10;
+  const GRAVITY = 720;
+  const JUMP_VY = -310; // Clears ~4.17 tiles cleanly
+  const MOVE_SPEED = 112;
+  const COYOTE_MAX = 0.09;
+  const BUFFER_MAX = 0.11;
 
-  const SWIM_GRAVITY = 210;
-  const SWIM_MAX_SINK = 90;
-  const SWIM_VY = -128;
-  const SWIM_SPEED = 78;
+  const UW_GRAVITY = 210;
+  const UW_MAX_SINK = 108;
+  const SWIM_VY = -132;
+  const UW_SPEED = 86;
 
   // --- Game State ---
-  let state = 'title'; // 'title' | 'transition' | 'playing' | 'gameover' | 'rescue' | 'sunset'
-  let levelIdx = 0;
-  let score = 0;
-  let coins = 0;
-  let lives = 3;
-  let timer = 400;
-  let camX = 0;
-  let frame = 0;
-  let transTimer = 0;
-  let rescueTimer = 0;
-  let sunsetFade = 0;
-  let graceTimer = 0;
-  let flashTimer = 0;
-  let inWaterZone = false;
-  let axeTriggered = false;
-
+  let state = 'title'; // title | transition | playing | gameover | rescue | secret_ending
+  let levelIdx = 0, score = 0, coins = 0, lives = 3, timer = 400;
+  let camX = 0, frame = 0, transTimer = 0, rescueTimer = 0, sunsetFade = 0;
+  let graceTimer = 0, flashTimer = 0, shakeTimer = 0, inWaterZone = false, axeTriggered = false;
   const keys = { left: false, right: false, jump: false };
   let jumpBuffer = 0;
 
-  const player = {
-    x: 56, y: GROUND_Y - 24, w: 14, h: 24,
-    vx: 0, vy: 0, grounded: true, facing: 1,
-    anim: 0, coyote: 0, invuln: 0
-  };
-
-  const exam = {
-    x: -90, y: GROUND_Y, w: 34, h: 42,
-    speed: 48, anim: 0, frozen: false
-  };
+  const player = { x: 56, y: GROUND_Y - 24, w: 14, h: 24, vx: 0, vy: 0, grounded: true, facing: 1, anim: 0, coyote: 0, invuln: 0, shield: false };
+  const exam = { x: -104, y: GROUND_Y, w: 34, h: 42, speed: 50, anim: 0, frozen: false };
 
   let cur = null;
-  let enemies = [], hammers = [], bloopers = [], cheeps = [];
-  let coinList = [], blocks = [], bubbles = [], particles = [], popups = [];
-  let confetti = [], hearts = [], fireflies = [], stars = [], birds = [];
+  let enemies = [], hammers = [], bloopers = [], cheeps = [], podoboos = [];
+  let coinList = [], blocks = [], platforms = [], bubbles = [], particles = [], confetti = [], hearts = [];
+  let powerups = [];
+  let lifeHearts = [];
+  let collectedHearts = new Set();
+  let popups = [];
+  let ambient = [], stars = [], birds = [], fireflies = [], shootingStars = [], fishSchools = [];
 
+  // --- 5 EQUALLY DETAILED MARIO x MINECRAFT PIXEL WORLDS ---
   function makeLevels() {
     return [
+      // WORLD 1-1: Vương Quốc Nấm (Classic NES Mario Block Pixel)
       {
-        name: '1-1', theme: 'overworld', waterAll: false,
-        width: 132 * TILE, goalX: 118 * TILE, type: 'flag', examSpeed: 48,
-        pits: [[36, 38], [62, 65], [88, 90]],
+        name: '1-1', subtitle: 'Vương Quốc Nấm', theme: 'overworld', waterAll: false,
+        width: 136 * TILE, goalX: 120 * TILE, type: 'flag', examSpeed: 48,
+        pits: [[40, 42], [74, 76], [99, 101]],
+        rivers: [],
+        lanterns: [6, 17, 34, 52, 68, 86, 105],
+        signs: [{ tx: 9, label: '→' }],
         pipes: [
-          { tx: 18, h: 2, piranha: false },
-          { tx: 28, h: 3, piranha: true },
-          { tx: 46, h: 3.5, piranha: true },
-          { tx: 72, h: 3, piranha: true },
-          { tx: 96, h: 2, piranha: false }
+          { tx: 22, h: 2.0, piranha: false, style: 'emerald' },
+          { tx: 31, h: 2.8, piranha: true,  style: 'emerald' },
+          { tx: 48, h: 3.0, piranha: true,  style: 'emerald' },
+          { tx: 66, h: 2.5, piranha: true,  style: 'emerald' },
+          { tx: 91, h: 2.2, piranha: false, style: 'emerald' }
         ],
         blocks: [
-          { tx: 7, ty: 9, t: '?' },
-          { tx: 11, ty: 9, t: 'B' }, { tx: 12, ty: 9, t: '?' }, { tx: 13, ty: 9, t: 'B' },
-          { tx: 14, ty: 9, t: '?' }, { tx: 15, ty: 9, t: 'B' },
-          { tx: 13, ty: 5, t: '?' },
-          { tx: 41, ty: 9, t: 'B' }, { tx: 42, ty: 9, t: '?' }, { tx: 43, ty: 9, t: 'B' },
-          { tx: 54, ty: 8, t: '?' }, { tx: 55, ty: 8, t: '?' }, { tx: 56, ty: 8, t: '?' },
-          { tx: 78, ty: 9, t: 'B' }, { tx: 79, ty: 9, t: '?' }, { tx: 80, ty: 9, t: 'B' },
-          { tx: 104, ty: 12, t: 'S' },
-          { tx: 105, ty: 12, t: 'S' }, { tx: 105, ty: 11, t: 'S' },
-          { tx: 106, ty: 12, t: 'S' }, { tx: 106, ty: 11, t: 'S' }, { tx: 106, ty: 10, t: 'S' },
-          { tx: 107, ty: 12, t: 'S' }, { tx: 107, ty: 11, t: 'S' }, { tx: 107, ty: 10, t: 'S' }, { tx: 107, ty: 9, t: 'S' },
-          { tx: 108, ty: 12, t: 'S' }, { tx: 108, ty: 11, t: 'S' }, { tx: 108, ty: 10, t: 'S' }, { tx: 108, ty: 9, t: 'S' }, { tx: 108, ty: 8, t: 'S' }
+          // Every cluster keeps >= 3 full tiles clearance from any pipe!
+          { tx: 8,  ty: 11, t: '?' },
+          { tx: 12, ty: 11, t: 'B' }, { tx: 13, ty: 11, t: '?' }, { tx: 14, ty: 11, t: 'B' },
+          { tx: 15, ty: 11, t: '?' }, { tx: 16, ty: 11, t: 'B' },
+          { tx: 14, ty: 7,  t: 'P' }, // Powerup Mushroom
+          { tx: 56, ty: 10, t: 'B' }, { tx: 57, ty: 10, t: '?' }, { tx: 58, ty: 10, t: 'B' },
+          { tx: 57, ty: 6,  t: '?' },
+          { tx: 80, ty: 10, t: 'B' }, { tx: 81, ty: 10, t: '?' }, { tx: 82, ty: 10, t: 'B' },
+          { tx: 108, ty: 14, t: 'S' },
+          { tx: 109, ty: 14, t: 'S' }, { tx: 109, ty: 13, t: 'S' },
+          { tx: 110, ty: 14, t: 'S' }, { tx: 110, ty: 13, t: 'S' }, { tx: 110, ty: 12, t: 'S' },
+          { tx: 111, ty: 14, t: 'S' }, { tx: 111, ty: 13, t: 'S' }, { tx: 111, ty: 12, t: 'S' }, { tx: 111, ty: 11, t: 'S' }
         ],
+        platforms: [],
         enemies: [
-          { tx: 22, kind: 'goomba', vx: -28 },
-          { tx: 33, kind: 'goomba', vx: -30 },
-          { tx: 52, kind: 'koopa',  vx: -28 },
-          { tx: 58, kind: 'goomba', vx: -32 },
-          { tx: 68, kind: 'goomba', vx: -30 },
-          { tx: 79, kind: 'koopa',  vx: -30 },
-          { tx: 93, kind: 'goomba', vx: -32 }
+          { tx: 27, kind: 'goomba', vx: -28 }, { tx: 36, kind: 'goomba', vx: -30 },
+          { tx: 54, kind: 'koopa',  vx: -28 }, { tx: 61, kind: 'goomba', vx: -32 },
+          { tx: 71, kind: 'goomba', vx: -30 }, { tx: 85, kind: 'koopa',  vx: -30 },
+          { tx: 96, kind: 'goomba', vx: -32 }
         ],
         coinArcs: [
-          [20,8],[21,7],[22,8], [36,6],[37,5],[38,6], [62,6],[63,5],[64,5],[65,6], [88,6],[89,5],[90,6]
+          [18,9],[19,8],[20,9], [40,8],[41,7],[42,8], [74,8],[75,7],[76,8], [99,8],[100,7],[101,8]
         ],
-        firebars: [], bloopers: [], cheeps: [], waterZones: []
+        firebars: [], bloopers: [], cheeps: [], podoboos: [], waterZones: [],
+        hearts: [[14, 5], [60, 8]]
       },
+
+      // WORLD 1-2: Hầm Mỏ Pha Lê (Underground NES x Minecraft Mine)
       {
-        name: '1-2', theme: 'underground', waterAll: false,
-        width: 118 * TILE, goalX: 104 * TILE, type: 'flag', examSpeed: 52,
-        pits: [[26, 28], [52, 55], [78, 81]],
+        name: '1-2', subtitle: 'Hầm Mỏ Pha Lê', theme: 'underground', waterAll: false,
+        width: 126 * TILE, goalX: 112 * TILE, type: 'flag', examSpeed: 52,
+        pits: [[27, 30], [56, 59], [84, 87]],
+        rivers: [], lanterns: [12, 34, 62, 92], signs: [{ tx: 8, label: '→' }],
         pipes: [
-          { tx: 16, h: 2.5, piranha: false },
-          { tx: 36, h: 3, piranha: true },
-          { tx: 64, h: 3.5, piranha: true },
-          { tx: 88, h: 2.5, piranha: true }
+          { tx: 19, h: 2.4, piranha: false, style: 'stone' },
+          { tx: 42, h: 2.8, piranha: true,  style: 'stone' },
+          { tx: 70, h: 3.0, piranha: true,  style: 'stone' },
+          { tx: 96, h: 2.5, piranha: true,  style: 'stone' }
         ],
         blocks: [
-          { tx: 10, ty: 9, t: '?' }, { tx: 11, ty: 9, t: 'B' }, { tx: 12, ty: 9, t: '?' },
-          { tx: 22, ty: 7, t: 'B' }, { tx: 23, ty: 7, t: 'B' }, { tx: 24, ty: 7, t: 'B' },
-          { tx: 31, ty: 8, t: 'B' }, { tx: 32, ty: 8, t: '?' }, { tx: 33, ty: 8, t: 'B' },
-          { tx: 44, ty: 9, t: 'B' }, { tx: 45, ty: 9, t: 'B' }, { tx: 46, ty: 9, t: '?' },
-          { tx: 58, ty: 7, t: '?' }, { tx: 59, ty: 7, t: '?' }, { tx: 60, ty: 7, t: '?' },
-          { tx: 71, ty: 9, t: 'S' }, { tx: 72, ty: 9, t: 'S' }, { tx: 72, ty: 8, t: 'S' },
-          { tx: 73, ty: 9, t: 'S' }, { tx: 73, ty: 8, t: 'S' }, { tx: 73, ty: 7, t: 'S' },
-          { tx: 95, ty: 12, t: 'S' },
-          { tx: 96, ty: 12, t: 'S' }, { tx: 96, ty: 11, t: 'S' },
-          { tx: 97, ty: 12, t: 'S' }, { tx: 97, ty: 11, t: 'S' }, { tx: 97, ty: 10, t: 'S' }
+          { tx: 9,  ty: 11, t: 'B' }, { tx: 10, ty: 11, t: '?' }, { tx: 11, ty: 11, t: 'B' },
+          { tx: 12, ty: 11, t: 'P' }, { tx: 13, ty: 11, t: 'B' },
+          { tx: 34, ty: 10, t: 'B' }, { tx: 35, ty: 10, t: '?' }, { tx: 36, ty: 10, t: 'B' },
+          { tx: 49, ty: 9,  t: 'B' }, { tx: 50, ty: 9,  t: '?' }, { tx: 51, ty: 9,  t: 'B' },
+          { tx: 62, ty: 8,  t: '?' }, { tx: 63, ty: 8,  t: '?' }, { tx: 64, ty: 8,  t: '?' },
+          { tx: 77, ty: 10, t: 'S' }, { tx: 78, ty: 10, t: 'S' }, { tx: 78, ty: 9,  t: 'S' },
+          { tx: 102, ty: 14, t: 'S' }, { tx: 103, ty: 14, t: 'S' }, { tx: 103, ty: 13, t: 'S' },
+          { tx: 104, ty: 14, t: 'S' }, { tx: 104, ty: 13, t: 'S' }, { tx: 104, ty: 12, t: 'S' }
+        ],
+        platforms: [
+          { x: 27.5 * TILE, y: 12 * TILE, w: 40, h: 8, minX: 27 * TILE, maxX: 31 * TILE, vx: 34, vy: 0 },
+          { x: 56.5 * TILE, y: 11.5 * TILE, w: 40, h: 8, minX: 56 * TILE, maxX: 60 * TILE, vx: 36, vy: 0 }
         ],
         enemies: [
-          { tx: 21, kind: 'buzzy',  vx: -34 },
-          { tx: 41, kind: 'goomba', vx: -36 },
-          { tx: 48, kind: 'koopa',  vx: -32 },
-          { tx: 69, kind: 'buzzy',  vx: -36 },
-          { tx: 85, kind: 'goomba', vx: -34 },
-          { tx: 92, kind: 'koopa',  vx: -32 }
+          { tx: 24, kind: 'buzzy',  vx: -34 }, { tx: 47, kind: 'goomba', vx: -36 },
+          { tx: 53, kind: 'koopa',  vx: -32 }, { tx: 75, kind: 'buzzy',  vx: -36 },
+          { tx: 90, kind: 'goomba', vx: -34 }, { tx: 100, kind: 'koopa', vx: -32 }
         ],
         coinArcs: [
-          [10,7],[11,7],[12,7], [26,6],[27,5],[28,6], [52,5],[53,4],[54,4],[55,5], [78,6],[79,5],[80,5],[81,6]
+          [10,9],[11,9],[12,9], [28,8],[29,7],[30,8], [57,7],[58,6],[59,7], [85,8],[86,7],[87,8]
         ],
-        firebars: [], bloopers: [], cheeps: [], waterZones: []
+        firebars: [], bloopers: [], cheeps: [], podoboos: [], waterZones: [],
+        hearts: [[35, 7], [58, 9]]
       },
+
+      // WORLD 2-2: Đại Dương Khối (Underwater Blocky Ocean)
       {
-        name: '2-2', theme: 'underwater', waterAll: true,
-        width: 118 * TILE, goalX: 104 * TILE, type: 'watergate', examSpeed: 40,
+        name: '2-2', subtitle: 'Đại Dương Khối', theme: 'underwater', waterAll: true,
+        width: 124 * TILE, goalX: 110 * TILE, type: 'watergate', examSpeed: 42,
         pits: [[30, 32], [58, 60], [84, 86]],
+        rivers: [], lanterns: [], signs: [{ tx: 9, label: '→' }],
         pipes: [
-          { tx: 18, h: 2.5, piranha: false, bubbles: true },
-          { tx: 44, h: 3, piranha: false, bubbles: true },
-          { tx: 72, h: 2.5, piranha: false, bubbles: true },
-          { tx: 92, h: 3, piranha: false, bubbles: true }
+          { tx: 18, h: 2.5, piranha: false, bubbles: true, style: 'marble' },
+          { tx: 44, h: 3.0, piranha: false, bubbles: true, style: 'marble' },
+          { tx: 72, h: 2.5, piranha: false, bubbles: true, style: 'marble' },
+          { tx: 92, h: 3.0, piranha: false, bubbles: true, style: 'marble' }
         ],
         blocks: [
-          { tx: 24, ty: 5, t: 'C' }, { tx: 25, ty: 5, t: 'C' }, { tx: 26, ty: 5, t: 'C' },
-          { tx: 25, ty: 9, t: '?' },
-          { tx: 37, ty: 7, t: 'C' }, { tx: 38, ty: 7, t: 'C' }, { tx: 39, ty: 7, t: 'C' },
-          { tx: 37, ty: 8, t: 'C' }, { tx: 39, ty: 8, t: 'C' },
-          { tx: 52, ty: 6, t: 'C' }, { tx: 53, ty: 6, t: '?' }, { tx: 54, ty: 6, t: 'C' },
-          { tx: 66, ty: 9, t: 'C' }, { tx: 67, ty: 9, t: 'C' }, { tx: 68, ty: 9, t: 'C' },
-          { tx: 78, ty: 5, t: 'C' }, { tx: 79, ty: 5, t: 'C' }, { tx: 80, ty: 5, t: 'C' },
-          { tx: 98, ty: 10, t: 'C' }, { tx: 98, ty: 11, t: 'C' }, { tx: 98, ty: 12, t: 'C' }
+          { tx: 24, ty: 7, t: 'C' }, { tx: 25, ty: 7, t: '?' }, { tx: 26, ty: 7, t: 'C' },
+          { tx: 37, ty: 9, t: 'C' }, { tx: 38, ty: 9, t: 'C' }, { tx: 39, ty: 9, t: 'C' },
+          { tx: 52, ty: 8, t: 'C' }, { tx: 53, ty: 8, t: '?' }, { tx: 54, ty: 8, t: 'C' },
+          { tx: 66, ty: 10, t: 'C' }, { tx: 67, ty: 10, t: 'C' }, { tx: 68, ty: 10, t: 'C' },
+          { tx: 78, ty: 7, t: 'C' }, { tx: 79, ty: 7, t: 'C' }, { tx: 80, ty: 7, t: 'C' },
+          { tx: 98, ty: 12, t: 'C' }, { tx: 98, ty: 13, t: 'C' }, { tx: 98, ty: 14, t: 'C' }
         ],
+        platforms: [],
         enemies: [],
         coinArcs: [
-          [14,8],[15,8],[16,8], [30,10],[31,11],[32,10],
-          [48,5],[49,5],[50,5], [58,10],[59,11],[60,10],
-          [75,7],[76,6],[77,7], [84,10],[85,11],[86,10], [95,6],[96,6],[97,6]
+          [13,10],[14,10],[15,10], [30,12],[31,13],[32,12],
+          [48,7],[49,7],[50,7], [58,12],[59,13],[60,12],
+          [75,9],[76,8],[77,9], [84,12],[85,13],[86,12], [95,8],[96,8],[97,8]
         ],
         firebars: [
-          { x: 35 * TILE + 8, y: 10 * TILE, angle: 0, speed: 1.5, balls: 4 },
-          { x: 62 * TILE + 8, y: 8 * TILE, angle: 1.2, speed: -1.7, balls: 5 },
-          { x: 89 * TILE + 8, y: 9.5 * TILE, angle: 0.4, speed: 1.8, balls: 4 }
+          { x: 35 * TILE + 8, y: 12 * TILE, angle: 0, speed: 1.5, balls: 4 },
+          { x: 62 * TILE + 8, y: 10 * TILE, angle: 1.2, speed: -1.7, balls: 5 },
+          { x: 89 * TILE + 8, y: 11 * TILE, angle: 0.4, speed: 1.8, balls: 4 }
         ],
-        bloopers: [
-          { tx: 22, ty: 8 }, { tx: 40, ty: 6 }, { tx: 56, ty: 9 },
-          { tx: 70, ty: 7 }, { tx: 82, ty: 6 }, { tx: 95, ty: 8 }
-        ],
+        bloopers: [{ tx: 22, ty: 9 }, { tx: 40, ty: 7 }, { tx: 56, ty: 10 }, { tx: 70, ty: 8 }, { tx: 82, ty: 7 }, { tx: 95, ty: 9 }],
         cheeps: [
-          { tx: 20, ty: 10, speed: 30, amp: 8 },
-          { tx: 34, ty: 6, speed: 36, amp: 10 },
-          { tx: 49, ty: 9, speed: 32, amp: 9 },
-          { tx: 64, ty: 5, speed: 38, amp: 10 },
-          { tx: 77, ty: 10, speed: 34, amp: 8 },
-          { tx: 90, ty: 7, speed: 36, amp: 10 }
+          { tx: 20, ty: 12, speed: 30, amp: 8 }, { tx: 34, ty: 7, speed: 36, amp: 10 },
+          { tx: 49, ty: 11, speed: 32, amp: 9 }, { tx: 64, ty: 6, speed: 38, amp: 10 },
+          { tx: 77, ty: 12, speed: 34, amp: 8 }, { tx: 90, ty: 8, speed: 36, amp: 10 }
         ],
-        waterZones: []
+        podoboos: [], waterZones: [],
+        hearts: [[25, 5], [53, 6], [79, 5]]
       },
+
+      // WORLD 3-1: Rừng Khối & Cầu Suối (Minecraft Grass-Block Forest & River)
       {
-        name: '8-4', theme: 'castle', waterAll: false,
-        width: 146 * TILE, goalX: 132 * TILE, axeX: 118 * TILE, type: 'rescue', examSpeed: 54,
-        waterZones: [[50, 88]],
-        pits: [[16, 18], [34, 36], [108, 117]],
+        name: '3-1', subtitle: 'Rừng Khối & Cầu Suối', theme: 'forest', waterAll: false,
+        width: 132 * TILE, goalX: 118 * TILE, type: 'flag', examSpeed: 50,
+        pits: [[58, 63]], // Wide river span crossed by moving timber raft!
+        rivers: [[14, 24], [38, 46], [58, 63], [80, 90]],
+        lanterns: [7, 26, 48, 66, 92, 108],
+        signs: [{ tx: 10, label: '→' }, { tx: 34, label: '→' }, { tx: 55, label: '→' }],
         pipes: [
-          { tx: 24, h: 2.5, piranha: true, style: 'white' },
-          { tx: 44, h: 2.5, piranha: true, style: 'white' },
-          { tx: 60, h: 2.5, piranha: false, bubbles: true, style: 'green' },
-          { tx: 76, h: 2.5, piranha: false, bubbles: true, style: 'green' },
-          { tx: 96, h: 2.5, piranha: true, style: 'white' }
+          { tx: 18, h: 2.0, piranha: false, style: 'emerald' },
+          { tx: 30, h: 2.8, piranha: true,  style: 'emerald' },
+          { tx: 42, h: 2.5, piranha: true,  style: 'emerald' },
+          { tx: 70, h: 3.0, piranha: true,  style: 'emerald' },
+          { tx: 84, h: 2.2, piranha: false, style: 'emerald' },
+          { tx: 98, h: 2.6, piranha: true,  style: 'emerald' }
         ],
         blocks: [
-          { tx: 10, ty: 9, t: 'S' }, { tx: 11, ty: 9, t: '?' }, { tx: 12, ty: 9, t: 'S' },
-          { tx: 29, ty: 8, t: 'S' }, { tx: 30, ty: 8, t: 'S' }, { tx: 31, ty: 8, t: 'S' },
-          { tx: 48, ty: 12, t: 'S' }, { tx: 49, ty: 11, t: 'S' },
-          { tx: 66, ty: 6, t: 'C' }, { tx: 67, ty: 6, t: 'C' }, { tx: 68, ty: 6, t: 'C' },
-          { tx: 72, ty: 9, t: 'C' }, { tx: 73, ty: 9, t: 'C' },
-          { tx: 108, ty: 11, t: 'BR' }, { tx: 109, ty: 11, t: 'BR' }, { tx: 110, ty: 11, t: 'BR' },
-          { tx: 111, ty: 11, t: 'BR' }, { tx: 112, ty: 11, t: 'BR' }, { tx: 113, ty: 11, t: 'BR' },
-          { tx: 114, ty: 11, t: 'BR' }, { tx: 115, ty: 11, t: 'BR' }, { tx: 116, ty: 11, t: 'BR' },
-          { tx: 117, ty: 11, t: 'BR' }
+          // Guaranteed >= 3 tiles away from every pipe!
+          { tx: 9,  ty: 11, t: '?' }, { tx: 10, ty: 11, t: 'B' }, { tx: 11, ty: 11, t: '?' },
+          { tx: 49, ty: 10, t: 'B' }, { tx: 50, ty: 10, t: 'P' }, { tx: 51, ty: 10, t: 'B' },
+          { tx: 76, ty: 9,  t: '?' },
+          { tx: 90, ty: 10, t: 'B' }, { tx: 91, ty: 10, t: '?' }, { tx: 92, ty: 10, t: 'B' },
+          { tx: 108, ty: 14, t: 'S' }, { tx: 109, ty: 14, t: 'S' }, { tx: 109, ty: 13, t: 'S' },
+          { tx: 110, ty: 14, t: 'S' }, { tx: 110, ty: 13, t: 'S' }, { tx: 110, ty: 12, t: 'S' }
         ],
+        platforms: [
+          { x: 58.5 * TILE, y: 13.5 * TILE, w: 46, h: 8, minX: 58 * TILE, maxX: 61.5 * TILE, vx: 38, vy: 0 }
+        ],
+        enemies: [
+          { tx: 27, kind: 'goomba', vx: -30 }, { tx: 36, kind: 'koopa',  vx: -30 },
+          { tx: 53, kind: 'goomba', vx: -32 }, { tx: 67, kind: 'goomba', vx: -30 },
+          { tx: 77, kind: 'koopa',  vx: -32 }, { tx: 94, kind: 'goomba', vx: -34 }
+        ],
+        coinArcs: [
+          [14,9],[15,8],[16,9], [38,9],[39,8],[40,9], [59,10],[60,9],[61,10], [80,9],[81,8],[82,9]
+        ],
+        firebars: [], bloopers: [], cheeps: [], podoboos: [], waterZones: [],
+        hearts: [[50, 7], [76, 7]]
+      },
+
+      // WORLD 8-4: Pháo Đài Dung Nham (Obsidian Citadel & Multi-Zone Finale)
+      {
+        name: '8-4', subtitle: 'Pháo Đài Dung Nham', theme: 'castle', waterAll: false,
+        width: 148 * TILE, goalX: 134 * TILE, axeX: 120 * TILE, type: 'rescue', examSpeed: 54,
+        waterZones: [[50, 88]],
+        pits: [[16, 18], [34, 36], [110, 119]],
+        rivers: [], lanterns: [], signs: [{ tx: 8, label: '→' }, { tx: 47, label: '↓' }],
+        pipes: [
+          { tx: 24, h: 2.5, piranha: true, style: 'stone' },
+          { tx: 44, h: 2.5, piranha: true, style: 'stone' },
+          { tx: 60, h: 2.5, piranha: false, bubbles: true, style: 'marble' },
+          { tx: 76, h: 2.5, piranha: false, bubbles: true, style: 'marble' },
+          { tx: 96, h: 2.5, piranha: true, style: 'stone' }
+        ],
+        blocks: [
+          { tx: 10, ty: 11, t: 'S' }, { tx: 11, ty: 11, t: 'P' }, { tx: 12, ty: 11, t: 'S' },
+          { tx: 29, ty: 10, t: 'S' }, { tx: 30, ty: 10, t: 'S' }, { tx: 31, ty: 10, t: 'S' },
+          { tx: 66, ty: 8,  t: 'C' }, { tx: 67, ty: 8,  t: 'C' }, { tx: 68, ty: 8,  t: 'C' },
+          { tx: 72, ty: 11, t: 'C' }, { tx: 73, ty: 11, t: 'C' },
+          { tx: 110, ty: 13, t: 'BR' }, { tx: 111, ty: 13, t: 'BR' }, { tx: 112, ty: 13, t: 'BR' },
+          { tx: 113, ty: 13, t: 'BR' }, { tx: 114, ty: 13, t: 'BR' }, { tx: 115, ty: 13, t: 'BR' },
+          { tx: 116, ty: 13, t: 'BR' }, { tx: 117, ty: 13, t: 'BR' }, { tx: 118, ty: 13, t: 'BR' },
+          { tx: 119, ty: 13, t: 'BR' }
+        ],
+        platforms: [],
         enemies: [
           { tx: 14, kind: 'buzzy',     vx: -34 },
           { tx: 30, kind: 'hammerbro', vx: -20 },
@@ -919,18 +1027,24 @@
           { tx: 102, kind: 'buzzy',    vx: -36 }
         ],
         coinArcs: [
-          [16,6],[17,5],[18,6], [34,6],[35,5],[36,6],
-          [55,6],[56,6],[57,6], [70,7],[71,7],[72,7], [111,8],[112,8],[113,8]
+          [16,8],[17,7],[18,8], [34,8],[35,7],[36,8],
+          [55,8],[56,8],[57,8], [70,9],[71,9],[72,9], [113,10],[114,10],[115,10]
         ],
         firebars: [
-          { x: 21 * TILE + 8, y: 10.5 * TILE, angle: 0, speed: 2.0, balls: 5 },
-          { x: 42 * TILE + 8, y: 10.5 * TILE, angle: 1.5, speed: -2.2, balls: 6 },
-          { x: 64 * TILE + 8, y: 9 * TILE, angle: 0.5, speed: 1.7, balls: 5 },
-          { x: 82 * TILE + 8, y: 8.5 * TILE, angle: 2.1, speed: -1.8, balls: 5 },
-          { x: 104 * TILE + 8, y: 10.5 * TILE, angle: 0.8, speed: 2.1, balls: 5 }
+          { x: 21 * TILE + 8, y: 12.5 * TILE, angle: 0, speed: 2.0, balls: 5 },
+          { x: 42 * TILE + 8, y: 12.5 * TILE, angle: 1.5, speed: -2.2, balls: 5 },
+          { x: 58 * TILE + 8, y: 11 * TILE, angle: 0.2, speed: 1.6, balls: 4 },
+          { x: 68 * TILE + 8, y: 9.5 * TILE, angle: 1.1, speed: -1.7, balls: 5 },
+          { x: 80 * TILE + 8, y: 11 * TILE, angle: 2.1, speed: 1.8, balls: 5 },
+          { x: 104 * TILE + 8, y: 12.5 * TILE, angle: 0.8, speed: 2.1, balls: 5 }
         ],
-        bloopers: [{ tx: 57, ty: 7 }, { tx: 69, ty: 6 }, { tx: 80, ty: 8 }],
-        cheeps: [{ tx: 62, ty: 10, speed: 34, amp: 8 }, { tx: 75, ty: 6, speed: 38, amp: 9 }]
+        bloopers: [],
+        cheeps: [],
+        podoboos: [
+          { x: 17 * TILE, phase: 0 }, { x: 35 * TILE, phase: 2.1 },
+          { x: 112 * TILE, phase: 0.8 }, { x: 116 * TILE, phase: 3.1 }
+        ],
+        hearts: [[30, 8], [67, 6], [103, 9]]
       }
     ];
   }
@@ -941,40 +1055,67 @@
     const tx = px / TILE;
     return cur.waterZones.some(([a, b]) => tx >= a && tx <= b);
   }
+  function isRiverAt(tx) { return cur && cur.rivers.some(([a, b]) => tx >= a && tx < b); }
+  function isPitAt(px) {
+    const tx = Math.floor(px / TILE);
+    return cur.pits.some(([a, b]) => tx >= a && tx <= b);
+  }
+
+  function initAmbient() {
+    ambient = [];
+    for (let i = 0; i < 24; i++) {
+      ambient.push({
+        x: Math.random() * W, y: Math.random() * (H - 40),
+        vy: cur.theme === 'castle' ? (-16 - Math.random() * 20) : (-4 - Math.random() * 7),
+        vx: (Math.random() - 0.5) * 10, phase: Math.random() * 6.28
+      });
+    }
+    fishSchools = [];
+    if (cur.theme === 'underwater' || cur.waterZones.length > 0) {
+      for (let i = 0; i < 4; i++) fishSchools.push({ x: Math.random() * W, y: 74 + i * 30, speed: 12 + i * 3 });
+    }
+  }
 
   function loadLevel(idx) {
     const levels = makeLevels();
     levelIdx = idx;
     cur = levels[idx];
-    timer = 400; camX = 0; axeTriggered = false; flashTimer = 0;
+    timer = 400; camX = 0; axeTriggered = false; flashTimer = 0; shakeTimer = 0;
     inWaterZone = cur.waterAll;
     player.x = 56;
     player.y = cur.waterAll ? 8 * TILE : GROUND_Y - player.h;
     player.vx = 0; player.vy = 0;
     player.grounded = !cur.waterAll;
     player.facing = 1; player.anim = 0;
-    player.coyote = COYOTE_MAX; player.invuln = 1.5;
+    player.coyote = COYOTE_MAX; player.invuln = 1.4;
     jumpBuffer = 0;
-    exam.x = -90; exam.y = cur.waterAll ? 9 * TILE : GROUND_Y;
+    exam.x = -104; exam.y = cur.waterAll ? 9 * TILE : GROUND_Y;
     exam.speed = cur.examSpeed; exam.anim = 0; exam.frozen = false;
-    graceTimer = 1.5;
+    graceTimer = 1.6;
     enemies = cur.enemies.map(e => ({
       x: e.tx * TILE, y: e.kind === 'hammerbro' ? GROUND_Y - 20 : GROUND_Y - 12,
       w: 14, h: e.kind === 'hammerbro' ? 20 : 12, vx: e.vx, vy: 0,
       kind: e.kind, alive: true, shell: false, squishT: 0,
-      throwCd: 1.4, hopCd: 1.8, baseX: e.tx * TILE
+      throwCd: 1.5, hopCd: 1.9, baseX: e.tx * TILE
     }));
+    platforms = cur.platforms.map(p => ({ ...p }));
     bloopers = cur.bloopers.map(b => ({
       x: b.tx * TILE, y: b.ty * TILE, w: 14, h: 16,
       vx: 0, vy: 0, stateT: 0.6 + Math.random() * 0.6, darting: false
     }));
     cheeps = cur.cheeps.map(c => ({
       x: c.tx * TILE, y: c.ty * TILE, baseY: c.ty * TILE,
-      w: 14, h: 12, speed: c.speed, amp: c.amp, phase: Math.random() * Math.PI * 2
+      w: 14, h: 12, speed: c.speed, amp: c.amp, phase: Math.random() * 6.28
     }));
+    podoboos = cur.podoboos.map(p => ({ x: p.x, phase: p.phase }));
     coinList = cur.coinArcs.map(([tx, ty]) => ({ x: tx * TILE + 4, y: ty * TILE + 3, got: false }));
     blocks = cur.blocks.map(b => ({ x: b.tx * TILE, y: b.ty * TILE, w: TILE, h: TILE, t: b.t, used: false, bump: 0 }));
-    hammers = []; bubbles = []; particles = []; popups = [];
+    lifeHearts = (cur.hearts || []).map(([tx, ty], i) => {
+      const id = `${cur.name}_${i}`;
+      return { id, x: tx * TILE + 2, y: ty * TILE + 2, baseY: ty * TILE + 2, w: 12, h: 11, got: collectedHearts.has(id) };
+    });
+    hammers = []; bubbles = []; particles = []; powerups = []; popups = [];
+    initAmbient();
     updateHUD();
   }
 
@@ -989,17 +1130,18 @@
 
   function setOverlay(mode) {
     overlay.className = '';
-    playBtn.classList.remove('hidden');
+    trCard.classList.remove('show');
+    dangerBadge.classList.remove('show');
+    playBtn.classList.remove('hidden', 'small');
     changeBtn.classList.add('hidden');
-    sunsetBtn.classList.add('hidden');
+    secretBtn.classList.add('hidden');
     ovTitle.classList.remove('hidden');
     ovSub.classList.remove('hidden');
 
-    if (mode === 'hidden') {
-      overlay.classList.add('hidden');
-      return;
-    }
+    if (mode === 'hidden') { overlay.classList.add('hidden'); return; }
     overlay.classList.add('mode-' + mode);
+    const partner = partnerTitle();
+
     if (mode === 'title') {
       playBtn.textContent = 'BẮT ĐẦU';
       applyIdentityUI();
@@ -1009,29 +1151,44 @@
       playBtn.textContent = 'CHƠI LẠI';
       changeBtn.classList.remove('hidden');
     } else if (mode === 'rescue') {
+      // ONLY HERE is the Secret Ending button revealed!
       ovTitle.classList.add('hidden');
       ovSub.classList.add('hidden');
       playBtn.classList.add('hidden');
-      sunsetBtn.classList.remove('hidden');
-    } else if (mode === 'sunset') {
+      secretBtn.classList.remove('hidden');
+      ecKicker.textContent = 'CHIẾN THẮNG!';
+      ecMain.textContent = `CẢM ƠN ${playerName}!`;
+      ecSub.textContent = `${playerName} đã giải cứu ${partner}!`;
+    } else if (mode === 'secret_ending') {
       ovTitle.classList.add('hidden');
       ovSub.classList.add('hidden');
       playBtn.textContent = 'CHƠI LẠI';
       playBtn.classList.add('small');
       changeBtn.classList.remove('hidden');
+      ecKicker.textContent = '✨ SECRET ENDING ✨';
+      ecMain.textContent = `${playerName} giải cứu ${partner}`;
+      ecSub.textContent = 'Cùng nhau ngắm bình minh lặn ✨';
     }
-    if (mode !== 'sunset') playBtn.classList.remove('small');
+  }
+
+  function showTransitionCard() {
+    trWorld.textContent = 'WORLD ' + cur.name;
+    trSubtitle.textContent = cur.subtitle || '';
+    trLives.textContent = `${playerName} x ${lives}`;
+    trCard.classList.add('show');
   }
 
   function startAtStage(idx) {
     ensureAudio();
     stopLullaby();
     score = 0; coins = 0; lives = 3;
+    player.shield = false;
+    collectedHearts.clear();
     confetti = []; hearts = [];
     loadLevel(idx);
-    state = 'transition';
-    transTimer = 1.25;
+    state = 'transition'; transTimer = 1.3;
     setOverlay('hidden');
+    showTransitionCard();
     syncTouchControls();
   }
 
@@ -1045,37 +1202,25 @@
     nameInput.focus();
   }
 
-  function enterSunset() {
-    state = 'sunset';
+  function enterSecretEnding() {
+    state = 'secret_ending';
     sunsetFade = 1.0;
     stars = [];
-    for (let i = 0; i < 28; i++) {
-      stars.push({ x: Math.random() * W, y: Math.random() * 68, phase: Math.random() * 6.28 });
-    }
+    for (let i = 0; i < 42; i++) stars.push({ x: Math.random() * W, y: Math.random() * 94, phase: Math.random() * 6.28 });
     fireflies = [];
-    for (let i = 0; i < 16; i++) {
-      fireflies.push({
-        x: 150 + Math.random() * 126, y: 120 + Math.random() * 75,
-        vy: -8 - Math.random() * 10, phase: Math.random() * 6.28
-      });
-    }
-    birds = [
-      { x: 120, y: 68, speed: 12 },
-      { x: 140, y: 74, speed: 11 },
-      { x: 280, y: 62, speed: 13 }
-    ];
+    for (let i = 0; i < 20; i++) fireflies.push({ x: 165 + Math.random() * 182, y: 150 + Math.random() * 88, vy: -8 - Math.random() * 9, phase: Math.random() * 6.28 });
+    birds = [{ x: 120, y: 88, speed: 12 }, { x: 146, y: 95, speed: 10 }, { x: 310, y: 80, speed: 14 }, { x: 332, y: 87, speed: 13 }];
+    shootingStars = [{ x: 180, y: 24, vx: 110, vy: 36, active: false, cd: 3.5 }];
     hearts = [];
-    for (let i = 0; i < 6; i++) {
-      hearts.push({ x: 204 + Math.random() * 20, y: 150 + Math.random() * 20, vy: -12 - Math.random() * 10, phase: Math.random() * 6 });
-    }
-    setOverlay('sunset');
+    for (let i = 0; i < 8; i++) hearts.push({ x: 242 + Math.random() * 28, y: 186 + Math.random() * 24, vy: -12 - Math.random() * 10, phase: Math.random() * 6 });
+    setOverlay('secret_ending');
     startLullaby();
     syncTouchControls();
   }
 
   playBtn.addEventListener('click', () => startAtStage(0));
   changeBtn.addEventListener('click', returnToTitle);
-  sunsetBtn.addEventListener('click', enterSunset);
+  secretBtn.addEventListener('click', enterSecretEnding);
   document.querySelectorAll('.stage-pill').forEach(btn => {
     btn.addEventListener('click', () => startAtStage(parseInt(btn.dataset.stage, 10)));
   });
@@ -1126,77 +1271,1442 @@
   bindTouch('btn-right', 'right', false);
   bindTouch('btn-jump', 'jump', true);
 
-  function doSwimStroke() {
-    player.vy = SWIM_VY;
-    sfx.swim();
-    spawnBubble(player.x + 7, player.y + 4, 2);
-  }
-
-  function spawnBubble(x, y, count = 1) {
-    for (let i = 0; i < count; i++) {
-      bubbles.push({
-        x: x + (Math.random() - 0.5) * 6, y: y + (Math.random() - 0.5) * 4,
-        r: 1 + (Math.random() < 0.45 ? 1 : 0), vy: -22 - Math.random() * 18, phase: Math.random() * 6.28
-      });
+  // --- 100% Crisp Mario x Minecraft Block Pixel Art Helpers ---
+  function drawNESCloud(x, y, size) {
+    const cx = Math.round(x), cy = Math.round(y);
+    const w = size === 'big' ? 56 : 32;
+    // Black pixel outline
+    ctx.fillStyle = '#000';
+    ctx.fillRect(cx + 2, cy + 8, w - 4, 12);
+    ctx.fillRect(cx, cy + 10, w, 8);
+    ctx.fillRect(cx + 6, cy + 3, 14, 8);
+    if (size === 'big') {
+      ctx.fillRect(cx + 18, cy, 18, 10);
+      ctx.fillRect(cx + 34, cy + 3, 14, 8);
+    } else {
+      ctx.fillRect(cx + 12, cy + 1, 10, 10);
+    }
+    // Pure white cloud interior
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cx + 2, cy + 9, w - 4, 9);
+    ctx.fillRect(cx + 1, cy + 11, w - 2, 6);
+    ctx.fillRect(cx + 7, cy + 4, 12, 7);
+    if (size === 'big') {
+      ctx.fillRect(cx + 19, cy + 1, 16, 9);
+      ctx.fillRect(cx + 35, cy + 4, 12, 7);
+    } else {
+      ctx.fillRect(cx + 13, cy + 2, 8, 9);
+    }
+    // Iconic NES sky-blue scalloped bottom shadow
+    ctx.fillStyle = '#70d0ff';
+    for (let i = 4; i < w - 5; i += 8) {
+      ctx.fillRect(cx + i, cy + 16, 5, 2);
     }
   }
 
-  function isPitAt(px) {
-    const tx = Math.floor(px / TILE);
-    return cur.pits.some(([a, b]) => tx >= a && tx <= b);
+  function drawMinecraftCloud(x, y, w) {
+    const cx = Math.round(x), cy = Math.round(y);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(cx - 1, cy - 1, w + 2, 12);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cx, cy, w, 8);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(cx, cy + 8, w, 2);
+  }
+
+  function drawNESHill(x, baseY, tall = false) {
+    const hx = Math.round(x);
+    const rows = tall ? 20 : 14;
+    for (let r = 0; r < rows; r++) {
+      const half = Math.floor(r * 1.4) + 5;
+      const py = baseY - (rows - r) * 2;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(hx - half - 2, py, half * 2 + 4, 2);
+      ctx.fillStyle = '#00a800';
+      ctx.fillRect(hx - half, py, half * 2, 2);
+    }
+    // Iconic NES hill black eyes & dark green spots
+    ctx.fillStyle = '#000';
+    ctx.fillRect(hx - 6, baseY - rows - 4, 2, 5);
+    ctx.fillRect(hx + 3, baseY - rows - 2, 2, 5);
+    ctx.fillStyle = '#006800';
+    ctx.fillRect(hx - 14, baseY - 8, 4, 2);
+    ctx.fillRect(hx + 10, baseY - 6, 4, 2);
+  }
+
+  function drawNESBush(x, baseY, wTiles = 2) {
+    const bx = Math.round(x), bw = wTiles * 16;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(bx - 1, baseY - 10, bw + 2, 10);
+    ctx.fillRect(bx + 3, baseY - 14, bw - 6, 5);
+    ctx.fillRect(bx + 8, baseY - 17, Math.max(8, bw - 16), 4);
+    ctx.fillStyle = '#80d010';
+    ctx.fillRect(bx, baseY - 9, bw, 9);
+    ctx.fillRect(bx + 4, baseY - 13, bw - 8, 5);
+    ctx.fillRect(bx + 9, baseY - 16, Math.max(6, bw - 18), 4);
+    ctx.fillStyle = '#00a800';
+    ctx.fillRect(bx + 5, baseY - 5, 3, 2);
+    ctx.fillRect(bx + bw - 9, baseY - 6, 3, 2);
+    ctx.fillRect(bx + Math.floor(bw / 2) - 1, baseY - 11, 2, 2);
+  }
+
+  function drawNESCastle(x, baseY) {
+    const cx = Math.round(x);
+    // Upper tower (48x32)
+    const ux = cx + 16, uy = baseY - 72;
+    ctx.fillStyle = '#c84c0c';
+    ctx.fillRect(ux, uy + 8, 48, 32);
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = '#c84c0c';
+      ctx.fillRect(ux + i * 20, uy, 8, 8);
+      ctx.fillStyle = '#fcbcb0';
+      ctx.fillRect(ux + i * 20, uy, 8, 1);
+      ctx.strokeStyle = '#000';
+      ctx.strokeRect(ux + i * 20 + 0.5, uy + 0.5, 7, 8);
+    }
+    ctx.fillStyle = '#000';
+    for (let r = 8; r < 40; r += 8) ctx.fillRect(ux, uy + r, 48, 1);
+    for (let r = 8; r < 40; r += 8) {
+      const off = (r / 8) % 2 === 0 ? 0 : 8;
+      for (let c = off; c < 48; c += 16) ctx.fillRect(ux + c, uy + r, 1, 8);
+    }
+    ctx.fillRect(ux + 10, uy + 14, 8, 14);
+    ctx.fillRect(ux + 30, uy + 14, 8, 14);
+
+    // Lower fortress wall (80x32)
+    const ly = baseY - 40;
+    ctx.fillStyle = '#c84c0c';
+    ctx.fillRect(cx, ly + 8, 80, 32);
+    for (let i = 0; i < 5; i++) {
+      ctx.fillStyle = '#c84c0c';
+      ctx.fillRect(cx + i * 18, ly, 8, 8);
+      ctx.fillStyle = '#fcbcb0';
+      ctx.fillRect(cx + i * 18, ly, 8, 1);
+      ctx.strokeStyle = '#000';
+      ctx.strokeRect(cx + i * 18 + 0.5, ly + 0.5, 7, 8);
+    }
+    ctx.fillStyle = '#000';
+    for (let r = 8; r < 40; r += 8) ctx.fillRect(cx, ly + r, 80, 1);
+    for (let r = 8; r < 40; r += 8) {
+      const off = (r / 8) % 2 === 0 ? 0 : 8;
+      for (let c = off; c < 80; c += 16) ctx.fillRect(cx + c, ly + r, 1, 8);
+    }
+    ctx.strokeStyle = '#000';
+    ctx.strokeRect(cx + 0.5, ly + 8.5, 79, 31);
+    // Pixel-stepped arched doorway
+    ctx.fillStyle = '#000';
+    ctx.fillRect(cx + 31, baseY - 22, 18, 22);
+    ctx.fillRect(cx + 33, baseY - 25, 14, 4);
+    ctx.fillRect(cx + 35, baseY - 27, 10, 3);
+  }
+
+  function drawMinecraftTree(x, baseY, tall = false) {
+    const tx = Math.round(x);
+    const trunkH = tall ? 40 : 28;
+    // Blocky Oak Wood Trunk
+    ctx.fillStyle = '#000';
+    ctx.fillRect(tx + 9, baseY - trunkH, 10, trunkH);
+    ctx.fillStyle = '#6b4423';
+    ctx.fillRect(tx + 10, baseY - trunkH, 8, trunkH);
+    ctx.fillStyle = '#4e3018';
+    ctx.fillRect(tx + 12, baseY - trunkH + 4, 2, 10);
+    ctx.fillRect(tx + 15, baseY - 12, 2, 8);
+    // Blocky Pixel Leaf Canopy
+    const cy = baseY - trunkH - 22;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(tx - 1, cy + 5, 30, 18);
+    ctx.fillRect(tx + 5, cy - 1, 18, 8);
+    ctx.fillStyle = '#2d8a22';
+    ctx.fillRect(tx, cy + 6, 28, 16);
+    ctx.fillRect(tx + 6, cy, 16, 8);
+    // Pixel leaf dither blocks
+    ctx.fillStyle = '#52c434';
+    ctx.fillRect(tx + 2, cy + 8, 4, 4); ctx.fillRect(tx + 10, cy + 2, 4, 4);
+    ctx.fillRect(tx + 18, cy + 8, 4, 4); ctx.fillRect(tx + 12, cy + 12, 4, 4);
+    ctx.fillStyle = '#1b5e14';
+    ctx.fillRect(tx + 6, cy + 14, 4, 4); ctx.fillRect(tx + 20, cy + 14, 4, 4);
+  }
+
+  function drawPixelTorch(x, baseY, color = 'amber') {
+    // Crisp blocky Minecraft torch post (zero radial blur!)
+    const lx = Math.round(x), ly = Math.round(baseY);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(lx + 1, ly - 24, 6, 24);
+    ctx.fillStyle = '#5c3a21';
+    ctx.fillRect(lx + 2, ly - 20, 4, 20);
+    ctx.fillStyle = '#8b5a2b';
+    ctx.fillRect(lx + 2, ly - 20, 2, 18);
+    // Animated blocky pixel flame
+    const f = Math.floor(frame / 8) % 2;
+    ctx.fillStyle = color === 'cyan' ? '#06b6d4' : '#ea580c';
+    ctx.fillRect(lx + 1, ly - 26 - f, 6, 6 + f);
+    ctx.fillStyle = color === 'cyan' ? '#a5f3fc' : '#fde047';
+    ctx.fillRect(lx + 2, ly - 25 - f, 4, 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(lx + 3, ly - 24, 2, 2);
+    // Tiny rising pixel spark
+    const spY = ly - 30 - ((frame >> 2) % 8);
+    ctx.fillStyle = color === 'cyan' ? '#67e8f9' : '#facc15';
+    ctx.fillRect(lx + 2 + ((frame >> 3) % 3), spY, 2, 2);
+  }
+
+  function drawWoodSign(x, baseY) {
+    const sx = Math.round(x), sy = Math.round(baseY);
+    ctx.fillStyle = '#000'; ctx.fillRect(sx + 9, sy - 16, 5, 16);
+    ctx.fillStyle = '#6b4423'; ctx.fillRect(sx + 10, sy - 16, 3, 16);
+    ctx.fillStyle = '#000'; ctx.fillRect(sx - 1, sy - 25, 24, 12);
+    ctx.fillStyle = '#8d5b32'; ctx.fillRect(sx, sy - 24, 22, 10);
+    ctx.fillStyle = '#b07b4f'; ctx.fillRect(sx, sy - 24, 22, 2);
+    ctx.fillStyle = '#fff59d'; ctx.fillRect(sx + 5, sy - 20, 10, 2); ctx.fillRect(sx + 13, sy - 21, 2, 4);
+  }
+
+  function drawGroundTile(x, y, theme, isTop) {
+    if (theme === 'overworld') {
+      // Exact classic cracked NES Super Mario Bros. ground block (Image 2!)
+      ctx.fillStyle = '#c84c0c'; ctx.fillRect(x, y, TILE, TILE);
+      ctx.fillStyle = '#fcbcb0';
+      ctx.fillRect(x + 1, y, 8, 1); ctx.fillRect(x, y + 1, 1, 8);
+      ctx.fillRect(x + 11, y, 4, 1); ctx.fillRect(x + 10, y + 1, 1, 4);
+      ctx.fillRect(x + 1, y + 11, 5, 1); ctx.fillRect(x + 8, y + 7, 7, 1);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x + 9, y, 1, 9); ctx.fillRect(x + 15, y, 1, 16);
+      ctx.fillRect(x, y + 9, 9, 1); ctx.fillRect(x + 9, y + 5, 7, 1);
+      ctx.fillRect(x + 6, y + 10, 1, 6); ctx.fillRect(x, y + 15, 16, 1);
+    } else if (theme === 'underground') {
+      // NES cyan underground block + Minecraft diamond/emerald ore pixel flecks
+      ctx.fillStyle = '#007880'; ctx.fillRect(x, y, TILE, TILE);
+      ctx.fillStyle = '#00d0d8';
+      ctx.fillRect(x + 1, y + 1, 6, 1); ctx.fillRect(x + 9, y + 1, 6, 1);
+      ctx.fillRect(x + 1, y + 9, 13, 1);
+      if (!isTop && ((x / TILE + y / TILE) % 5 === 0)) {
+        ctx.fillStyle = '#67e8f9';
+        ctx.fillRect(x + 4, y + 4, 3, 2); ctx.fillRect(x + 10, y + 11, 3, 2);
+      }
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x + 7, y, 1, 8); ctx.fillRect(x, y + 8, TILE, 1);
+      ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x, y + 15, TILE, 1);
+    } else if (theme === 'underwater') {
+      // Blocky Minecraft Prismarine / Ocean Stone tile
+      ctx.fillStyle = '#1b4d89'; ctx.fillRect(x, y, TILE, TILE);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(x + 2, y + 2, 5, 4); ctx.fillRect(x + 9, y + 8, 5, 4);
+      if (isTop) { ctx.fillStyle = '#7dd3fc'; ctx.fillRect(x, y, TILE, 2); }
+      ctx.fillStyle = '#081830';
+      ctx.fillRect(x, y + 7, TILE, 1); ctx.fillRect(x + 8, y, 1, 8);
+      ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x, y + 15, TILE, 1);
+    } else if (theme === 'forest') {
+      // Authentic 16x16 Minecraft Grass Block on pixelated Dirt
+      ctx.fillStyle = '#6b4423'; ctx.fillRect(x, y, TILE, TILE);
+      // Pixel dirt speckles
+      ctx.fillStyle = '#4e3018';
+      ctx.fillRect(x + 2, y + 7, 2, 2); ctx.fillRect(x + 10, y + 11, 3, 2); ctx.fillRect(x + 5, y + 13, 2, 2);
+      ctx.fillStyle = '#8c5d36';
+      ctx.fillRect(x + 6, y + 8, 2, 2); ctx.fillRect(x + 12, y + 6, 2, 2); ctx.fillRect(x + 2, y + 12, 2, 2);
+      if (isTop) {
+        ctx.fillStyle = '#3ca62c'; ctx.fillRect(x, y, TILE, 4);
+        ctx.fillStyle = '#68d44c'; ctx.fillRect(x, y, TILE, 2);
+        // Blocky overhanging grass pixels
+        ctx.fillStyle = '#3ca62c';
+        ctx.fillRect(x + 2, y + 4, 3, 2); ctx.fillRect(x + 8, y + 4, 2, 3); ctx.fillRect(x + 12, y + 4, 3, 2);
+      }
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x, y + 15, TILE, 1);
+    } else {
+      // Classic NES grey castle stone block
+      ctx.fillStyle = '#787878'; ctx.fillRect(x, y, TILE, TILE);
+      ctx.fillStyle = '#bcbcbc'; ctx.fillRect(x + 1, y + 1, TILE - 2, 2);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x, y + 7, TILE, 1); ctx.fillRect(x + 8, y, 1, 8);
+      ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x, y + 15, TILE, 1);
+    }
+  }
+
+  function drawPipe(px, ph, style = 'emerald') {
+    const py = GROUND_Y - ph;
+    const isStone = style === 'stone';
+    const isMarble = style === 'marble';
+    const cMain = isStone ? '#808080' : (isMarble ? '#38bdf8' : '#00b800');
+    const cHi   = isStone ? '#dcdcdc' : (isMarble ? '#bae6fd' : '#80d010');
+    const cDark = isStone ? '#484848' : (isMarble ? '#0284c7' : '#007800');
+    ctx.fillStyle = cMain; ctx.fillRect(px + 2, py + 8, 28, ph - 8); ctx.fillRect(px, py, 32, 8);
+    ctx.fillStyle = cHi;   ctx.fillRect(px + 4, py + 1, 6, 6); ctx.fillRect(px + 6, py + 9, 5, ph - 9);
+    ctx.fillStyle = cDark; ctx.fillRect(px + 24, py + 1, 6, 6); ctx.fillRect(px + 22, py + 9, 6, ph - 9);
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+    ctx.strokeRect(px + 0.5, py + 0.5, 31, 7); ctx.strokeRect(px + 2.5, py + 8.5, 27, ph - 9);
+  }
+
+  function drawPiranha(px, pipeH, phase, dark) {
+    const rise = Math.max(0, Math.sin(frame * 0.05 + phase) * 15);
+    if (rise <= 2) return;
+    const py = GROUND_Y - pipeH - rise;
+    ctx.fillStyle = '#000'; ctx.fillRect(px + 12, py + 7, 8, rise);
+    ctx.fillStyle = dark ? '#00a8a8' : '#00a800'; ctx.fillRect(px + 13, py + 7, 6, rise);
+    ctx.fillStyle = '#000'; ctx.fillRect(px + 8, py - 1, 16, 11);
+    ctx.fillStyle = dark ? '#dc2626' : '#d82800'; ctx.fillRect(px + 9, py, 14, 9);
+    ctx.fillStyle = '#000'; ctx.fillRect(px + 10, py + 4, 12, 1);
+    ctx.fillStyle = '#fff'; ctx.fillRect(px + 11, py + 1, 2, 2); ctx.fillRect(px + 18, py + 2, 2, 2);
+  }
+
+  function drawBlock(b) {
+    const x = b.x, y = b.y - b.bump;
+    if (b.t === '?' || b.t === 'P') {
+      if (b.used) {
+        ctx.fillStyle = '#8c5a32'; ctx.fillRect(x, y, TILE, TILE);
+        ctx.strokeStyle = '#000'; ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x + 2, y + 2, 1, 1); ctx.fillRect(x + 13, y + 2, 1, 1);
+        ctx.fillRect(x + 2, y + 13, 1, 1); ctx.fillRect(x + 13, y + 13, 1, 1);
+        return;
+      }
+      ctx.fillStyle = '#000'; ctx.fillRect(x, y, TILE, TILE);
+      ctx.fillStyle = ['#fc9838', '#ffb030', '#e47818'][Math.floor(frame / 12) % 3];
+      ctx.fillRect(x + 1, y + 1, TILE - 2, TILE - 2);
+      ctx.fillStyle = '#ffd8a0'; ctx.fillRect(x + 1, y + 1, TILE - 3, 1); ctx.fillRect(x + 1, y + 1, 1, TILE - 3);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x + 2, y + 2, 1, 1); ctx.fillRect(x + 13, y + 2, 1, 1);
+      ctx.fillRect(x + 2, y + 13, 1, 1); ctx.fillRect(x + 13, y + 13, 1, 1);
+      // Iconic pixel '?' with crisp shadow
+      ctx.fillRect(x + 6, y + 4, 5, 2); ctx.fillRect(x + 9, y + 6, 2, 3); ctx.fillRect(x + 7, y + 8, 3, 2); ctx.fillRect(x + 7, y + 11, 2, 2);
+      ctx.fillStyle = '#c84c0c';
+      ctx.fillRect(x + 5, y + 3, 5, 2); ctx.fillRect(x + 8, y + 5, 2, 3); ctx.fillRect(x + 6, y + 7, 3, 2); ctx.fillRect(x + 6, y + 10, 2, 2);
+    } else if (b.t === 'S') {
+      // Classic NES beveled staircase block
+      const isWarm = cur.theme === 'overworld' || cur.theme === 'forest';
+      ctx.fillStyle = isWarm ? '#c84c0c' : '#787878'; ctx.fillRect(x, y, TILE, TILE);
+      ctx.fillStyle = isWarm ? '#fcbcb0' : '#d4d4d4';
+      ctx.fillRect(x, y, TILE, 2); ctx.fillRect(x, y, 2, TILE);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x + 14, y, 2, TILE); ctx.fillRect(x, y + 14, TILE, 2);
+      ctx.strokeStyle = '#000'; ctx.strokeRect(x + 4.5, y + 4.5, 7, 7);
+    } else if (b.t === 'C') {
+      drawGroundTile(x, y, 'underwater', false);
+    } else if (b.t === 'BR') {
+      // Minecraft oak bridge plank block
+      ctx.fillStyle = '#9c6632'; ctx.fillRect(x, y, TILE, 8);
+      ctx.fillStyle = '#d49a5a'; ctx.fillRect(x, y, TILE, 2);
+      ctx.fillStyle = '#000';
+      ctx.strokeStyle = '#000'; ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, 7);
+      ctx.fillRect(x + 7, y, 1, 8);
+    } else {
+      // Classic NES brick block (Image 2!) / Minecraft oak plank on forest
+      if (cur.theme === 'forest') {
+        ctx.fillStyle = '#9c6b3b'; ctx.fillRect(x, y, TILE, TILE);
+        ctx.fillStyle = '#c49058'; ctx.fillRect(x, y + 1, TILE, 2); ctx.fillRect(x, y + 9, TILE, 2);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x, y + 7, TILE, 1); ctx.fillRect(x, y + 15, TILE, 1);
+        ctx.fillRect(x + 7, y, 1, 8); ctx.fillRect(x + 15, y, 1, 16);
+      } else {
+        const base = cur.theme === 'underground' ? '#008890' : (cur.theme === 'castle' ? '#787878' : '#c84c0c');
+        const hi   = cur.theme === 'underground' ? '#40f0f8' : (cur.theme === 'castle' ? '#bcbcbc' : '#fc9838');
+        ctx.fillStyle = base; ctx.fillRect(x, y, TILE, TILE);
+        ctx.fillStyle = hi;
+        ctx.fillRect(x, y, TILE, 1); ctx.fillRect(x, y + 4, TILE, 1);
+        ctx.fillRect(x, y + 8, TILE, 1); ctx.fillRect(x, y + 12, TILE, 1);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x, y + 3, TILE, 1); ctx.fillRect(x, y + 7, TILE, 1);
+        ctx.fillRect(x, y + 11, TILE, 1); ctx.fillRect(x, y + 15, TILE, 1);
+        ctx.fillRect(x + 7, y, 1, 4); ctx.fillRect(x + 15, y, 1, 4);
+        ctx.fillRect(x + 3, y + 4, 1, 4); ctx.fillRect(x + 11, y + 4, 1, 4);
+        ctx.fillRect(x + 7, y + 8, 1, 4); ctx.fillRect(x + 15, y + 8, 1, 4);
+        ctx.fillRect(x + 3, y + 12, 1, 4); ctx.fillRect(x + 11, y + 12, 1, 4);
+      }
+    }
+  }
+
+  function drawSeaweed(x, baseY) {
+    const sx = Math.round(x);
+    for (let i = 0; i < 7; i++) {
+      const sway = Math.round(Math.sin(frame * 0.06 + i * 0.8 + sx * 0.05) * 2);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(sx + sway - 1, baseY - i * 6 - 6, 6, 6);
+      ctx.fillStyle = i % 2 === 0 ? '#008844' : '#38d97c';
+      ctx.fillRect(sx + sway, baseY - i * 6 - 6, 4, 6);
+    }
+  }
+
+  // --- Handcrafted Pixel Background Props for All 5 Worlds ---
+  function drawPixelFence(x, baseY, posts = 4) {
+    const fx = Math.round(x);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(fx, baseY - 9, posts * 8 - 2, 3);
+    ctx.fillRect(fx, baseY - 4, posts * 8 - 2, 3);
+    ctx.fillStyle = '#a16207';
+    ctx.fillRect(fx, baseY - 8, posts * 8 - 2, 1);
+    ctx.fillRect(fx, baseY - 3, posts * 8 - 2, 1);
+    for (let i = 0; i < posts; i++) {
+      const px = fx + i * 8;
+      ctx.fillStyle = '#000'; ctx.fillRect(px, baseY - 12, 4, 12);
+      ctx.fillStyle = '#d97706'; ctx.fillRect(px + 1, baseY - 11, 2, 11);
+    }
+  }
+
+  function drawCoralCluster(x, baseY, color, hiColor) {
+    const cx = Math.round(x);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(cx + 3, baseY - 13, 6, 13);
+    ctx.fillRect(cx - 1, baseY - 9, 5, 6);
+    ctx.fillRect(cx + 8, baseY - 11, 5, 7);
+    ctx.fillStyle = color;
+    ctx.fillRect(cx + 4, baseY - 12, 4, 12);
+    ctx.fillRect(cx, baseY - 8, 4, 4);
+    ctx.fillRect(cx + 8, baseY - 10, 4, 5);
+    ctx.fillStyle = hiColor;
+    ctx.fillRect(cx + 4, baseY - 12, 2, 3);
+    ctx.fillRect(cx, baseY - 8, 2, 2);
+    ctx.fillRect(cx + 9, baseY - 10, 2, 2);
+  }
+
+  function drawMinecraftCottage(x, baseY) {
+    const cx = Math.round(x);
+    // Chimney + pixel smoke
+    ctx.fillStyle = '#000'; ctx.fillRect(cx + 26, baseY - 40, 8, 18);
+    ctx.fillStyle = '#64748b'; ctx.fillRect(cx + 27, baseY - 39, 6, 16);
+    const smY = (frame >> 3) % 12;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(cx + 28, baseY - 45 - smY, 4, 4);
+    ctx.fillRect(cx + 31, baseY - 52 - ((smY + 6) % 12), 4, 4);
+    // Stepped plank roof
+    ctx.fillStyle = '#000';
+    ctx.fillRect(cx - 2, baseY - 26, 40, 6);
+    ctx.fillRect(cx + 2, baseY - 31, 32, 6);
+    ctx.fillRect(cx + 6, baseY - 36, 24, 6);
+    ctx.fillStyle = '#7c2d12';
+    ctx.fillRect(cx - 1, baseY - 25, 38, 4);
+    ctx.fillRect(cx + 3, baseY - 30, 30, 5);
+    ctx.fillRect(cx + 7, baseY - 35, 22, 5);
+    // Timber walls
+    ctx.fillStyle = '#000'; ctx.fillRect(cx + 2, baseY - 21, 32, 21);
+    ctx.fillStyle = '#92400e'; ctx.fillRect(cx + 3, baseY - 20, 30, 20);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(cx + 5, baseY - 19, 26, 18);
+    // Door + warm lit window
+    ctx.fillStyle = '#451a03'; ctx.fillRect(cx + 7, baseY - 13, 8, 13);
+    ctx.fillStyle = '#000'; ctx.fillRect(cx + 19, baseY - 15, 10, 10);
+    ctx.fillStyle = '#fde047'; ctx.fillRect(cx + 20, baseY - 14, 8, 8);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(cx + 23, baseY - 14, 2, 8); ctx.fillRect(cx + 20, baseY - 11, 8, 2);
+  }
+
+  function drawCastleBanner(x, y) {
+    const bx = Math.round(x), by = Math.round(y);
+    const sway = Math.round(Math.sin(frame * 0.06 + bx * 0.05));
+    ctx.fillStyle = '#000';
+    ctx.fillRect(bx - 1, by - 1, 14, 28);
+    ctx.fillStyle = '#991b1b';
+    ctx.fillRect(bx, by, 12, 24);
+    // Tattered bottom pixel tips
+    ctx.fillRect(bx + sway, by + 24, 4, 4);
+    ctx.fillRect(bx + 8 + sway, by + 24, 4, 3);
+    // Gold emblem & top rod
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(bx - 2, by - 2, 16, 2);
+    ctx.fillRect(bx + 4, by + 6, 4, 8);
+    ctx.fillRect(bx + 2, by + 8, 8, 4);
+  }
+
+  function drawExamMonster(x, y) {
+    const hover = Math.round(Math.sin(exam.anim) * 3);
+    const glitch = (frame % 23 === 0) ? (Math.random() > 0.5 ? 2 : -2) : 0;
+    const ex = Math.round(x) + glitch;
+    const ey = Math.round(y - 42 + hover);
+    const dir = (player.x + player.w * 0.5) >= (exam.x + exam.w * 0.5) ? 1 : -1;
+    const dist = Math.hypot((player.x - exam.x), (player.y - (exam.y - 24)));
+    const closeAggro = dist < 110;
+
+    // Flickering cursed black & blood-red pixel aura bits (100% crisp pixel, no blur!)
+    for (let i = 0; i < 6; i++) {
+      const a = frame * 0.09 + i * 1.05;
+      const px = ex + 17 + Math.round(Math.cos(a) * 22);
+      const py = ey + 21 + Math.round(Math.sin(a * 1.3) * 24);
+      ctx.fillStyle = i % 2 === 0 ? '#7f1d1d' : '#09090b';
+      ctx.fillRect(px, py, 3, 3);
+    }
+
+    // Creepy twitching ink-black clawed hands reaching toward player
+    const clawBob = Math.round(Math.sin(frame * 0.25) * 2);
+    const clawX = dir > 0 ? ex + 33 : ex - 10;
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(clawX, ey + 20 + clawBob, 10, 4);
+    ctx.fillStyle = '#b91c1c';
+    ctx.fillRect(dir > 0 ? clawX + 8 : clawX - 2, ey + 18 + clawBob, 4, 2);
+    ctx.fillRect(dir > 0 ? clawX + 9 : clawX - 3, ey + 21 + clawBob, 4, 2);
+    ctx.fillRect(dir > 0 ? clawX + 8 : clawX - 2, ey + 24 + clawBob, 4, 2);
+
+    // Outer jagged dark shadow + stained cursed exam paper
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(ex - 2, ey - 2, 38, 42);
+    ctx.fillStyle = '#450a0a';
+    ctx.fillRect(ex - 1, ey - 1, 36, 40);
+    ctx.fillStyle = '#f3ebd8';
+    ctx.fillRect(ex, ey, 34, 38);
+
+    // Jagged torn bottom paper shreds
+    for (let sx = 0; sx < 34; sx += 4) {
+      const sh = (sx % 8 === 0) ? 5 : 2;
+      ctx.fillStyle = '#09090b'; ctx.fillRect(ex + sx, ey + 38, 4, sh + 1);
+      ctx.fillStyle = '#e7dcc4'; ctx.fillRect(ex + sx, ey + 38, 3, sh);
+    }
+
+    // Folded dog-eared corner + crimson ink blotches at top
+    ctx.fillStyle = '#d6c8ad'; ctx.fillRect(ex + 27, ey, 7, 7);
+    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(ex + 26, ey, 1, 8); ctx.fillRect(ex + 26, ey + 7, 8, 1);
+    ctx.fillStyle = '#991b1b';
+    ctx.fillRect(ex + 1, ey + 1, 8, 3);
+    ctx.fillRect(ex + 3, ey + 4, 2, 5 + (Math.floor(frame / 10) % 3));
+    ctx.fillRect(ex + 21, ey + 1, 4, 4);
+
+    // Faded blue ruled lines + red margin line
+    ctx.fillStyle = '#a5b4fc';
+    for (let ry = ey + 10; ry < ey + 36; ry += 5) ctx.fillRect(ex + 2, ry, 30, 1);
+    ctx.fillStyle = '#f87171';
+    ctx.fillRect(ex + 5, ey + 1, 1, 36);
+
+    // Giant cursed crimson "0Đ" with dripping red ink
+    ctx.fillStyle = '#450a0a';
+    ctx.fillRect(ex + 9, ey + 8, 7, 11); ctx.fillRect(ex + 19, ey + 8, 7, 11);
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(ex + 8, ey + 7, 7, 11); ctx.fillStyle = '#f3ebd8'; ctx.fillRect(ex + 10, ey + 9, 3, 7);
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(ex + 18, ey + 7, 7, 11); ctx.fillRect(ex + 16, ey + 12, 4, 2);
+    ctx.fillStyle = '#f3ebd8'; ctx.fillRect(ex + 20, ey + 9, 3, 7);
+    // Ink drips falling from 0Đ
+    ctx.fillStyle = '#b91c1c';
+    ctx.fillRect(ex + 10, ey + 18, 2, 2 + (Math.floor(frame / 8) % 3));
+    ctx.fillRect(ex + 21, ey + 18, 2, 3);
+
+    // Hollow deep-black eye sockets + glowing red pupils tracking the player + red ink tears
+    const eyeOff = dir > 0 ? 1 : -1;
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(ex + 5, ey + 21, 8, 6);
+    ctx.fillRect(ex + 21, ey + 21, 8, 6);
+    ctx.fillStyle = '#991b1b';
+    ctx.fillRect(ex + 7, ey + 27, 2, 3);
+    ctx.fillRect(ex + 24, ey + 27, 2, 2);
+    ctx.fillStyle = closeAggro && frame % 6 < 3 ? '#fef08a' : '#ff1744';
+    ctx.fillRect(ex + 8 + eyeOff, ey + 23, 3, 2);
+    ctx.fillRect(ex + 24 + eyeOff, ey + 23, 3, 2);
+
+    // Unhinged snapping horror maw with double-row pixel fangs
+    const mouthH = closeAggro ? (7 + (Math.floor(frame / 4) % 3)) : (5 + (Math.floor(frame / 7) % 2));
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(ex + 6, ey + 30, 22, mouthH);
+    ctx.fillStyle = '#7f1d1d';
+    ctx.fillRect(ex + 8, ey + 32, 18, Math.max(1, mouthH - 3));
+    ctx.fillStyle = '#fff';
+    for (let tx = 0; tx < 4; tx++) {
+      ctx.fillRect(ex + 8 + tx * 5, ey + 30, 2, 2);
+      ctx.fillRect(ex + 10 + tx * 5, ey + 30 + mouthH - 2, 2, 2);
+    }
+  }
+
+  function drawLifeHeart(x, y) {
+    const hx = Math.round(x), hy = Math.round(y);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(hx + 1, hy, 4, 2); ctx.fillRect(hx + 7, hy, 4, 2);
+    ctx.fillRect(hx, hy + 1, 12, 5);
+    ctx.fillRect(hx + 1, hy + 6, 10, 2);
+    ctx.fillRect(hx + 3, hy + 8, 6, 2);
+    ctx.fillRect(hx + 5, hy + 10, 2, 1);
+    ctx.fillStyle = '#ff1744';
+    ctx.fillRect(hx + 2, hy + 1, 3, 2); ctx.fillRect(hx + 7, hy + 1, 3, 2);
+    ctx.fillRect(hx + 1, hy + 2, 10, 3);
+    ctx.fillRect(hx + 2, hy + 5, 8, 2);
+    ctx.fillRect(hx + 4, hy + 7, 4, 2);
+    ctx.fillRect(hx + 5, hy + 9, 2, 1);
+    ctx.fillStyle = '#ff80ab'; ctx.fillRect(hx + 2, hy + 2, 2, 2);
+    ctx.fillStyle = '#fff'; ctx.fillRect(hx + 2, hy + 2, 1, 1);
+  }
+
+  // --- Character & Enemy Sprites (Lowered Twin Space Buns & Side Part 7/3) ---
+  function drawPrincessSprite(x, y, facing, animFrame, grounded, celebrating, hasShield) {
+    ctx.save();
+    ctx.translate(Math.round(x + 7), Math.round(y + 12));
+    ctx.scale(facing, 1);
+    const bob = celebrating
+      ? -Math.abs(Math.round(Math.sin(frame * 0.18) * 3))
+      : (grounded && Math.abs(player.vx) > 2 ? Math.round(Math.sin(animFrame) * 1.2) : 0);
+
+    // Subtle crisp golden pixel shield outline when shielded
+    if (hasShield && frame % 8 < 5) {
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-10, -13 + bob, 20, 1);
+      ctx.fillRect(-10, 12, 20, 1);
+      ctx.fillRect(-10, -12 + bob, 1, 24);
+      ctx.fillRect(9, -12 + bob, 1, 24);
+    }
+
+    // Lowered twin space buns (at ear/temple height) with crisp black outline & red hair ties
+    ctx.fillStyle = '#1a0e0a';
+    ctx.fillRect(-9, -6 + bob, 4, 5);
+    ctx.fillRect(5, -6 + bob, 4, 5);
+    ctx.fillRect(-6, -11 + bob, 12, 10);
+    ctx.fillStyle = '#3b241d';
+    ctx.fillRect(-8, -5 + bob, 2, 3);
+    ctx.fillRect(6, -5 + bob, 2, 3);
+    ctx.fillRect(-5, -10 + bob, 10, 8);
+    ctx.fillStyle = '#e53935';
+    ctx.fillRect(-6, -5 + bob, 1, 2);
+    ctx.fillRect(5, -5 + bob, 1, 2);
+
+    // Face, bangs, two sparkling eyes & rosy cheeks
+    ctx.fillStyle = '#ffe0c7';
+    ctx.fillRect(-5, -7 + bob, 10, 8);
+    ctx.fillStyle = '#4a2e25';
+    ctx.fillRect(-5, -9 + bob, 10, 3);
+    ctx.fillRect(-5, -6 + bob, 2, 2);
+    ctx.fillStyle = '#181010';
+    ctx.fillRect(-3, -4 + bob, 2, 2);
+    ctx.fillRect(2, -4 + bob, 2, 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-3, -4 + bob, 1, 1);
+    ctx.fillRect(2, -4 + bob, 1, 1);
+    ctx.fillStyle = '#ff9aa2';
+    ctx.fillRect(-5, -2 + bob, 2, 1);
+    ctx.fillRect(4, -2 + bob, 2, 1);
+
+    // White school shirt & black ribbon bow tie
+    ctx.fillStyle = '#000';
+    ctx.fillRect(-6, 1 + bob, 12, 6);
+    ctx.fillStyle = '#f8f9fa';
+    ctx.fillRect(-5, 1 + bob, 10, 5);
+    ctx.fillStyle = '#1e2228';
+    ctx.fillRect(-1, 2 + bob, 3, 2);
+    ctx.fillRect(-2, 3 + bob, 1, 2);
+    ctx.fillRect(2, 3 + bob, 1, 2);
+
+    // Pleated dark skirt
+    ctx.fillStyle = '#1e2228';
+    ctx.fillRect(-6, 6 + bob, 12, 4);
+    ctx.fillStyle = '#3a404c';
+    ctx.fillRect(-3, 6 + bob, 1, 4);
+    ctx.fillRect(2, 6 + bob, 1, 4);
+
+    // Animated legs & dark shoes
+    const leg = !grounded
+      ? (inWaterZone ? Math.round(Math.sin(frame * 0.35) * 2) : 2)
+      : (Math.abs(player.vx) > 2 ? Math.round(Math.sin(animFrame) * 2.5) : 0);
+    ctx.fillStyle = '#ffe0c7';
+    ctx.fillRect(-4 + leg, 10, 2, 2);
+    ctx.fillRect(2 - leg, 10, 2, 2);
+    ctx.fillStyle = '#1a1a1a';
+    ctx.fillRect(-4 + leg, 11, 3, 1);
+    ctx.fillRect(1 - leg, 11, 3, 1);
+    ctx.restore();
+  }
+
+  function drawPrinceSprite(x, y, facing, animFrame, grounded, celebrating, hasShield) {
+    ctx.save();
+    ctx.translate(Math.round(x + 7), Math.round(y + 12));
+    ctx.scale(facing, 1);
+    const bob = celebrating
+      ? -Math.abs(Math.round(Math.sin(frame * 0.18 + 0.8) * 3))
+      : (grounded && Math.abs(player.vx) > 2 ? Math.round(Math.sin(animFrame) * 1.2) : 0);
+
+    if (hasShield && frame % 8 < 5) {
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-10, -14 + bob, 20, 1);
+      ctx.fillRect(-10, 12, 20, 1);
+      ctx.fillRect(-10, -13 + bob, 1, 25);
+      ctx.fillRect(9, -13 + bob, 1, 25);
+    }
+
+    // Golden crown with red jewel
+    ctx.fillStyle = '#000';
+    ctx.fillRect(-5, -14 + bob, 10, 4);
+    ctx.fillStyle = '#ffd54f';
+    ctx.fillRect(-4, -13 + bob, 8, 3);
+    ctx.fillRect(-4, -15 + bob, 2, 2);
+    ctx.fillRect(-1, -16 + bob, 2, 3);
+    ctx.fillRect(2, -15 + bob, 2, 2);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(-1, -12 + bob, 2, 1);
+
+    // Dark hair with clear side part 7/3 (longer swept bangs on 7-side, visible part gap, neat 3-side)
+    ctx.fillStyle = '#181822';
+    ctx.fillRect(-6, -10 + bob, 12, 5);
+    ctx.fillStyle = '#f6cfa9';
+    ctx.fillRect(-5, -7 + bob, 10, 8);
+    ctx.fillStyle = '#181822';
+    ctx.fillRect(-6, -8 + bob, 6, 3); // 7-side swept fringe
+    ctx.fillRect(-5, -5 + bob, 3, 1);
+    ctx.fillRect(3, -8 + bob, 3, 2);  // 3-side neat fringe
+    ctx.fillStyle = '#f6cfa9';
+    ctx.fillRect(1, -9 + bob, 1, 2);  // Crisp 7/3 part line
+
+    // Eyes & gentle smile
+    ctx.fillStyle = '#141418';
+    ctx.fillRect(-3, -4 + bob, 2, 2);
+    ctx.fillRect(2, -4 + bob, 2, 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-3, -4 + bob, 1, 1);
+    ctx.fillRect(2, -4 + bob, 1, 1);
+    ctx.fillStyle = '#c97b63';
+    ctx.fillRect(-1, -1 + bob, 2, 1);
+
+    // White oversized t-shirt + subtle chest line
+    ctx.fillStyle = '#000';
+    ctx.fillRect(-6, 1 + bob, 12, 6);
+    ctx.fillStyle = '#f8f9fa';
+    ctx.fillRect(-5, 1 + bob, 10, 5);
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(1, 3 + bob, 3, 1);
+
+    // Beige cargo pants & white sneakers
+    const leg = !grounded
+      ? (inWaterZone ? Math.round(Math.sin(frame * 0.35) * 2) : 2)
+      : (Math.abs(player.vx) > 2 ? Math.round(Math.sin(animFrame) * 2.5) : 0);
+    ctx.fillStyle = '#b9b09a';
+    ctx.fillRect(-4 + leg, 6 + bob, 4, 5);
+    ctx.fillRect(1 - leg, 6 + bob, 4, 5);
+    ctx.fillStyle = '#eceff1';
+    ctx.fillRect(-4 + leg, 10, 4, 2);
+    ctx.fillRect(1 - leg, 10, 4, 2);
+    ctx.restore();
+  }
+
+  function drawProtagonist(x, y, facing, animFrame, grounded, celebrating) {
+    if (selectedRole === 'princess') {
+      drawPrincessSprite(x, y, facing, animFrame, grounded, celebrating, !celebrating && player.shield);
+    } else {
+      drawPrinceSprite(x, y, facing, animFrame, grounded, celebrating, !celebrating && player.shield);
+    }
+  }
+
+  function drawPartner(x, y, facing, celebrating) {
+    if (selectedRole === 'princess') {
+      drawPrinceSprite(x, y, facing, 0, true, celebrating, false);
+    } else {
+      drawPrincessSprite(x, y, facing, 0, true, celebrating, false);
+    }
+  }
+
+  function drawEnemy(e) {
+    if (!e.alive && e.squishT <= 0) return;
+    const ex = Math.round(e.x), ey = Math.round(e.y);
+
+    if (!e.alive) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex - 1, ey + 7, 16, 6);
+      ctx.fillStyle = e.kind === 'buzzy' ? '#1e3a8a' : '#8d4a1e';
+      ctx.fillRect(ex, ey + 8, 14, 4);
+      return;
+    }
+
+    if (e.kind === 'goomba') {
+      const step = Math.floor(frame / 10) % 2;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex, ey - 1, 14, 10);
+      ctx.fillStyle = '#9c4a00';
+      ctx.fillRect(ex + 1, ey, 12, 8);
+      ctx.fillStyle = '#f8d8b8';
+      ctx.fillRect(ex + 3, ey + 8, 8, 3);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex + 3, ey + 3, 2, 3);
+      ctx.fillRect(ex + 9, ey + 3, 2, 3);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(ex + 4, ey + 4, 1, 1);
+      ctx.fillRect(ex + 9, ey + 4, 1, 1);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex + 1 + step, ey + 10, 4, 2);
+      ctx.fillRect(ex + 9 - step, ey + 10, 4, 2);
+    } else if (e.kind === 'koopa') {
+      if (e.shell) {
+        ctx.fillStyle = '#000';
+        ctx.fillRect(ex, ey + 2, 14, 10);
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(ex + 1, ey + 3, 12, 8);
+        ctx.fillStyle = '#bbf7d0';
+        ctx.fillRect(ex + 3, ey + 4, 8, 2);
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(ex + 2, ey + 10, 10, 2);
+      } else {
+        const dir = e.vx >= 0 ? 1 : -1;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(ex, ey - 2, 14, 14);
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(ex + (dir > 0 ? 1 : 5), ey + 1, 8, 8);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(ex + (dir > 0 ? 8 : 1), ey - 1, 5, 6);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(ex + (dir > 0 ? 11 : 2), ey, 1, 2);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(ex + 2, ey + 10, 4, 2);
+        ctx.fillRect(ex + 8, ey + 10, 4, 2);
+      }
+    } else if (e.kind === 'buzzy') {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex, ey, 14, 12);
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(ex + 1, ey + 1, 12, 8);
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillRect(ex + 3, ey + 2, 8, 2);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(ex + 3, ey + 6, 2, 2);
+      ctx.fillRect(ex + 9, ey + 6, 2, 2);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(ex + 2, ey + 10, 3, 2);
+      ctx.fillRect(ex + 9, ey + 10, 3, 2);
+    } else if (e.kind === 'hammerbro') {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex - 1, ey - 1, 16, 21);
+      // Green helmet & shell
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(ex, ey, 14, 6);
+      ctx.fillRect(ex + 1, ey + 10, 12, 7);
+      // Yellow face & belly
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(ex + 1, ey + 5, 10, 6);
+      ctx.fillRect(ex + 3, ey + 11, 7, 5);
+      // Eyes
+      ctx.fillStyle = '#000';
+      ctx.fillRect(ex + 3, ey + 6, 2, 2);
+      ctx.fillRect(ex + 7, ey + 6, 2, 2);
+      // Boots
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(ex + 1, ey + 17, 4, 3);
+      ctx.fillRect(ex + 9, ey + 17, 4, 3);
+    }
+  }
+
+  // --- Rescue Chamber (Crisp Block Pixel Castle Room) ---
+  function drawRescueChamber() {
+    ctx.fillStyle = '#1a1014'; ctx.fillRect(0, 0, W, H);
+    // Blocky masonry background grid
+    ctx.fillStyle = '#26181e';
+    for (let y = 0; y < GROUND_Y; y += 16) {
+      for (let x = ((y / 16) % 2) * 16; x < W; x += 32) {
+        ctx.fillRect(x + 1, y + 1, 30, 14);
+      }
+    }
+    // Blocky stained-glass rose window in center
+    ctx.fillStyle = '#000'; ctx.fillRect(W / 2 - 26, 84, 52, 56);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(W / 2 - 24, 86, 48, 52);
+    ctx.fillStyle = '#fbbf24'; ctx.fillRect(W / 2 - 18, 92, 36, 40);
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(W / 2 - 10, 100, 20, 24);
+    ctx.fillStyle = '#000'; ctx.fillRect(W / 2 - 1, 86, 2, 52); ctx.fillRect(W / 2 - 24, 111, 48, 2);
+
+    drawPixelTorch(128, GROUND_Y, 'amber');
+    drawPixelTorch(380, GROUND_Y, 'amber');
+    for (let tx = 0; tx < 32; tx++) {
+      if ((tx >= 1 && tx <= 4) || (tx >= 27 && tx <= 30)) {
+        ctx.fillStyle = '#d82800'; ctx.fillRect(tx * TILE, GROUND_Y + 8, TILE, H - GROUND_Y);
+        ctx.fillStyle = frame % 16 < 8 ? '#fc9838' : '#fde047'; ctx.fillRect(tx * TILE, GROUND_Y + 8, TILE, 4);
+        continue;
+      }
+      for (let ry = 0; ry < 3; ry++) drawGroundTile(tx * TILE, GROUND_Y + ry * TILE, 'castle', ry === 0);
+    }
+    ctx.fillStyle = '#b91c1c'; ctx.fillRect(192, GROUND_Y - 2, 128, 4);
+    ctx.fillStyle = '#fbbf24'; ctx.fillRect(192, GROUND_Y + 2, 128, 1);
+
+    drawProtagonist(226, GROUND_Y - 24, 1, 0, true, true);
+    drawPartner(272, GROUND_Y - 24, -1, true);
+    for (const h of hearts) { ctx.fillStyle = '#ff4081'; ctx.fillRect(Math.round(h.x), Math.round(h.y), 4, 4); }
+    for (const c of confetti) { ctx.fillStyle = c.color; ctx.fillRect(Math.round(c.x), Math.round(c.y), c.w, c.h); }
+  }
+
+  // --- Secret Ending: "Bình Minh Lặn" (100% Stepped Pixel x Minecraft Aesthetic!) ---
+  function drawSecretEnding() {
+    // Crisp stepped horizontal pixel sky bands (no smooth gradients)
+    const skyBands = ['#141236', '#261c4e', '#462866', '#743868', '#a84a64', '#d86c5c', '#f49a58', '#ffd068'];
+    const bandH = Math.ceil(174 / skyBands.length);
+    skyBands.forEach((col, i) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(0, i * bandH, W, bandH);
+    });
+
+    // Crisp pixel stars & shooting star
+    for (const s of stars) {
+      if (Math.sin(frame * 0.06 + s.phase) > -0.2) {
+        ctx.fillStyle = '#fff9d6';
+        ctx.fillRect(Math.round(s.x), Math.round(s.y), 2, 2);
+      }
+    }
+    for (const ss of shootingStars) {
+      if (!ss.active) continue;
+      ctx.fillStyle = '#fffbe0';
+      for (let k = 0; k < 5; k++) ctx.fillRect(Math.round(ss.x - k * 3), Math.round(ss.y - k), 2, 2);
+    }
+
+    // Blocky Minecraft Square Sun resting on the horizon
+    const sunY = Math.round(138 + Math.sin(frame * 0.015) * 2);
+    ctx.fillStyle = '#f4a261'; ctx.fillRect(W / 2 - 34, sunY - 6, 68, 44);
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(W / 2 - 26, sunY, 52, 38);
+    ctx.fillStyle = '#fff3b0'; ctx.fillRect(W / 2 - 18, sunY + 6, 36, 32);
+
+    // Blocky pixel clouds with golden sunlit undersides
+    for (let i = 0; i < 4; i++) {
+      const cx = Math.round(((i * 145 + frame * 0.14) % (W + 80)) - 40), cy = 58 + (i % 2) * 26;
+      ctx.fillStyle = '#000'; ctx.fillRect(cx - 1, cy - 1, 52, 12);
+      ctx.fillStyle = '#5c345c'; ctx.fillRect(cx, cy, 50, 7);
+      ctx.fillStyle = '#e68c82'; ctx.fillRect(cx, cy + 7, 50, 2);
+      ctx.fillStyle = '#ffe59a'; ctx.fillRect(cx, cy + 9, 50, 1);
+    }
+
+    // Stepped pixel coastal headlands & pixel lighthouse
+    ctx.fillStyle = '#1b142c';
+    ctx.fillRect(0, 152, 34, 22); ctx.fillRect(34, 160, 28, 14); ctx.fillRect(62, 166, 22, 8);
+    ctx.fillRect(W - 44, 148, 44, 26); ctx.fillRect(W - 76, 158, 32, 16); ctx.fillRect(W - 98, 166, 22, 8);
+    ctx.fillStyle = '#2d234a'; ctx.fillRect(W - 38, 130, 8, 18);
+    ctx.fillStyle = frame % 30 < 15 ? '#fde047' : '#fb923c'; ctx.fillRect(W - 36, 126, 4, 4);
+
+    // Pixel birds
+    ctx.fillStyle = '#140e20';
+    for (const b of birds) {
+      const flap = Math.sin(frame * 0.15 + b.y) > 0 ? 2 : -2;
+      const bx = Math.round(b.x), by = Math.round(b.y);
+      ctx.fillRect(bx, by, 2, 2); ctx.fillRect(bx - 2, by + flap, 2, 2); ctx.fillRect(bx + 2, by + flap, 2, 2);
+    }
+
+    // Stepped pixel ocean & shimmering horizon sun bars
+    const seaBands = ['#4c3264', '#382854', '#262044', '#181834', '#101228'];
+    const sH = Math.ceil((H - 174) / seaBands.length);
+    seaBands.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(0, 174 + i * sH, W, sH); });
+    for (let r = 0; r < 10; r++) {
+      const ry = 176 + r * 6;
+      const rw = Math.max(12, Math.round(68 - r * 5 + Math.sin(frame * 0.06 + r) * 8));
+      ctx.fillStyle = r < 4 ? '#ffda8a' : '#e68c7c';
+      ctx.fillRect(Math.round(W / 2 - rw / 2), ry, rw, 2);
+    }
+
+    // Blocky Minecraft Cliff Platform (Grass-block rim + dirt voxel rows)
+    for (let tx = 8; tx < 24; tx++) {
+      drawGroundTile(tx * TILE, 224, 'forest', true);
+      drawGroundTile(tx * TILE, 240, 'forest', false);
+      drawGroundTile(tx * TILE, 256, 'forest', false);
+      drawGroundTile(tx * TILE, 272, 'forest', false);
+    }
+    // Warm golden rim highlight on top edge of cliff
+    ctx.fillStyle = '#facc15'; ctx.fillRect(8 * TILE, 224, 16 * TILE, 2);
+
+    // Tiny blocky pixel wildflowers
+    for (let gx = 144; gx < 368; gx += 22) {
+      ctx.fillStyle = '#15803d'; ctx.fillRect(gx, 220, 2, 4);
+      if (gx % 44 === 0) { ctx.fillStyle = '#fef08a'; ctx.fillRect(gx - 1, 218, 4, 2); }
+      else { ctx.fillStyle = '#f472b6'; ctx.fillRect(gx - 1, 218, 4, 2); }
+    }
+
+    // Blocky pixel torch post beside them
+    drawPixelTorch(168, 224, 'amber');
+
+    // Both characters seated side-by-side (Girl with lowered twin buns + Prince with side part 7/3)
+    const swing = Math.round(Math.sin(frame * 0.07) * 2);
+    const gx = 236, gy = 204;
+    // Girl seated rear-view with lowered twin buns at ear/neck height
+    ctx.fillStyle = '#1a0e0a';
+    ctx.fillRect(gx - 4, gy + 1, 5, 5); ctx.fillRect(gx + 9, gy + 1, 5, 5);
+    ctx.fillStyle = '#e53935'; ctx.fillRect(gx - 1, gy + 2, 1, 3); ctx.fillRect(gx + 10, gy + 2, 1, 3);
+    ctx.fillStyle = '#2f1c16'; ctx.fillRect(gx, gy - 2, 10, 9);
+    ctx.fillStyle = '#ffb86c'; ctx.fillRect(gx + 1, gy - 2, 8, 1); // Sunset rim light
+    ctx.fillStyle = '#f8f9fa'; ctx.fillRect(gx + 1, gy + 7, 8, 7);
+    ctx.fillStyle = '#1e2228'; ctx.fillRect(gx, gy + 14, 10, 5);
+    ctx.fillStyle = '#ffe0c7'; ctx.fillRect(gx + 2, gy + 19, 2, 5 + swing); ctx.fillRect(gx + 6, gy + 19, 2, 5 - swing);
+
+    const bx = 264, by = 202;
+    // Prince seated rear-view with golden crown + side part 7/3 silhouette
+    ctx.fillStyle = '#ffd54f'; ctx.fillRect(bx + 2, by - 5, 7, 3); ctx.fillRect(bx + 5, by - 7, 2, 2);
+    ctx.fillStyle = '#1c1c26'; ctx.fillRect(bx, by - 2, 11, 8);
+    ctx.fillStyle = '#38384e'; ctx.fillRect(bx + 7, by - 2, 1, 3); // 7/3 part accent
+    ctx.fillStyle = '#f8f9fa'; ctx.fillRect(bx + 1, by + 6, 9, 9);
+    ctx.fillStyle = '#c4b99d'; ctx.fillRect(bx + 1, by + 15, 9, 5);
+    ctx.fillStyle = '#c4b99d'; ctx.fillRect(bx + 2, by + 20, 3, 5 - swing); ctx.fillRect(bx + 6, by + 20, 3, 5 + swing);
+
+    for (const f of fireflies) {
+      if (Math.sin(frame * 0.1 + f.phase) > -0.1) {
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(Math.round(f.x), Math.round(f.y), 2, 2);
+      }
+    }
+    for (const h of hearts) { ctx.fillStyle = '#ff80ab'; ctx.fillRect(Math.round(h.x), Math.round(h.y), 3, 3); }
+
+    if (sunsetFade > 0) {
+      ctx.fillStyle = `rgba(255,210,130,${sunsetFade.toFixed(2)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // --- Main Render Loop ---
+  function draw() {
+    if (!cur || state === 'transition') return;
+    if (state === 'rescue') { drawRescueChamber(); return; }
+    if (state === 'secret_ending') { drawSecretEnding(); return; }
+
+    ctx.save();
+    if (shakeTimer > 0) ctx.translate(Math.round((Math.random() - 0.5) * 6), Math.round((Math.random() - 0.5) * 6));
+
+    // 1. Crisp Mario x Minecraft Block Pixel Background per World (Zero smooth blur!)
+    if (cur.theme === 'overworld') {
+      // Exact iconic NES Mario sky (#5c94fc) + distant pixel mountain range, clouds, hills, fences & flowers
+      ctx.fillStyle = '#5c94fc'; ctx.fillRect(0, 0, W, H);
+      // Far stepped pastel-blue pixel mountain peaks (slow parallax)
+      for (let i = 0; i < 6; i++) {
+        const mx = Math.round(i * 140 - (camX * 0.12) % 140);
+        ctx.fillStyle = '#477be8';
+        for (let r = 0; r < 14; r++) {
+          const hw = 10 + r * 4;
+          ctx.fillRect(mx + 40 - hw, GROUND_Y - (14 - r) * 4, hw * 2, 4);
+        }
+        // Subtle tiny distant castle silhouette on every other peak
+        if (i % 2 === 0) {
+          ctx.fillStyle = '#3b67c7';
+          ctx.fillRect(mx + 32, GROUND_Y - 68, 16, 12);
+          ctx.fillRect(mx + 32, GROUND_Y - 72, 4, 4);
+          ctx.fillRect(mx + 38, GROUND_Y - 72, 4, 4);
+          ctx.fillRect(mx + 44, GROUND_Y - 72, 4, 4);
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        const cx = ((i * 150 - camX * 0.18 + frame * 0.06) % (W + 140)) - 60;
+        drawNESCloud(cx, 26 + (i % 3) * 22, i % 2 === 0 ? 'big' : 'small');
+      }
+      for (let i = 0; i < 10; i++) {
+        const hx = i * 168 - (camX * 0.4) % 168;
+        drawNESHill(hx + 34, GROUND_Y, i % 2 === 0);
+        drawNESBush(hx + 104, GROUND_Y, 2 + (i % 2));
+        if (i % 2 === 1) drawPixelFence(hx + 146, GROUND_Y, 3);
+      }
+    } else if (cur.theme === 'underground') {
+      // Handcrafted Minecraft Mineshaft x NES Cavern pixel art
+      ctx.fillStyle = '#070a10'; ctx.fillRect(0, 0, W, H);
+      // Far background dark cavern brick texture
+      ctx.fillStyle = '#0e1522';
+      for (let y = 16; y < GROUND_Y; y += 16) {
+        for (let x = ((y / 16) % 2) * 16 - Math.round((camX * 0.15) % 32); x < W + 32; x += 32) {
+          ctx.fillRect(x + 1, y + 1, 30, 14);
+        }
+      }
+      // Mid parallax stone columns with ore veins + wooden mineshaft timber beams & chains
+      for (let i = 0; i < 8; i++) {
+        const ax = Math.round(i * 128 - (camX * 0.3) % 128);
+        // Stone column with diamond, gold & emerald pixel ores
+        ctx.fillStyle = '#152030'; ctx.fillRect(ax, 16, 24, GROUND_Y - 16);
+        ctx.fillStyle = '#070a10'; ctx.fillRect(ax + 22, 16, 2, GROUND_Y - 16);
+        ctx.fillStyle = '#22d3ee'; ctx.fillRect(ax + 4, 68, 4, 4); ctx.fillRect(ax + 10, 74, 4, 4);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(ax + 12, 118, 4, 4); ctx.fillRect(ax + 6, 122, 4, 3);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(ax + 6, 166, 4, 4); ctx.fillRect(ax + 13, 172, 3, 3);
+
+        // Wooden mineshaft support arch between columns
+        ctx.fillStyle = '#000'; ctx.fillRect(ax + 24, 36, 104, 8);
+        ctx.fillStyle = '#5c3a21'; ctx.fillRect(ax + 24, 37, 104, 6);
+        ctx.fillStyle = '#7c4f2b'; ctx.fillRect(ax + 24, 37, 104, 2);
+        // Hanging pixel iron chain + cyan glowing crystal cluster
+        ctx.fillStyle = '#475569';
+        for (let cy = 44; cy < 72; cy += 6) ctx.fillRect(ax + 74, cy, 2, 4);
+        ctx.fillStyle = '#000'; ctx.fillRect(ax + 71, 72, 8, 8);
+        ctx.fillStyle = frame % 24 < 12 ? '#67e8f9' : '#22d3ee'; ctx.fillRect(ax + 72, 73, 6, 6);
+        // Floor crystal cluster in background
+        ctx.fillStyle = '#06b6d4';
+        ctx.fillRect(ax + 48, GROUND_Y - 12, 4, 12);
+        ctx.fillRect(ax + 53, GROUND_Y - 18, 5, 18);
+        ctx.fillRect(ax + 59, GROUND_Y - 9, 4, 9);
+        ctx.fillStyle = '#a5f3fc';
+        ctx.fillRect(ax + 54, GROUND_Y - 17, 2, 8);
+      }
+      // Blocky stone ceiling tiles + crisp stalactites
+      for (let sx = 0; sx < W; sx += 16) {
+        drawGroundTile(sx, 0, 'underground', false);
+        if ((sx / 16) % 3 === 0) {
+          ctx.fillStyle = '#000'; ctx.fillRect(sx + 3, 16, 10, 9);
+          ctx.fillStyle = '#005b63'; ctx.fillRect(sx + 4, 16, 8, 8);
+          ctx.fillStyle = '#008890'; ctx.fillRect(sx + 6, 24, 4, 6);
+        }
+      }
+    } else if (cur.theme === 'underwater') {
+      // Handcrafted Pixel Ocean + Dithered Sunbeams + Sunken Ruins + Coral Reef
+      const bands = ['#2048c8', '#1a3da8', '#143088', '#0e2468'];
+      bands.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(0, i * 72, W, 72); });
+      // Crisp stepped pixel sunbeams descending from surface
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.10)';
+      for (let i = 0; i < 6; i++) {
+        const rx = Math.round(((i * 110 - camX * 0.14) % (W + 100) + (W + 100)) % (W + 100) - 50);
+        for (let s = 0; s < 12; s++) {
+          ctx.fillRect(rx - s * 2, WATER_TOP_Y + s * 16, 20, 16);
+        }
+      }
+      // Sunken underwater stone ruins & broken columns (slow parallax)
+      for (let i = 0; i < 6; i++) {
+        const ux = Math.round(i * 160 - (camX * 0.22) % 160);
+        ctx.fillStyle = '#0c2359';
+        ctx.fillRect(ux + 20, GROUND_Y - 84, 16, 84);
+        ctx.fillRect(ux + 16, GROUND_Y - 88, 24, 6);
+        ctx.fillRect(ux + 76, GROUND_Y - 58, 16, 58);
+        ctx.fillRect(ux + 20, GROUND_Y - 84, 72, 10);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(ux + 22, GROUND_Y - 82, 4, 78);
+        ctx.fillRect(ux + 78, GROUND_Y - 56, 4, 52);
+      }
+      // Distant fish silhouettes
+      ctx.fillStyle = '#0a1c52';
+      for (const f of fishSchools) {
+        ctx.fillRect(Math.round(f.x), f.y, 8, 4); ctx.fillRect(Math.round(f.x + 8), f.y + 1, 2, 2);
+        ctx.fillRect(Math.round(f.x + 14), f.y + 8, 8, 4); ctx.fillRect(Math.round(f.x + 22), f.y + 9, 2, 2);
+      }
+      // Surface waves
+      ctx.fillStyle = '#7dd3fc';
+      for (let wx = 0; wx < W; wx += 16) {
+        ctx.fillRect(wx, Math.round(WATER_TOP_Y - 4 + Math.sin(frame * 0.08 + wx * 0.1) * 2), 12, 4);
+      }
+    } else if (cur.theme === 'forest') {
+      // Handcrafted Minecraft Forest: Snow-Capped Blocky Mountains + Layered Pines + Cozy Cottages
+      ctx.fillStyle = '#78b8ff'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#99ccff'; ctx.fillRect(0, 110, W, 130);
+      // Far blocky snow-capped pixel mountains
+      for (let i = 0; i < 5; i++) {
+        const mx = Math.round(i * 170 - (camX * 0.1) % 170);
+        ctx.fillStyle = '#475569';
+        for (let r = 0; r < 14; r++) {
+          const hw = 8 + r * 5;
+          ctx.fillRect(mx + 60 - hw, GROUND_Y - (14 - r) * 6, hw * 2, 6);
+        }
+        // Blocky snow peak
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(mx + 52, GROUND_Y - 84, 16, 6);
+        ctx.fillRect(mx + 47, GROUND_Y - 78, 26, 6);
+        ctx.fillRect(mx + 42, GROUND_Y - 72, 36, 4);
+      }
+      for (let i = 0; i < 6; i++) {
+        drawMinecraftCloud(((i * 155 - camX * 0.15 + frame * 0.07) % (W + 120)) - 60, 24 + (i % 3) * 18, 44 + (i % 2) * 20);
+      }
+      // Mid-far dark pine tree silhouette layer
+      for (let i = 0; i < 12; i++) {
+        const px = Math.round(i * 64 - (camX * 0.22) % 64);
+        ctx.fillStyle = '#14532d';
+        ctx.fillRect(px + 12, GROUND_Y - 52, 8, 52);
+        ctx.fillRect(px + 4, GROUND_Y - 36, 24, 14);
+        ctx.fillRect(px + 8, GROUND_Y - 48, 16, 12);
+        ctx.fillRect(px + 12, GROUND_Y - 58, 8, 10);
+      }
+      // Foreground Minecraft oak trees & cozy cottages
+      for (let i = 0; i < 10; i++) {
+        const tx = Math.round(i * 96 - (camX * 0.35) % 96);
+        if (i % 4 === 2) drawMinecraftCottage(tx, GROUND_Y);
+        else drawMinecraftTree(tx, GROUND_Y, i % 2 === 0);
+      }
+    } else {
+      // Handcrafted Dark NES x Nether Fortress Castle Masonry
+      ctx.fillStyle = '#140c10'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#22141a';
+      for (let y = 16; y < GROUND_Y; y += 16) {
+        for (let x = ((y / 16) % 2) * 16 - Math.round((camX * 0.18) % 32); x < W + 32; x += 32) {
+          ctx.fillRect(x + 1, y + 1, 30, 14);
+        }
+      }
+      // Gothic castle pillars, banners, hanging chains & glowing lava-fall windows
+      for (let i = 0; i < 6; i++) {
+        const wx = Math.round(i * 144 - (camX * 0.25) % 144);
+        // Stone pillar with tiny pixel skull relief
+        ctx.fillStyle = '#0c080a'; ctx.fillRect(wx, 16, 20, GROUND_Y - 16);
+        ctx.fillStyle = '#2e2228'; ctx.fillRect(wx + 2, 16, 16, GROUND_Y - 16);
+        ctx.fillStyle = '#47363e'; ctx.fillRect(wx + 3, 16, 3, GROUND_Y - 16);
+        // Tiny pixel skull crest on pillar
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(wx + 6, 86, 8, 6); ctx.fillRect(wx + 8, 92, 4, 2);
+        ctx.fillStyle = '#09090b'; ctx.fillRect(wx + 7, 88, 2, 2); ctx.fillRect(wx + 11, 88, 2, 2);
+
+        // Barred gothic window with animated distant lava waterfall!
+        ctx.fillStyle = '#000'; ctx.fillRect(wx + 42, 44, 30, 50);
+        ctx.fillStyle = '#450a0a'; ctx.fillRect(wx + 44, 46, 26, 46);
+        const lShift = (frame >> 2) % 8;
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(wx + 50, 46, 14, 46);
+        ctx.fillStyle = '#f97316'; ctx.fillRect(wx + 53, 46 + lShift, 8, 38 - lShift);
+        ctx.fillStyle = '#fde047'; ctx.fillRect(wx + 56, 46 + ((lShift + 4) % 8), 2, 34);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(wx + 56, 46, 2, 46); ctx.fillRect(wx + 44, 68, 26, 2);
+
+        // Hanging pixel chain & fluttering crimson banner
+        ctx.fillStyle = '#64748b';
+        for (let cy = 16; cy < 58; cy += 6) ctx.fillRect(wx + 98, cy, 2, 4);
+        drawCastleBanner(wx + 108, 42);
+      }
+      for (let sx = 0; sx < W; sx += 16) drawGroundTile(sx, 0, 'castle', false);
+    }
+
+    // Subtle crisp screen-space ambient embers (castle) / sparkles (underground)
+    if (cur.theme === 'castle' || cur.theme === 'underground') {
+      ctx.fillStyle = cur.theme === 'castle' ? '#fb923c' : '#67e8f9';
+      for (const a of ambient) {
+        ctx.fillRect(Math.round(a.x), Math.round(a.y), 2, 2);
+      }
+    }
+
+    // World space
+    ctx.save();
+    ctx.translate(-Math.round(camX), 0);
+
+    // Submerged Dungeon Zone inside 8-4 (Flooded Obsidian Crypt with glowing cyan runes — NO ocean fish!)
+    for (const [a, b] of cur.waterZones) {
+      const wx = a * TILE, ww = (b - a) * TILE;
+      ctx.fillStyle = '#0f224d'; ctx.fillRect(wx, 16, ww, H - 16);
+      for (let px = wx + 32; px < wx + ww - 24; px += 80) {
+        ctx.fillStyle = '#091533'; ctx.fillRect(px, 16, 18, GROUND_Y - 16);
+        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(px + 2, 16, 4, GROUND_Y - 16);
+        ctx.fillStyle = frame % 30 < 15 ? '#38bdf8' : '#22d3ee';
+        ctx.fillRect(px + 7, 78, 4, 4); ctx.fillRect(px + 7, 86, 4, 4); ctx.fillRect(px + 7, 94, 4, 4);
+      }
+      ctx.fillStyle = '#38bdf8';
+      for (let tx = wx; tx < wx + ww; tx += 16) ctx.fillRect(tx, 16, 12, 3);
+    }
+
+    if (cur.theme === 'overworld') {
+      for (let fx = 64; fx < cur.width; fx += 92) {
+        if (isPitAt(fx)) continue;
+        ctx.fillStyle = '#15803d'; ctx.fillRect(fx, GROUND_Y - 5, 2, 5);
+        ctx.fillStyle = (fx % 184 === 64) ? '#fef08a' : '#f472b6';
+        ctx.fillRect(fx - 1, GROUND_Y - 7, 4, 3);
+      }
+    }
+    if (cur.theme === 'forest') {
+      for (let mx = 84; mx < cur.width; mx += 116) {
+        if (isPitAt(mx) || isRiverAt(Math.floor(mx / TILE))) continue;
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(mx + 2, GROUND_Y - 4, 4, 4);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(mx, GROUND_Y - 8, 8, 4);
+        ctx.fillStyle = '#fff'; ctx.fillRect(mx + 2, GROUND_Y - 7, 2, 2); ctx.fillRect(mx + 5, GROUND_Y - 6, 1, 1);
+      }
+    }
+    if (cur.theme === 'underwater') {
+      for (let sx = 40; sx < cur.width; sx += 82) drawSeaweed(sx, GROUND_Y);
+      for (let cx = 72; cx < cur.width; cx += 112) {
+        if (isPitAt(cx)) continue;
+        if ((cx / 112) % 2 === 0) drawCoralCluster(cx, GROUND_Y, '#ec4899', '#fbcfe8');
+        else drawCoralCluster(cx, GROUND_Y, '#f97316', '#fed7aa');
+      }
+    }
+    if (cur.theme === 'underground' || cur.theme === 'forest') {
+      for (const lx of (cur.lanterns || [])) drawPixelTorch(lx * TILE, GROUND_Y, cur.theme === 'underground' ? 'cyan' : 'amber');
+    }
+    if (cur.theme === 'castle') {
+      for (let tx = 144; tx < cur.width - 200; tx += 192) {
+        if (!isWaterAt(tx) && !isPitAt(tx)) drawPixelTorch(tx, GROUND_Y, 'amber');
+      }
+    }
+    for (const sg of cur.signs) drawWoodSign(sg.tx * TILE, GROUND_Y);
+
+    // Ground, Forest Rivers, Magma & Pits
+    for (let tx = 0; tx < cur.width / TILE; tx++) {
+      if (isRiverAt(tx)) {
+        ctx.fillStyle = '#1d4ed8'; ctx.fillRect(tx * TILE, GROUND_Y + 12, TILE, H - GROUND_Y);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(tx * TILE, GROUND_Y + 12, TILE, 5);
+        ctx.fillStyle = '#e0f2fe'; ctx.fillRect(tx * TILE + ((frame >> 3) % 4) * 2, GROUND_Y + 14, 6, 2);
+        if (!cur.pits.some(([a, b]) => tx >= a && tx <= b)) {
+          ctx.fillStyle = '#8b5a2b'; ctx.fillRect(tx * TILE, GROUND_Y, TILE, 8);
+          ctx.fillStyle = '#c49058'; ctx.fillRect(tx * TILE, GROUND_Y, TILE, 2);
+          ctx.strokeStyle = '#000'; ctx.strokeRect(tx * TILE + 0.5, GROUND_Y + 0.5, TILE - 1, 7);
+        }
+        continue;
+      }
+      if (cur.pits.some(([a, b]) => tx >= a && tx <= b)) {
+        if (cur.theme === 'castle') {
+          ctx.fillStyle = '#b91c1c'; ctx.fillRect(tx * TILE, GROUND_Y + 8, TILE, H - GROUND_Y);
+          ctx.fillStyle = (Math.floor(frame / 8) + tx) % 2 === 0 ? '#ea580c' : '#facc15';
+          ctx.fillRect(tx * TILE, GROUND_Y + 8, TILE, 4);
+        }
+        continue;
+      }
+      const t = isWaterAt(tx * TILE + 8) ? 'underwater' : cur.theme;
+      for (let ry = 0; ry < 3; ry++) drawGroundTile(tx * TILE, GROUND_Y + ry * TILE, t, ry === 0);
+    }
+
+    // Pipes & Piranha Plants
+    for (const p of cur.pipes) {
+      const px = p.tx * TILE, ph = p.h * TILE;
+      if (p.piranha) drawPiranha(px, ph, p.tx, p.style === 'stone');
+      drawPipe(px, ph, p.style || 'emerald');
+    }
+
+    // Blocks
+    for (const b of blocks) {
+      if (axeTriggered && b.t === 'BR') continue;
+      drawBlock(b);
+    }
+
+    // Moving Platforms
+    for (const pl of platforms) {
+      ctx.fillStyle = cur.theme === 'forest' ? '#8b5a2b' : '#64748b';
+      ctx.fillRect(Math.round(pl.x), Math.round(pl.y), pl.w, pl.h);
+      ctx.fillStyle = cur.theme === 'forest' ? '#d49a5a' : '#cbd5e1';
+      ctx.fillRect(Math.round(pl.x), Math.round(pl.y), pl.w, 2);
+      ctx.strokeStyle = '#000'; ctx.strokeRect(Math.round(pl.x) + 0.5, Math.round(pl.y) + 0.5, pl.w - 1, pl.h - 1);
+    }
+
+    // Powerup Mushrooms
+    for (const m of powerups) {
+      ctx.fillStyle = '#000'; ctx.fillRect(Math.round(m.x) - 1, Math.round(m.y) - 1, 14, 14);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(Math.round(m.x), Math.round(m.y), 12, 7);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(Math.round(m.x + 2), Math.round(m.y + 7), 8, 5);
+      ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(m.x + 2), Math.round(m.y + 2), 3, 3); ctx.fillRect(Math.round(m.x + 8), Math.round(m.y + 2), 2, 2);
+    }
+
+    // Coins
+    for (const c of coinList) {
+      if (c.got) continue;
+      ctx.fillStyle = '#000'; ctx.fillRect(c.x - 1, c.y - 1, 9, 12);
+      ctx.fillStyle = '#ffd54f'; ctx.fillRect(c.x, c.y, 7, 10);
+      ctx.fillStyle = '#fff9c4'; ctx.fillRect(c.x + 1, c.y + 2, 2, 6);
+    }
+
+    // Extra-life hearts
+    for (const h of lifeHearts) {
+      if (!h.got) drawLifeHeart(h.x, h.y);
+    }
+
+    // Enemies (Goombas, Koopas, Buzzy Beetles, Hammer Bros)
+    for (const e of enemies) drawEnemy(e);
+
+    for (const h of hammers) {
+      ctx.save(); ctx.translate(Math.round(h.x), Math.round(h.y)); ctx.rotate(h.rot);
+      ctx.fillStyle = '#5d4037'; ctx.fillRect(-1, -4, 2, 8); ctx.fillStyle = '#eceff1'; ctx.fillRect(-4, -5, 8, 4); ctx.restore();
+    }
+
+    for (const b of bloopers) {
+      const bx = Math.round(b.x), by = Math.round(b.y);
+      ctx.fillStyle = '#000'; ctx.fillRect(bx, by - 1, 14, 11);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(bx + 3, by, 8, 9); ctx.fillRect(bx + 1, by + 3, 12, 6);
+      ctx.fillStyle = '#000'; ctx.fillRect(bx + 4, by + 4, 2, 3); ctx.fillRect(bx + 8, by + 4, 2, 3);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(bx + 2, by + 9, 2, 6); ctx.fillRect(bx + 6, by + 9, 2, 7); ctx.fillRect(bx + 10, by + 9, 2, 6);
+    }
+
+    for (const c of cheeps) {
+      const cx = Math.round(c.x), cy = Math.round(c.y);
+      ctx.fillStyle = '#000'; ctx.fillRect(cx + 1, cy + 1, 14, 10);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(cx + 2, cy + 2, 10, 8);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(cx + 10, cy + 3, 4, 6);
+      ctx.fillStyle = '#fff'; ctx.fillRect(cx + 4, cy + 3, 3, 3); ctx.fillStyle = '#000'; ctx.fillRect(cx + 4, cy + 4, 1, 2);
+    }
+
+    for (const p of podoboos) {
+      const s = Math.sin(frame * 0.045 + p.phase);
+      if (s > 0.05) {
+        const py = GROUND_Y + 26 - Math.max(0, s) * 108;
+        ctx.fillStyle = '#000'; ctx.fillRect(p.x - 1, Math.round(py) - 1, 14, 16);
+        ctx.fillStyle = '#ea580c'; ctx.fillRect(p.x, Math.round(py), 12, 14);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(p.x + 2, Math.round(py) + 2, 8, 8);
+      }
+    }
+
+    for (const fb of cur.firebars) {
+      ctx.fillStyle = '#000'; ctx.fillRect(fb.x - 5, fb.y - 5, 10, 10);
+      ctx.fillStyle = '#787878'; ctx.fillRect(fb.x - 4, fb.y - 4, 8, 8);
+      for (let i = 1; i <= (fb.balls || 4); i++) {
+        const fx = fb.x + Math.cos(fb.angle) * (i * 8), fy = fb.y + Math.sin(fb.angle) * (i * 8);
+        ctx.fillStyle = '#000'; ctx.fillRect(Math.round(fx - 4), Math.round(fy - 4), 8, 8);
+        ctx.fillStyle = '#ea580c'; ctx.fillRect(Math.round(fx - 3), Math.round(fy - 3), 6, 6);
+        ctx.fillStyle = frame % 8 < 4 ? '#facc15' : '#fffbeb'; ctx.fillRect(Math.round(fx - 2), Math.round(fy - 2), 4, 4);
+      }
+    }
+
+    if (cur.axeX && !axeTriggered) {
+      ctx.fillStyle = '#000'; ctx.fillRect(cur.axeX, 11.5 * TILE - 1, 14, 18);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(cur.axeX + 4, 12 * TILE - 4, 6, 12);
+      ctx.fillStyle = '#fde047'; ctx.fillRect(cur.axeX + 1, 11.5 * TILE, 12, 6);
+    }
+
+    if (cur.type === 'flag') {
+      ctx.fillStyle = '#000'; ctx.fillRect(cur.goalX - 1, 7 * TILE, 6, 8 * TILE);
+      ctx.fillStyle = '#80d010'; ctx.fillRect(cur.goalX, 7 * TILE, 4, 8 * TILE);
+      ctx.fillStyle = '#00a800'; ctx.fillRect(cur.goalX - 16, 7 * TILE + 2, 16, 10);
+      ctx.fillStyle = '#ffd54f'; ctx.fillRect(cur.goalX - 2, 7 * TILE - 4, 8, 6);
+      drawNESCastle(cur.goalX + 38, GROUND_Y);
+    } else if (cur.type === 'watergate') {
+      ctx.fillStyle = '#000'; ctx.fillRect(cur.goalX - 1, 8 * TILE - 1, 20, 7 * TILE + 2);
+      ctx.fillStyle = '#ffd54f'; ctx.fillRect(cur.goalX, 8 * TILE, 8, 7 * TILE);
+      ctx.fillStyle = '#22d3ee'; ctx.fillRect(cur.goalX + 8, 9 * TILE, 10, 6 * TILE);
+    } else {
+      drawPartner(cur.goalX + 8, GROUND_Y - 24, -1, false);
+    }
+
+    ctx.fillStyle = '#e0f2fe';
+    for (const b of bubbles) ctx.fillRect(Math.round(b.x), Math.round(b.y), b.r * 2, b.r * 2);
+
+    if (state === 'playing' || state === 'gameover') drawExamMonster(exam.x, exam.y);
+    if (player.invuln <= 0 || Math.floor(frame / 4) % 2 === 0 || state === 'title') {
+      drawProtagonist(player.x, player.y, player.facing, player.anim, player.grounded, false);
+    }
+
+    for (const p of particles) { ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
+
+    // Floating "+1 ♥" pop-up text
+    ctx.font = 'bold 9px "Pixelify Sans", sans-serif';
+    ctx.textAlign = 'center';
+    for (const pp of popups) {
+      ctx.fillStyle = '#000';
+      ctx.fillText(pp.text, Math.round(pp.x) + 1, Math.round(pp.y) + 1);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, Math.round(pp.x), Math.round(pp.y));
+    }
+    ctx.textAlign = 'left';
+
+    ctx.restore();
+    ctx.restore();
+
+    if (flashTimer > 0) {
+      ctx.fillStyle = `rgba(255,255,255,${(flashTimer * 2).toFixed(2)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // --- Gameplay Helpers & Complete Physics/Update Loop ---
+  function overlap(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   }
 
   function getSolids() {
-    const s = [];
-    for (const p of cur.pipes) s.push({ x: p.tx * TILE, y: GROUND_Y - p.h * TILE, w: 32, h: p.h * TILE });
+    const solids = [];
+    for (const p of cur.pipes) {
+      const ph = p.h * TILE;
+      solids.push({ x: p.tx * TILE, y: GROUND_Y - ph, w: 32, h: ph });
+    }
     for (const b of blocks) {
       if (axeTriggered && b.t === 'BR') continue;
-      s.push({ x: b.x, y: b.y, w: TILE, h: TILE, ref: b });
+      solids.push({ x: b.x, y: b.y, w: b.w, h: b.t === 'BR' ? 8 : b.h, ref: b });
     }
-    return s;
-  }
-
-  function overlap(a, b) {
-    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    return solids;
   }
 
   function spawnParticles(x, y, color, count = 8) {
     for (let i = 0; i < count; i++) {
       particles.push({
-        x, y, vx: (Math.random() - 0.5) * 125, vy: -55 - Math.random() * 95,
-        color, life: 0.45 + Math.random() * 0.35, size: 2 + (i % 2)
+        x, y,
+        vx: (Math.random() - 0.5) * 140,
+        vy: -55 - Math.random() * 110,
+        color,
+        life: 0.45 + Math.random() * 0.4,
+        size: 2 + Math.floor(Math.random() * 3)
       });
     }
   }
 
-  function spawnPopup(x, y, text, color = '#fff59d') {
-    popups.push({ x, y, text, color, life: 0.72 });
+  function spawnPopup(x, y, text, color = '#fff') {
+    popups.push({ x, y, text, color, life: 0.9 });
   }
 
-  function initRescueCelebration() {
-    confetti = []; hearts = [];
-    const cols = ['#ff4081', '#ffd54f', '#40c4ff', '#69f0ae', '#ff6e40', '#ffffff'];
-    for (let i = 0; i < 60; i++) {
-      confetti.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 20, vy: 18 + Math.random() * 28,
-        color: cols[i % cols.length], w: 2 + (i % 2), h: 3 + (i % 2)
-      });
+  function doSwimStroke() {
+    player.vy = SWIM_VY;
+    sfx.swim();
+    bubbles.push({ x: player.x + (player.facing > 0 ? 12 : 0), y: player.y + 4, vy: -32 - Math.random() * 18, r: 1.5, life: 1.4 });
+  }
+
+  function hitPlayer(isExam = false) {
+    if (state !== 'playing' || player.invuln > 0) return;
+    if (player.shield) {
+      player.shield = false;
+      player.invuln = 1.6;
+      shakeTimer = 0.2;
+      sfx.bump();
+      spawnParticles(player.x + 7, player.y + 12, '#fde047', 12);
+      spawnPopup(player.x + 7, player.y - 6, 'MẤT KHIÊN!', '#fde047');
+      if (isExam) exam.x = Math.min(exam.x, player.x - 95);
+      return;
     }
-    for (let i = 0; i < 8; i++) {
-      hearts.push({ x: 196 + Math.random() * 34, y: 146 + Math.random() * 24, vy: -16 - Math.random() * 14, phase: Math.random() * 6 });
-    }
+    killPlayer();
   }
 
   function killPlayer() {
     if (state !== 'playing') return;
     sfx.die();
     lives--;
+    player.shield = false;
+    dangerBadge.classList.remove('show');
     updateHUD();
     if (lives > 0) {
       loadLevel(levelIdx);
       state = 'transition';
-      transTimer = 1.45;
+      transTimer = 1.4;
+      showTransitionCard();
       syncTouchControls();
     } else {
       state = 'gameover';
@@ -1205,90 +2715,175 @@
     }
   }
 
-  // --- Update Loop ---
-  function update(dt) {
-    if (flashTimer > 0) flashTimer -= dt;
-
-    if (state === 'title') {
-      for (const e of enemies) {
-        if (!e.alive) continue;
-        e.x += e.vx * dt * 0.45;
-        const front = e.vx < 0 ? e.x - 1 : e.x + e.w + 1;
-        if (isPitAt(front) || e.x < 16) e.vx *= -1;
-      }
-      return;
+  function enterRescueChamber() {
+    state = 'rescue';
+    rescueTimer = 4.6;
+    score += 2000;
+    sfx.win();
+    dangerBadge.classList.remove('show');
+    confetti = [];
+    const cols = ['#ffd54f', '#ff4081', '#40c4ff', '#69f0ae', '#ffffff'];
+    for (let i = 0; i < 48; i++) {
+      confetti.push({
+        x: Math.random() * W,
+        y: Math.random() * -H,
+        vy: 28 + Math.random() * 36,
+        vx: (Math.random() - 0.5) * 24,
+        w: 3 + Math.floor(Math.random() * 3),
+        h: 3 + Math.floor(Math.random() * 3),
+        color: cols[i % cols.length]
+      });
     }
+    hearts = [];
+    for (let i = 0; i < 10; i++) {
+      hearts.push({ x: 232 + Math.random() * 48, y: GROUND_Y - 26 - Math.random() * 24, vy: -18 - Math.random() * 14, phase: Math.random() * 6 });
+    }
+    updateHUD();
+    setOverlay('rescue');
+    syncTouchControls();
+  }
 
+  function update(dt) {
     if (state === 'transition') {
       transTimer -= dt;
-      if (transTimer <= 0) { state = 'playing'; syncTouchControls(); }
+      if (transTimer <= 0) {
+        state = 'playing';
+        trCard.classList.remove('show');
+        syncTouchControls();
+      }
       return;
     }
 
     if (state === 'rescue') {
       rescueTimer -= dt;
       for (const c of confetti) {
-        c.x += c.vx * dt; c.y += c.vy * dt;
-        if (c.y > H + 4) { c.y = -6; c.x = Math.random() * W; }
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        if (c.y > H) { c.y = -6; c.x = Math.random() * W; }
       }
       for (const h of hearts) {
-        h.y += h.vy * dt; h.x += Math.sin(frame * 0.06 + h.phase) * 9 * dt;
-        if (h.y < 102) { h.y = 160; h.x = 196 + Math.random() * 34; }
+        h.y += h.vy * dt;
+        h.x += Math.sin(frame * 0.08 + h.phase) * 10 * dt;
+        if (h.y < 80) { h.y = GROUND_Y - 24; h.x = 232 + Math.random() * 48; }
       }
-      if (rescueTimer <= 0) enterSunset();
+      if (rescueTimer <= 0) enterSecretEnding();
       return;
     }
 
-    if (state === 'sunset') {
-      if (sunsetFade > 0) sunsetFade = Math.max(0, sunsetFade - dt * 1.4);
-      for (const f of fireflies) {
-        f.y += f.vy * dt; f.x += Math.sin(frame * 0.05 + f.phase) * 8 * dt;
-        if (f.y < 70) { f.y = 195; f.x = 150 + Math.random() * 126; }
-      }
-      for (const h of hearts) {
-        h.y += h.vy * dt; h.x += Math.sin(frame * 0.05 + h.phase) * 6 * dt;
-        if (h.y < 95) { h.y = 162; h.x = 204 + Math.random() * 20; }
-      }
+    if (state === 'secret_ending') {
+      if (sunsetFade > 0) sunsetFade = Math.max(0, sunsetFade - dt * 0.75);
       for (const b of birds) {
         b.x += b.speed * dt;
-        if (b.x > W + 20) b.x = -20;
+        if (b.x > W + 16) b.x = -16;
+      }
+      for (const f of fireflies) {
+        f.y += f.vy * dt;
+        f.x += Math.sin(frame * 0.05 + f.phase) * 8 * dt;
+        if (f.y < 110) { f.y = 222; f.x = 165 + Math.random() * 182; }
+      }
+      for (const h of hearts) {
+        h.y += h.vy * dt;
+        h.x += Math.sin(frame * 0.06 + h.phase) * 8 * dt;
+        if (h.y < 120) { h.y = 202; h.x = 242 + Math.random() * 28; }
+      }
+      for (const ss of shootingStars) {
+        if (!ss.active) {
+          ss.cd -= dt;
+          if (ss.cd <= 0) {
+            ss.active = true;
+            ss.x = 40 + Math.random() * 220;
+            ss.y = 14 + Math.random() * 36;
+          }
+        } else {
+          ss.x += ss.vx * dt;
+          ss.y += ss.vy * dt;
+          if (ss.x > W + 24 || ss.y > 120) {
+            ss.active = false;
+            ss.cd = 3 + Math.random() * 4;
+          }
+        }
       }
       return;
     }
 
     if (state !== 'playing') return;
 
+    // Timers & screen FX
     timer -= dt;
     if (timer <= 0) { killPlayer(); return; }
-    if (player.invuln > 0) player.invuln -= dt;
     if (graceTimer > 0) graceTimer -= dt;
+    if (flashTimer > 0) flashTimer = Math.max(0, flashTimer - dt);
+    if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+    if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+    if (jumpBuffer > 0) jumpBuffer = Math.max(0, jumpBuffer - dt);
 
+    // Ambient particles & background fish schools
+    for (const a of ambient) {
+      a.x += (a.vx + Math.sin(frame * 0.05 + a.phase) * 6) * dt;
+      a.y += a.vy * dt;
+      if (a.y < 0) { a.y = H - 36; a.x = Math.random() * W; }
+      if (a.x < 0) a.x = W; else if (a.x > W) a.x = 0;
+    }
+    for (const f of fishSchools) {
+      f.x -= f.speed * dt;
+      if (f.x < -30) f.x = W + 20;
+    }
+
+    // Water zone check
     inWaterZone = isWaterAt(player.x + player.w / 2);
     jumpLabel.textContent = inWaterZone ? 'BƠI' : 'NHẢY';
 
-    const solids = getSolids();
-
-    if (inWaterZone) {
-      player.vx = 0;
-      if (keys.left) { player.vx = -SWIM_SPEED; player.facing = -1; }
-      if (keys.right) { player.vx = SWIM_SPEED; player.facing = 1; }
-      player.vy = Math.min(SWIM_MAX_SINK, player.vy + SWIM_GRAVITY * dt);
-      if (frame % 26 === 0) spawnBubble(player.x + 7, player.y + 4, 1);
-    } else {
-      player.vx = 0;
-      if (keys.left) { player.vx = -MOVE_SPEED; player.facing = -1; }
-      if (keys.right) { player.vx = MOVE_SPEED; player.facing = 1; }
-      if (player.grounded) player.coyote = COYOTE_MAX;
-      else player.coyote = Math.max(0, player.coyote - dt);
-      if (jumpBuffer > 0) jumpBuffer = Math.max(0, jumpBuffer - dt);
-      if (jumpBuffer > 0 && player.coyote > 0) {
-        player.vy = JUMP_VY; player.grounded = false; player.coyote = 0; jumpBuffer = 0;
-        sfx.jump();
+    // Pipe bubble emitters
+    for (const p of cur.pipes) {
+      if (p.bubbles && frame % 28 === 0) {
+        bubbles.push({
+          x: p.tx * TILE + 12 + Math.random() * 8,
+          y: GROUND_Y - p.h * TILE - 2,
+          vy: -26 - Math.random() * 14,
+          r: 1.5,
+          life: 2.2
+        });
       }
-      if (!keys.jump && player.vy < -105) player.vy *= 0.86;
-      player.vy = Math.min(370, player.vy + GRAVITY * dt);
     }
 
+    // Moving platforms
+    for (const pl of platforms) {
+      const prevX = pl.x;
+      pl.x += pl.vx * dt;
+      if (pl.x < pl.minX) { pl.x = pl.minX; pl.vx = Math.abs(pl.vx); }
+      else if (pl.x > pl.maxX) { pl.x = pl.maxX; pl.vx = -Math.abs(pl.vx); }
+      pl.dx = pl.x - prevX;
+    }
+
+    // Player horizontal movement
+    const speed = inWaterZone ? UW_SPEED : MOVE_SPEED;
+    player.vx = 0;
+    if (keys.left) { player.vx = -speed; player.facing = -1; }
+    if (keys.right) { player.vx = speed; player.facing = 1; }
+
+    // Player vertical movement & jump/swim
+    if (inWaterZone) {
+      player.vy = Math.min(UW_MAX_SINK, player.vy + UW_GRAVITY * dt);
+      player.grounded = false;
+      player.coyote = 0;
+    } else {
+      if (player.grounded) player.coyote = COYOTE_MAX;
+      else player.coyote = Math.max(0, player.coyote - dt);
+
+      if (jumpBuffer > 0 && player.coyote > 0) {
+        player.vy = JUMP_VY;
+        player.grounded = false;
+        player.coyote = 0;
+        jumpBuffer = 0;
+        sfx.jump();
+      }
+      if (!keys.jump && player.vy < -110) player.vy *= 0.86;
+      player.vy = Math.min(420, player.vy + GRAVITY * dt);
+    }
+
+    const solids = getSolids();
+
+    // Horizontal collision
     player.x += player.vx * dt;
     if (player.x < camX) player.x = camX;
     if (player.x + player.w > cur.width) player.x = cur.width - player.w;
@@ -1299,801 +2894,402 @@
       }
     }
 
+    // Vertical collision
+    const prevBottom = player.y + player.h;
     player.y += player.vy * dt;
     player.grounded = false;
-    if (inWaterZone && player.y < WATER_TOP_Y) {
-      player.y = WATER_TOP_Y;
+
+    if (inWaterZone) {
+      const topLimit = cur.waterAll ? WATER_TOP_Y : 18;
+      if (player.y < topLimit) { player.y = topLimit; if (player.vy < 0) player.vy = 0; }
+    } else if ((cur.theme === 'underground' || cur.theme === 'castle') && player.y < 16) {
+      player.y = 16;
       if (player.vy < 0) player.vy = 0;
     }
+
     for (const s of solids) {
       if (overlap(player, s)) {
-        if (player.vy > 0) { player.y = s.y - player.h; player.vy = 0; player.grounded = true; }
-        else if (player.vy < 0) {
-          player.y = s.y + s.h; player.vy = 0;
-          if (s.ref && s.ref.t === '?' && !s.ref.used) {
-            s.ref.used = true; s.ref.bump = 5; coins++; score += 100; sfx.coin();
-            spawnParticles(s.x + 8, s.y - 4, '#ffd54f', 7);
-            spawnPopup(s.x + 8, s.y - 6, '+100');
-          } else {
-            if (s.ref && s.ref.t !== 'S' && s.ref.t !== 'C') s.ref.bump = 3;
-            sfx.bump();
+        if (player.vy > 0) {
+          player.y = s.y - player.h;
+          player.vy = 0;
+          player.grounded = true;
+        } else if (player.vy < 0) {
+          player.y = s.y + s.h;
+          player.vy = 0;
+          if (s.ref) {
+            if ((s.ref.t === '?' || s.ref.t === 'P') && !s.ref.used) {
+              s.ref.used = true;
+              s.ref.bump = 5;
+              if (s.ref.t === 'P') {
+                powerups.push({ x: s.x + 2, y: s.y - 12, w: 12, h: 12, vx: 42, vy: -90 });
+                sfx.power();
+              } else {
+                coins++;
+                score += 100;
+                sfx.coin();
+                spawnParticles(s.x + 8, s.y - 4, '#ffd54f', 6);
+                spawnPopup(s.x + 8, s.y - 6, '+100', '#ffd54f');
+              }
+            } else if (s.ref.t === 'B') {
+              s.ref.bump = 4;
+              sfx.bump();
+            }
           }
         }
       }
     }
 
-    const footL = player.x + 2, footR = player.x + player.w - 2;
-    if (player.y + player.h >= GROUND_Y && player.y < GROUND_Y + 10) {
-      if (!isPitAt(footL) || !isPitAt(footR)) {
-        player.y = GROUND_Y - player.h; player.vy = 0; player.grounded = true;
+    // Moving platform landing & carry
+    for (const pl of platforms) {
+      if (
+        player.vy >= 0 &&
+        prevBottom <= pl.y + 6 &&
+        player.y + player.h >= pl.y &&
+        player.x + player.w > pl.x + 2 &&
+        player.x < pl.x + pl.w - 2
+      ) {
+        player.y = pl.y - player.h;
+        player.vy = 0;
+        player.grounded = true;
+        player.x += pl.dx || 0;
       }
     }
-    if (player.y > H + 12) { killPlayer(); return; }
+
+    // Ground & pit collision
+    const footL = player.x + 2, footR = player.x + player.w - 2;
+    if (player.y + player.h >= GROUND_Y && player.y < GROUND_Y + 12) {
+      if (!isPitAt(footL) || !isPitAt(footR)) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.grounded = true;
+      }
+    }
+    if (player.y > H + 16) { killPlayer(); return; }
+
     if (Math.abs(player.vx) > 1 && player.grounded) player.anim += dt * 11;
 
+    // Camera scroll
     camX = Math.max(camX, Math.min(cur.width - W, player.x - W * 0.36));
-    blocks.forEach(b => { if (b.bump > 0) b.bump = Math.max(0, b.bump - dt * 24); });
 
-    for (const p of cur.pipes) {
-      if (p.bubbles && frame % 28 === (p.tx % 28)) spawnBubble(p.tx * TILE + 16, GROUND_Y - p.h * TILE - 2, 1);
-    }
-    for (let i = bubbles.length - 1; i >= 0; i--) {
-      const b = bubbles[i]; b.y += b.vy * dt; b.x += Math.sin(frame * 0.08 + b.phase) * 10 * dt;
-      if (b.y < WATER_TOP_Y - 2) bubbles.splice(i, 1);
+    // Block bump decay
+    for (const b of blocks) {
+      if (b.bump > 0) b.bump = Math.max(0, b.bump - dt * 24);
     }
 
-    for (const c of coinList) {
-      if (!c.got && overlap(player, { x: c.x, y: c.y, w: 8, h: 11 })) {
-        c.got = true; coins++; score += 50; sfx.coin(); spawnPopup(c.x + 4, c.y, '+50');
+    // Powerup mushrooms
+    for (let i = powerups.length - 1; i >= 0; i--) {
+      const m = powerups[i];
+      m.vy = Math.min(340, m.vy + GRAVITY * dt);
+      m.x += m.vx * dt;
+      for (const s of solids) {
+        if (overlap(m, s)) { m.vx = -m.vx; break; }
+      }
+      m.y += m.vy * dt;
+      for (const s of solids) {
+        if (overlap(m, s) && m.vy > 0) { m.y = s.y - m.h; m.vy = 0; }
+      }
+      if (m.y + m.h >= GROUND_Y && !isPitAt(m.x + 6)) { m.y = GROUND_Y - m.h; m.vy = 0; }
+      if (overlap(player, m)) {
+        player.shield = true;
+        score += 500;
+        sfx.power();
+        spawnParticles(m.x + 6, m.y + 6, '#fde047', 10);
+        spawnPopup(m.x + 6, m.y - 6, 'KHIÊN!', '#fde047');
+        powerups.splice(i, 1);
+      } else if (m.y > H + 20) {
+        powerups.splice(i, 1);
       }
     }
 
+    // Coins
+    for (const c of coinList) {
+      if (!c.got && overlap(player, { x: c.x, y: c.y, w: 8, h: 10 })) {
+        c.got = true;
+        coins++;
+        score += 50;
+        sfx.coin();
+        spawnParticles(c.x + 4, c.y + 5, '#ffd54f', 4);
+      }
+    }
+
+    // Collectible extra-life hearts
+    for (const h of lifeHearts) {
+      if (h.got) continue;
+      h.y = h.baseY + Math.sin(frame * 0.08 + h.x * 0.05) * 2.5;
+      if (overlap(player, h)) {
+        h.got = true;
+        collectedHearts.add(h.id);
+        lives = Math.min(9, lives + 1);
+        score += 200;
+        sfx.heart();
+        spawnParticles(h.x + 6, h.y + 5, '#ff4081', 10);
+        spawnPopup(h.x + 6, h.y - 4, '+1 ♥', '#ff80ab');
+      }
+    }
+
+    // Patrol enemies (Goomba, Koopa, Buzzy, Hammer Bro)
     for (const e of enemies) {
-      if (!e.alive) { if (e.squishT > 0) e.squishT -= dt; continue; }
+      if (!e.alive) {
+        if (e.squishT > 0) e.squishT -= dt;
+        continue;
+      }
+
       if (e.kind === 'hammerbro') {
         e.x += e.vx * dt;
-        if (Math.abs(e.x - e.baseX) > 22) e.vx *= -1;
+        if (Math.abs(e.x - e.baseX) > 22) e.vx = -e.vx;
         e.hopCd -= dt;
-        if (e.hopCd <= 0) { e.vy = -170; e.hopCd = 2.4; }
-        e.vy = Math.min(280, e.vy + 520 * dt); e.y += e.vy * dt;
-        if (e.y >= GROUND_Y - e.h) { e.y = GROUND_Y - e.h; e.vy = 0; }
+        if (e.hopCd <= 0 && e.y >= GROUND_Y - e.h - 1) {
+          e.vy = -170;
+          e.hopCd = 1.8 + Math.random() * 0.8;
+        }
+        e.vy += GRAVITY * dt;
+        e.y += e.vy * dt;
+        if (e.y > GROUND_Y - e.h) { e.y = GROUND_Y - e.h; e.vy = 0; }
         e.throwCd -= dt;
         if (e.throwCd <= 0 && Math.abs(e.x - player.x) < 220) {
-          e.throwCd = 1.85; sfx.hammer();
-          hammers.push({ x: e.x, y: e.y - 2, vx: player.x < e.x ? -68 : 68, vy: -160, rot: 0 });
+          e.throwCd = 1.65;
+          sfx.hammer();
+          hammers.push({
+            x: e.x + 7, y: e.y,
+            vx: player.x < e.x ? -75 : 75,
+            vy: -220,
+            rot: 0
+          });
         }
       } else {
         e.x += e.vx * dt;
-        const front = e.vx < 0 ? e.x - 1 : e.x + e.w + 1;
-        if (isPitAt(front) || e.x < 0 || e.x + e.w > cur.width) e.vx *= -1;
-        else {
-          for (const s of solids) {
-            if (overlap(e, s)) {
-              if (e.vx > 0) e.x = s.x - e.w; else e.x = s.x + s.w;
-              e.vx *= -1; break;
-            }
+        if (e.x < 4 || e.x + e.w > cur.width - 4 || (!e.shell && isPitAt(e.x + (e.vx > 0 ? e.w + 2 : -2)))) {
+          e.vx = -e.vx;
+        }
+        for (const s of solids) {
+          if (overlap(e, s)) {
+            e.vx = -e.vx;
+            e.x += e.vx * dt * 2;
+            break;
           }
         }
-        if (e.shell && Math.abs(e.vx) > 60) {
-          for (const o of enemies) {
-            if (o !== e && o.alive && overlap(e, o)) {
-              o.alive = false; o.squishT = 0.35; score += 300; sfx.stomp();
-              spawnParticles(o.x + 7, o.y + 6, '#ffd54f', 6);
+        // Moving koopa shell knocks out other enemies
+        if (e.kind === 'koopa' && e.shell && Math.abs(e.vx) > 20) {
+          for (const other of enemies) {
+            if (other !== e && other.alive && overlap(e, other)) {
+              other.alive = false;
+              other.squishT = 0.35;
+              score += 200;
+              sfx.stomp();
+              spawnParticles(other.x + 7, other.y + 6, '#facc15', 6);
             }
           }
         }
       }
+
       if (overlap(player, e)) {
-        if (player.vy > 0 && player.y + player.h - 6 < e.y + 7) {
-          player.vy = -175;
-          if (e.kind === 'koopa' && !e.shell) { e.shell = true; e.vx = 0; score += 150; sfx.stomp(); }
-          else if (e.shell && e.vx === 0) { e.vx = player.x < e.x ? 128 : -128; sfx.kick(); }
-          else { e.alive = false; e.squishT = 0.4; score += 200; sfx.stomp(); spawnParticles(e.x + 7, e.y + 6, '#8d6e63', 6); }
-        } else if (e.shell && e.vx === 0) { e.vx = player.x < e.x ? 128 : -128; player.invuln = 0.25; sfx.kick(); }
-        else if (player.invuln <= 0) { killPlayer(); return; }
+        const stomping = player.vy > 0 && prevBottom <= e.y + 8;
+        if (stomping) {
+          if (e.kind === 'koopa' && !e.shell) {
+            e.shell = true;
+            e.vx = 0;
+            player.vy = -195;
+            score += 100;
+            sfx.stomp();
+          } else if (e.kind === 'koopa' && e.shell) {
+            e.vx = Math.abs(e.vx) < 1 ? (player.x < e.x ? 150 : -150) : 0;
+            player.vy = -195;
+            sfx.kick();
+          } else {
+            e.alive = false;
+            e.squishT = 0.4;
+            player.vy = -195;
+            score += 200;
+            sfx.stomp();
+            spawnParticles(e.x + 7, e.y + 6, '#9c4a00', 6);
+            spawnPopup(e.x + 7, e.y - 4, '+200', '#fff');
+          }
+        } else if (e.kind === 'koopa' && e.shell && Math.abs(e.vx) < 1) {
+          e.vx = player.x < e.x ? 150 : -150;
+          e.x += e.vx > 0 ? 6 : -6;
+          sfx.kick();
+        } else {
+          hitPlayer();
+          if (state !== 'playing') return;
+        }
       }
     }
 
+    // Hammer projectiles
     for (let i = hammers.length - 1; i >= 0; i--) {
-      const h = hammers[i]; h.x += h.vx * dt; h.vy += 420 * dt; h.y += h.vy * dt; h.rot += dt * 14;
-      if (player.invuln <= 0 && overlap(player, { x: h.x - 3, y: h.y - 3, w: 6, h: 6 })) { killPlayer(); return; }
-      if (h.y > H + 12) hammers.splice(i, 1);
+      const hm = hammers[i];
+      hm.vy += 460 * dt;
+      hm.x += hm.vx * dt;
+      hm.y += hm.vy * dt;
+      hm.rot += 10 * dt;
+      if (overlap(player, { x: hm.x - 4, y: hm.y - 4, w: 8, h: 8 })) {
+        hammers.splice(i, 1);
+        hitPlayer();
+        if (state !== 'playing') return;
+        continue;
+      }
+      if (hm.y > H + 24) hammers.splice(i, 1);
     }
 
+    // Underwater Bloopers (strictly confined inside water!)
     for (const b of bloopers) {
+      if (!isWaterAt(b.x + 7)) continue;
       b.stateT -= dt;
       if (b.stateT <= 0) {
         b.darting = !b.darting;
-        b.stateT = b.darting ? 0.45 : 0.85;
-        b.vx = b.darting ? (player.x < b.x ? -34 : 34) : 0;
-        b.vy = b.darting ? -42 : 18;
+        b.stateT = b.darting ? 0.55 : 0.75;
+        if (b.darting) {
+          b.vx = player.x < b.x ? -42 : 42;
+          b.vy = -44;
+        } else {
+          b.vx = 0;
+          b.vy = 20;
+        }
       }
-      b.x += b.vx * dt; b.y += b.vy * dt;
-      if (b.y < WATER_TOP_Y + 6) { b.y = WATER_TOP_Y + 6; b.vy = 16; }
-      if (b.y > GROUND_Y - 22) { b.y = GROUND_Y - 22; b.vy = -12; }
-      if (player.invuln <= 0 && overlap(player, { x: b.x + 2, y: b.y + 2, w: 10, h: 12 })) { killPlayer(); return; }
+      const nextBx = b.x + b.vx * dt;
+      if (isWaterAt(nextBx + 7)) b.x = nextBx;
+      b.y = Math.max(WATER_TOP_Y + 6, Math.min(GROUND_Y - 22, b.y + b.vy * dt));
+      if (overlap(player, { x: b.x + 2, y: b.y + 2, w: 10, h: 12 })) {
+        hitPlayer();
+        if (state !== 'playing') return;
+      }
     }
 
+    // Underwater Cheep-Cheeps (strictly confined inside water!)
     for (const c of cheeps) {
-      c.x -= c.speed * dt; c.y = c.baseY + Math.sin(frame * 0.06 + c.phase) * c.amp;
+      if (!isWaterAt(c.x + 7)) continue;
+      c.x -= c.speed * dt;
+      c.y = c.baseY + Math.sin(frame * 0.07 + c.phase) * c.amp;
       if (c.x < camX - 40) c.x = camX + W + 40;
-      if (player.invuln <= 0 && overlap(player, { x: c.x + 1, y: c.y + 2, w: 12, h: 8 })) { killPlayer(); return; }
+      if (overlap(player, { x: c.x + 2, y: c.y + 2, w: 10, h: 8 })) {
+        hitPlayer();
+        if (state !== 'playing') return;
+      }
     }
 
+    // Leaping Lava Podoboos
+    for (const p of podoboos) {
+      const s = Math.sin(frame * 0.045 + p.phase);
+      if (s > 0.1) {
+        const py = GROUND_Y + 26 - s * 108;
+        if (overlap(player, { x: p.x + 1, y: py + 1, w: 10, h: 12 })) {
+          hitPlayer();
+          if (state !== 'playing') return;
+        }
+      }
+    }
+
+    // Piranha Plants
     for (const p of cur.pipes) {
       if (!p.piranha) continue;
       const rise = Math.max(0, Math.sin(frame * 0.05 + p.tx) * 15);
-      if (rise > 5 && player.invuln <= 0 && overlap(player, { x: p.tx * TILE + 10, y: GROUND_Y - p.h * TILE - rise + 1, w: 12, h: rise - 2 })) {
-        killPlayer(); return;
+      if (rise > 4) {
+        const py = GROUND_Y - p.h * TILE - rise;
+        if (overlap(player, { x: p.tx * TILE + 10, y: py, w: 12, h: Math.min(10, rise) })) {
+          hitPlayer();
+          if (state !== 'playing') return;
+        }
       }
     }
 
+    // Rotating Firebars
     for (const fb of cur.firebars) {
       fb.angle += fb.speed * dt;
       for (let i = 1; i <= (fb.balls || 4); i++) {
-        const fx = fb.x + Math.cos(fb.angle) * (i * 8), fy = fb.y + Math.sin(fb.angle) * (i * 8);
-        if (player.invuln <= 0 && overlap(player, { x: fx - 3, y: fy - 3, w: 6, h: 6 })) { killPlayer(); return; }
+        const fx = fb.x + Math.cos(fb.angle) * (i * 8);
+        const fy = fb.y + Math.sin(fb.angle) * (i * 8);
+        if (overlap(player, { x: fx - 3, y: fy - 3, w: 6, h: 6 })) {
+          hitPlayer();
+          if (state !== 'playing') return;
+        }
       }
     }
 
-    if (cur.axeX && !axeTriggered && overlap(player, { x: cur.axeX, y: 9.5 * TILE, w: 14, h: 20 })) {
-      axeTriggered = true; exam.frozen = true; flashTimer = 0.25; sfx.axe();
-      spawnParticles(cur.axeX + 6, 10 * TILE, '#ffd54f', 16);
-      spawnPopup(cur.axeX + 6, 9 * TILE, 'AN TOÀN!');
-    }
-
+    // Chasing Exam 0Đ Monster (tracks BOTH X and Y — never misses on high platforms or gets bypassed!)
     if (!exam.frozen) {
-      const sp = graceTimer > 0 ? cur.examSpeed * 0.35 : (inWaterZone ? Math.min(cur.examSpeed, 40) : cur.examSpeed);
-      exam.x += sp * dt;
-      if (exam.x < camX - 108) exam.x = camX - 108;
       exam.anim += dt * 9;
-      if (inWaterZone) {
-        exam.y += (player.y + 18 - exam.y) * Math.min(1, dt * 1.4);
-        if (frame % 18 === 0) spawnBubble(exam.x + 16, exam.y - 40, 1);
-      } else {
-        exam.y = GROUND_Y;
+      if (graceTimer <= 0) {
+        const dx = (player.x + player.w * 0.5) - (exam.x + exam.w * 0.5);
+        if (dx >= -6) {
+          // Chasing from the left (boosts if far behind)
+          const catchup = dx > 165 ? 1.42 : 1.0;
+          exam.x += exam.speed * catchup * dt;
+        } else {
+          // Player jumped over or tried to cheese on a ledge: turn back & lunge toward them!
+          exam.x -= exam.speed * 0.88 * dt;
+        }
+        if (exam.x < camX - 115) exam.x = camX - 115;
+
+        // Actively float up/down to match the player's platform height!
+        const minExamY = inWaterZone ? (WATER_TOP_Y + 42) : 58;
+        const targetY = Math.max(minExamY, Math.min(GROUND_Y, player.y + player.h + 10));
+        exam.y += (targetY - exam.y) * Math.min(1, dt * 4.5);
       }
-      if (player.invuln <= 0 && overlap(player, { x: exam.x + 4, y: exam.y - 40, w: exam.w - 8, h: exam.h - 4 })) {
-        killPlayer(); return;
+      const offScreen = (exam.x + exam.w < camX + 6 && exam.x + exam.w > camX - 130) || (exam.x > camX + W - 6);
+      dangerBadge.classList.toggle('show', offScreen);
+      if (overlap(player, { x: exam.x + 3, y: exam.y - 39, w: exam.w - 6, h: exam.h - 4 })) {
+        hitPlayer(true);
+        if (state !== 'playing') return;
       }
+    } else {
+      dangerBadge.classList.remove('show');
     }
 
-    if (player.x >= cur.goalX) {
+    // Golden Axe Switch (World 8-4)
+    if (cur.axeX && !axeTriggered && overlap(player, { x: cur.axeX, y: 11.5 * TILE, w: 14, h: 18 })) {
+      axeTriggered = true;
       exam.frozen = true;
-      if (levelIdx < 3) {
-        sfx.clear(); score += 500;
-        loadLevel(levelIdx + 1);
-        state = 'transition'; transTimer = 1.5;
-        syncTouchControls();
-      } else {
-        sfx.win(); score += 2000;
-        state = 'rescue'; rescueTimer = 3.8;
-        initRescueCelebration();
-        setOverlay('rescue');
-        syncTouchControls();
+      exam.x = -999;
+      shakeTimer = 0.45;
+      flashTimer = 0.35;
+      score += 1000;
+      sfx.axe();
+      spawnPopup(cur.axeX + 6, 11 * TILE, 'PHÁ CẦU!', '#fde047');
+      for (let tx = 110; tx <= 119; tx++) {
+        spawnParticles(tx * TILE + 8, 13 * TILE, '#ea580c', 5);
       }
-      updateHUD();
-      return;
     }
 
+    // Stage Goal Check
+    if (player.x >= cur.goalX) {
+      if (levelIdx < 4) {
+        sfx.clear();
+        score += 500;
+        loadLevel(levelIdx + 1);
+        state = 'transition';
+        transTimer = 1.5;
+        showTransitionCard();
+        syncTouchControls();
+        return;
+      } else {
+        enterRescueChamber();
+        return;
+      }
+    }
+
+    // Bubbles, Particles & Floating Popups
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      b.y += b.vy * dt;
+      b.life -= dt;
+      if (b.life <= 0 || b.y < WATER_TOP_Y) bubbles.splice(i, 1);
+    }
     for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.life -= dt;
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 260 * dt;
+      p.life -= dt;
       if (p.life <= 0) particles.splice(i, 1);
     }
     for (let i = popups.length - 1; i >= 0; i--) {
-      const pop = popups[i]; pop.y -= 24 * dt; pop.life -= dt;
-      if (pop.life <= 0) popups.splice(i, 1);
+      const pp = popups[i];
+      pp.y -= 24 * dt;
+      pp.life -= dt;
+      if (pp.life <= 0) popups.splice(i, 1);
     }
+
     updateHUD();
-  }
-
-  // --- Character Sprites ---
-  function drawPrincess(x, y, facing, animFrame, grounded, smiling = false) {
-    ctx.save();
-    ctx.translate(Math.round(x + 7), Math.round(y + 12));
-    ctx.scale(facing, 1);
-    const bob = grounded && Math.abs(player.vx) > 1 && !smiling ? Math.sin(animFrame) * 1.1 : 0;
-
-    // Twin space buns ("tóc búi củ tỏi 2 bên") + red hairbands
-    ctx.fillStyle = '#120a08';
-    ctx.fillRect(-10, -14 + bob, 7, 7); ctx.fillRect(3, -14 + bob, 7, 7);
-    ctx.fillStyle = '#2f1c16';
-    ctx.fillRect(-9, -13 + bob, 5, 5); ctx.fillRect(4, -13 + bob, 5, 5);
-    ctx.fillStyle = '#d32f2f';
-    ctx.fillRect(-6, -10 + bob, 3, 2); ctx.fillRect(3, -10 + bob, 3, 2);
-
-    ctx.fillStyle = '#120a08'; ctx.fillRect(-7, -11 + bob, 14, 11);
-    ctx.fillStyle = '#2f1c16'; ctx.fillRect(-6, -10 + bob, 12, 9);
-    ctx.fillStyle = '#ffe0c7'; ctx.fillRect(-5, -7 + bob, 10, 8);
-    ctx.fillStyle = '#3b241d'; ctx.fillRect(-5, -9 + bob, 10, 3);
-    // Two sparkling dark eyes
-    ctx.fillStyle = '#181010';
-    ctx.fillRect(-3, -4 + bob, 2, 2); ctx.fillRect(2, -4 + bob, 2, 2);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(-3, -4 + bob, 1, 1); ctx.fillRect(2, -4 + bob, 1, 1);
-    ctx.fillStyle = '#ff9aa2';
-    ctx.fillRect(-4, -2 + bob, 2, 1); ctx.fillRect(3, -2 + bob, 2, 1);
-
-    // White shirt + black bow tie
-    ctx.fillStyle = '#f8f9fa'; ctx.fillRect(-5, 1 + bob, 10, 5);
-    ctx.fillStyle = '#14141c';
-    ctx.fillRect(-1, 1 + bob, 3, 2); ctx.fillRect(-2, 2 + bob, 5, 1);
-    // Pleated black skirt
-    ctx.fillStyle = '#1e2228'; ctx.fillRect(-6, 5 + bob, 12, 4);
-    ctx.fillStyle = '#3c4350'; ctx.fillRect(-3, 5 + bob, 1, 4); ctx.fillRect(2, 5 + bob, 1, 4);
-
-    const kick = inWaterZone && !smiling ? Math.sin(frame * 0.25) * 3 : (grounded && Math.abs(player.vx) > 1 && !smiling ? Math.sin(animFrame) * 2.5 : 0);
-    ctx.fillStyle = '#ffe0c7';
-    ctx.fillRect(-3 + kick, 9, 2, 3); ctx.fillRect(1 - kick, 9, 2, 3);
-    ctx.fillStyle = '#1a1a22';
-    ctx.fillRect(-3 + kick, 11, 3, 2); ctx.fillRect(1 - kick, 11, 3, 2);
-    ctx.restore();
-  }
-
-  function drawPrince(x, y, facing, animFrame, grounded, wave = false) {
-    ctx.save();
-    ctx.translate(Math.round(x + 7), Math.round(y + 12));
-    ctx.scale(facing, 1);
-    const bob = wave ? -Math.abs(Math.sin(frame * 0.14)) * 2 : (grounded && Math.abs(player.vx) > 1 ? Math.sin(animFrame) * 1.1 : 0);
-
-    // Golden crown with red jewel
-    ctx.fillStyle = '#ffd54f';
-    ctx.fillRect(-4, -14 + bob, 8, 3);
-    ctx.fillRect(-4, -16 + bob, 2, 2); ctx.fillRect(-1, -17 + bob, 2, 3); ctx.fillRect(2, -16 + bob, 2, 2);
-    ctx.fillStyle = '#ff5252'; ctx.fillRect(-1, -13 + bob, 2, 1);
-
-    // Dark messy hair
-    ctx.fillStyle = '#1c1c24'; ctx.fillRect(-6, -11 + bob, 12, 5);
-    // Face
-    ctx.fillStyle = '#f6cfa9'; ctx.fillRect(-5, -8 + bob, 10, 8);
-    // Two sparkling eyes & smile
-    ctx.fillStyle = '#1a1a1a';
-    ctx.fillRect(-3, -5 + bob, 2, 2); ctx.fillRect(2, -5 + bob, 2, 2);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(-3, -5 + bob, 1, 1); ctx.fillRect(2, -5 + bob, 1, 1);
-    ctx.fillStyle = '#d35454'; ctx.fillRect(-1, -2 + bob, 3, 1);
-
-    // White tee + subtle dark chest mark
-    ctx.fillStyle = '#f8f9fa'; ctx.fillRect(-5, 0 + bob, 10, 6);
-    ctx.fillStyle = '#333'; ctx.fillRect(2, 2 + bob, 2, 1);
-    // Beige cargo pants
-    ctx.fillStyle = '#c4b99d'; ctx.fillRect(-5, 6 + bob, 10, 3);
-    const kick = inWaterZone && !wave ? Math.sin(frame * 0.25) * 3 : (grounded && Math.abs(player.vx) > 1 && !wave ? Math.sin(animFrame) * 2.5 : 0);
-    ctx.fillStyle = '#c4b99d';
-    ctx.fillRect(-4 + kick, 9, 3, 3); ctx.fillRect(1 - kick, 9, 3, 3);
-    // White sneakers
-    ctx.fillStyle = '#f0f0f0';
-    ctx.fillRect(-4 + kick, 11, 4, 2); ctx.fillRect(1 - kick, 11, 4, 2);
-    ctx.restore();
-  }
-
-  function drawProtagonist(x, y, facing, animFrame, grounded, special = false) {
-    if (selectedRole === 'princess') drawPrincess(x, y, facing, animFrame, grounded, special);
-    else drawPrince(x, y, facing, animFrame, grounded, special);
-  }
-  function drawRescuedNPC(x, y, facing, wave = false) {
-    if (selectedRole === 'princess') drawPrince(x, y, facing, 0, true, wave);
-    else drawPrincess(x, y, facing, 0, true, wave);
-  }
-
-  // --- Classic Scenery & Monster Helpers ---
-  function drawCloud(x, y, wide) {
-    const cx = Math.round(x), cy = Math.round(y), w = wide ? 48 : 30;
-    ctx.fillStyle = '#000';
-    ctx.fillRect(cx + 2, cy + 8, w - 4, 12); ctx.fillRect(cx, cy + 10, w, 8); ctx.fillRect(cx + 6, cy + 3, 12, 8);
-    if (wide) { ctx.fillRect(cx + 16, cy, 16, 10); ctx.fillRect(cx + 28, cy + 3, 14, 8); }
-    else { ctx.fillRect(cx + 12, cy + 1, 10, 10); }
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(cx + 2, cy + 9, w - 4, 9); ctx.fillRect(cx + 1, cy + 11, w - 2, 6); ctx.fillRect(cx + 7, cy + 4, 10, 7);
-    if (wide) { ctx.fillRect(cx + 17, cy + 1, 14, 9); ctx.fillRect(cx + 29, cy + 4, 12, 7); }
-    else { ctx.fillRect(cx + 13, cy + 2, 8, 9); }
-    ctx.fillStyle = '#70d0ff';
-    for (let i = 4; i < w - 5; i += 8) ctx.fillRect(cx + i, cy + 16, 5, 2);
-  }
-
-  function drawHill(x, baseY) {
-    const hx = Math.round(x);
-    for (let r = 0; r < 16; r++) {
-      const half = Math.floor(r * 1.45) + 4, py = baseY - (16 - r) * 2;
-      ctx.fillStyle = '#000'; ctx.fillRect(hx - half - 1, py, half * 2 + 2, 2);
-      ctx.fillStyle = '#00a800'; ctx.fillRect(hx - half, py, half * 2, 2);
-    }
-    ctx.fillStyle = '#000';
-    ctx.fillRect(hx - 6, baseY - 17, 2, 4); ctx.fillRect(hx + 3, baseY - 15, 2, 4);
-  }
-
-  function drawBush(x, baseY) {
-    const bx = Math.round(x);
-    ctx.fillStyle = '#000'; ctx.fillRect(bx - 1, baseY - 10, 32, 10); ctx.fillRect(bx + 3, baseY - 14, 24, 5);
-    ctx.fillStyle = '#80d010'; ctx.fillRect(bx, baseY - 9, 30, 9); ctx.fillRect(bx + 4, baseY - 13, 22, 5);
-    ctx.fillStyle = '#00a800'; ctx.fillRect(bx + 5, baseY - 5, 3, 2); ctx.fillRect(bx + 18, baseY - 6, 3, 2);
-  }
-
-  function drawSeaweed(x, baseY) {
-    const sx = Math.round(x);
-    for (let i = 0; i < 6; i++) {
-      const sway = Math.round(Math.sin(frame * 0.06 + i * 0.8 + sx * 0.05) * 2);
-      ctx.fillStyle = i % 2 === 0 ? '#00a848' : '#00d068';
-      ctx.fillRect(sx + sway, baseY - i * 6 - 6, 4, 6);
-    }
-  }
-
-  function drawGroundTile(x, y, theme) {
-    if (theme === 'overworld') {
-      ctx.fillStyle = '#c84c0c'; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#fcbcb0';
-      ctx.fillRect(x + 1, y, 8, 1); ctx.fillRect(x, y + 1, 1, 8); ctx.fillRect(x + 11, y, 4, 1); ctx.fillRect(x + 8, y + 7, 7, 1);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(x + 9, y, 1, 9); ctx.fillRect(x + 15, y, 1, 16); ctx.fillRect(x, y + 9, 9, 1);
-      ctx.fillRect(x + 9, y + 5, 7, 1); ctx.fillRect(x + 6, y + 10, 1, 6); ctx.fillRect(x, y + 15, 16, 1);
-    } else if (theme === 'underground') {
-      ctx.fillStyle = '#007880'; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#00d0d8'; ctx.fillRect(x + 1, y + 1, TILE - 2, 2);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(x + 7, y, 1, 8); ctx.fillRect(x, y + 8, TILE, 1); ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x, y + 15, TILE, 1);
-    } else if (theme === 'underwater') {
-      ctx.fillStyle = '#008850'; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#40d880'; ctx.fillRect(x + 1, y + 1, 6, 3); ctx.fillRect(x + 9, y + 5, 6, 3); ctx.fillRect(x + 2, y + 10, 11, 3);
-      ctx.fillStyle = '#004828'; ctx.fillRect(x, y + 15, TILE, 1); ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x + 7, y + 1, 1, 6); ctx.fillRect(x, y + 8, TILE, 1);
-    } else {
-      ctx.fillStyle = '#787878'; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#bcbcbc'; ctx.fillRect(x + 1, y + 1, TILE - 2, 2);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(x, y + 7, TILE, 1); ctx.fillRect(x + 8, y, 1, 8); ctx.fillRect(x + 15, y, 1, TILE); ctx.fillRect(x, y + 15, TILE, 1);
-    }
-  }
-
-  function drawBlock(b) {
-    const x = b.x, y = b.y - b.bump;
-    if (b.t === '?') {
-      if (b.used) { ctx.fillStyle = '#8c5a32'; ctx.fillRect(x, y, TILE, TILE); ctx.strokeStyle = '#000'; ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1); return; }
-      ctx.fillStyle = '#000'; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = ['#fc9838', '#ffa828', '#e88020'][Math.floor(frame / 12) % 3];
-      ctx.fillRect(x + 1, y + 1, TILE - 2, TILE - 2);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(x + 2, y + 2, 1, 1); ctx.fillRect(x + 13, y + 2, 1, 1); ctx.fillRect(x + 2, y + 13, 1, 1); ctx.fillRect(x + 13, y + 13, 1, 1);
-      ctx.fillRect(x + 6, y + 4, 5, 2); ctx.fillRect(x + 9, y + 6, 2, 3); ctx.fillRect(x + 7, y + 8, 3, 2); ctx.fillRect(x + 7, y + 11, 2, 2);
-      ctx.fillStyle = '#c84c0c';
-      ctx.fillRect(x + 5, y + 3, 5, 2); ctx.fillRect(x + 8, y + 5, 2, 3); ctx.fillRect(x + 6, y + 7, 3, 2); ctx.fillRect(x + 6, y + 10, 2, 2);
-    } else if (b.t === 'S') {
-      ctx.fillStyle = '#a0522d'; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#e0a070'; ctx.fillRect(x + 1, y + 1, TILE - 2, 2);
-      ctx.strokeStyle = '#000'; ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1);
-    } else if (b.t === 'C') {
-      drawGroundTile(x, y, 'underwater');
-    } else if (b.t === 'BR') {
-      ctx.fillStyle = '#d84315'; ctx.fillRect(x, y, TILE, 8);
-      ctx.fillStyle = '#ffab91'; ctx.fillRect(x, y, TILE, 2);
-      ctx.strokeStyle = '#000'; ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, 7);
-    } else {
-      ctx.fillStyle = cur.theme === 'underground' ? '#007880' : '#c84c0c';
-      ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(x, y + 7, TILE, 1); ctx.fillRect(x, y + 15, TILE, 1);
-      ctx.fillRect(x + 7, y, 1, 8); ctx.fillRect(x + 15, y, 1, 8); ctx.fillRect(x + 3, y + 8, 1, 8); ctx.fillRect(x + 11, y + 8, 1, 8);
-    }
-  }
-
-  function drawPipe(px, ph, style = 'green') {
-    const py = GROUND_Y - ph, white = style === 'white';
-    ctx.fillStyle = white ? '#d8d8d8' : '#00b800';
-    ctx.fillRect(px + 2, py + 8, 28, ph - 8); ctx.fillRect(px, py, 32, 8);
-    ctx.fillStyle = white ? '#fff' : '#80d010';
-    ctx.fillRect(px + 4, py + 1, 6, 6); ctx.fillRect(px + 6, py + 9, 6, ph - 9);
-    ctx.fillStyle = white ? '#8a8a8a' : '#008000';
-    ctx.fillRect(px + 24, py + 1, 6, 6); ctx.fillRect(px + 22, py + 9, 6, ph - 9);
-    ctx.strokeStyle = '#000';
-    ctx.strokeRect(px + 0.5, py + 0.5, 31, 7); ctx.strokeRect(px + 2.5, py + 8.5, 27, ph - 9);
-  }
-
-  function drawPiranha(px, pipeH, phase, darkTeal = false) {
-    const rise = Math.max(0, Math.sin(frame * 0.05 + phase) * 15);
-    if (rise <= 2) return;
-    const py = GROUND_Y - pipeH - rise;
-    ctx.fillStyle = darkTeal ? '#00695c' : '#00a800'; ctx.fillRect(px + 13, py + 7, 6, rise);
-    ctx.fillStyle = darkTeal ? '#004d40' : '#d82800'; ctx.fillRect(px + 9, py, 14, 9);
-    ctx.fillStyle = '#000'; ctx.fillRect(px + 10, py + 4, 12, 1);
-    ctx.fillStyle = '#fff'; ctx.fillRect(px + 11, py + 1, 2, 2); ctx.fillRect(px + 18, py + 2, 2, 2);
-  }
-
-  function drawCastle(x, baseY) {
-    const cx = Math.round(x), ux = cx + 16, uy = baseY - 72;
-    ctx.fillStyle = '#c84c0c'; ctx.fillRect(ux, uy + 8, 48, 32);
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = '#c84c0c'; ctx.fillRect(ux + i * 20, uy, 8, 8);
-      ctx.strokeStyle = '#000'; ctx.strokeRect(ux + i * 20 + 0.5, uy + 0.5, 7, 8);
-    }
-    ctx.fillStyle = '#000'; ctx.fillRect(ux + 10, uy + 14, 8, 14); ctx.fillRect(ux + 30, uy + 14, 8, 14);
-    const ly = baseY - 40;
-    ctx.fillStyle = '#c84c0c'; ctx.fillRect(cx, ly + 8, 80, 32);
-    for (let i = 0; i < 5; i++) {
-      ctx.fillStyle = '#c84c0c'; ctx.fillRect(cx + i * 18, ly, 8, 8);
-      ctx.strokeStyle = '#000'; ctx.strokeRect(cx + i * 18 + 0.5, ly + 0.5, 7, 8);
-    }
-    ctx.fillStyle = '#000'; ctx.fillRect(cx + 31, baseY - 22, 18, 22); ctx.fillRect(cx + 33, baseY - 25, 14, 4);
-  }
-
-  function drawExamMonster(x, y) {
-    const bob = Math.sin(exam.anim) * 3;
-    const ex = Math.round(x), ey = Math.round(y - 42 + bob);
-    ctx.fillStyle = 'rgba(213, 0, 0, 0.22)'; ctx.fillRect(ex - 3, ey - 3, 40, 48);
-    ctx.fillStyle = '#fffaf0'; ctx.fillRect(ex, ey, 34, 42);
-    ctx.strokeStyle = '#b71c1c'; ctx.strokeRect(ex + 0.5, ey + 0.5, 33, 41);
-    ctx.fillStyle = '#e0d6c8'; ctx.fillRect(ex + 27, ey, 7, 7);
-    ctx.fillStyle = '#bbdefb';
-    for (let ry = ey + 11; ry < ey + 40; ry += 5) ctx.fillRect(ex + 1, ry, 32, 1);
-    ctx.fillStyle = '#c62828';
-    ctx.font = 'bold 5px "Pixelify Sans", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('KIỂM TRA', ex + 16, ey + 8);
-    ctx.font = 'bold 10px "Pixelify Sans", sans-serif';
-    ctx.fillText('0Đ', ex + 17, ey + 22);
-    ctx.fillStyle = '#111'; ctx.fillRect(ex + 6, ey + 26, 6, 4); ctx.fillRect(ex + 22, ey + 26, 6, 4);
-    ctx.fillStyle = '#ff1744'; ctx.fillRect(ex + 8, ey + 27, 3, 2); ctx.fillRect(ex + 24, ey + 27, 3, 2);
-    ctx.fillStyle = '#111'; ctx.fillRect(ex + 8, ey + 34, 18, 5);
-    ctx.fillStyle = '#fff'; ctx.fillRect(ex + 10, ey + 34, 2, 2); ctx.fillRect(ex + 16, ey + 34, 2, 2); ctx.fillRect(ex + 22, ey + 34, 2, 2);
-    ctx.textAlign = 'left';
-  }
-
-  function drawBlooper(b) {
-    const x = Math.round(b.x), y = Math.round(b.y);
-    ctx.fillStyle = '#fff'; ctx.fillRect(x + 3, y, 8, 9); ctx.fillRect(x + 1, y + 3, 12, 6);
-    ctx.fillStyle = '#000'; ctx.fillRect(x + 4, y + 4, 2, 3); ctx.fillRect(x + 8, y + 4, 2, 3);
-    const sp = b.darting ? 1 : 0;
-    ctx.fillStyle = '#fff'; ctx.fillRect(x + 2 - sp, y + 9, 2, 6); ctx.fillRect(x + 6, y + 9, 2, 7); ctx.fillRect(x + 10 + sp, y + 9, 2, 6);
-  }
-
-  function drawCheep(c) {
-    const x = Math.round(c.x), y = Math.round(c.y);
-    ctx.fillStyle = '#ff5722'; ctx.fillRect(x + 2, y + 2, 10, 8);
-    ctx.fillStyle = '#ffd54f'; ctx.fillRect(x + 10, y + 3, 4, 6);
-    ctx.fillStyle = '#fff'; ctx.fillRect(x + 4, y + 3, 3, 3);
-    ctx.fillStyle = '#000'; ctx.fillRect(x + 4, y + 4, 1, 2);
-  }
-
-  function drawTorch(tx, ty) {
-    const ix = Math.round(tx), iy = Math.round(ty);
-    ctx.fillStyle = 'rgba(255, 193, 7, 0.28)'; ctx.fillRect(ix - 8, iy - 12, 20, 20);
-    ctx.fillStyle = '#5d4037'; ctx.fillRect(ix, iy + 2, 4, 11);
-    ctx.fillStyle = frame % 12 < 6 ? '#ff9800' : '#ffeb3b'; ctx.fillRect(ix - 1, iy - 5, 6, 7);
-  }
-
-  // --- Ending Phase A: Rescue Chamber ---
-  function drawRescueChamber() {
-    ctx.fillStyle = '#3e2a25'; ctx.fillRect(0, 0, W, H);
-    drawTorch(110, 96); drawTorch(312, 96);
-    for (let tx = 0; tx < 27; tx++) {
-      if ((tx >= 1 && tx <= 4) || (tx >= 21 && tx <= 24)) continue;
-      drawGroundTile(tx * TILE, GROUND_Y, 'castle');
-      drawGroundTile(tx * TILE, GROUND_Y + TILE, 'castle');
-    }
-    ctx.fillStyle = '#ff5722';
-    ctx.fillRect(1 * TILE, GROUND_Y + 4, 4 * TILE, 32);
-    ctx.fillRect(21 * TILE, GROUND_Y + 4, 4 * TILE, 32);
-
-    drawProtagonist(182, GROUND_Y - 24, 1, 0, true, true);
-    drawRescuedNPC(228, GROUND_Y - 24, -1, true);
-
-    for (const h of hearts) { ctx.fillStyle = '#ff4081'; ctx.fillRect(Math.round(h.x), Math.round(h.y), 4, 4); }
-    for (const c of confetti) { ctx.fillStyle = c.color; ctx.fillRect(Math.round(c.x), Math.round(c.y), c.w, c.h); }
-
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 15px "Pixelify Sans", sans-serif';
-    ctx.fillStyle = '#000'; ctx.fillText(`CẢM ƠN ${playerName}!`, W / 2 + 1, 59);
-    ctx.fillStyle = '#ffd54f'; ctx.fillText(`CẢM ƠN ${playerName}!`, W / 2, 58);
-    ctx.font = 'bold 11px "Pixelify Sans", sans-serif';
-    ctx.fillStyle = '#fff'; ctx.fillText(`${playerName} ĐÃ GIẢI CỨU ${getTargetUpper()}!`, W / 2, 79);
-    ctx.textAlign = 'left';
-  }
-
-  // --- Ending Phase B: Romantic Sunrise/Sunset ("ngắm bình minh lặn") ---
-  function drawSunsetScene() {
-    // Twilight-to-golden-hour gradient sky
-    const sky = ctx.createLinearGradient(0, 0, 0, 146);
-    sky.addColorStop(0.0, '#1f2352');
-    sky.addColorStop(0.32, '#6a4475');
-    sky.addColorStop(0.65, '#d4746a');
-    sky.addColorStop(1.0, '#ffc875');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, 146);
-
-    // Twinkling stars
-    for (const s of stars) {
-      const tw = 0.4 + Math.sin(frame * 0.05 + s.phase) * 0.4;
-      ctx.fillStyle = `rgba(255, 250, 220, ${tw.toFixed(2)})`;
-      ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
-    }
-
-    // Distant drifting pastel clouds
-    for (let i = 0; i < 4; i++) {
-      const cx = ((i * 125 + frame * 0.14) % (W + 80)) - 40;
-      const cy = 48 + (i % 2) * 24;
-      ctx.fillStyle = '#f8a599'; ctx.fillRect(Math.round(cx), cy, 42, 7);
-      ctx.fillRect(Math.round(cx + 8), cy - 4, 24, 5);
-      ctx.fillStyle = '#ffe29a'; ctx.fillRect(Math.round(cx + 2), cy + 5, 38, 2);
-    }
-
-    // Glowing coral-gold sun resting along ocean horizon
-    const sunY = 136 + Math.sin(frame * 0.012) * 3;
-    ctx.fillStyle = 'rgba(255, 200, 110, 0.28)';
-    ctx.beginPath(); ctx.arc(W / 2, sunY, 44, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffb36b';
-    ctx.beginPath(); ctx.arc(W / 2, sunY, 28, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff0a5';
-    ctx.beginPath(); ctx.arc(W / 2, sunY, 21, 0, Math.PI * 2); ctx.fill();
-
-    // Distant birds silhouetted against the sky
-    ctx.fillStyle = '#2d1c36';
-    for (const b of birds) {
-      const flap = Math.sin(frame * 0.15 + b.y) > 0 ? 1 : -1;
-      const bx = Math.round(b.x), by = Math.round(b.y);
-      ctx.fillRect(bx, by, 2, 1);
-      ctx.fillRect(bx - 2, by + flap, 2, 1);
-      ctx.fillRect(bx + 2, by + flap, 2, 1);
-    }
-
-    // Calm shimmering ocean
-    const sea = ctx.createLinearGradient(0, 146, 0, H);
-    sea.addColorStop(0, '#5a3c6b');
-    sea.addColorStop(0.5, '#302b54');
-    sea.addColorStop(1, '#191b38');
-    ctx.fillStyle = sea;
-    ctx.fillRect(0, 146, W, H - 146);
-
-    // Animated golden-pink sun reflection ripples
-    for (let r = 0; r < 9; r++) {
-      const ry = 149 + r * 5;
-      const rw = Math.max(10, 56 - r * 4 + Math.sin(frame * 0.06 + r) * 8);
-      ctx.fillStyle = r < 4 ? '#ffda8a' : '#e68c7c';
-      ctx.fillRect(Math.round(W / 2 - rw / 2), ry, Math.round(rw), 2);
-    }
-
-    // Foreground grassy cliffside silhouette with golden rim light
-    ctx.fillStyle = '#1d1c2e';
-    ctx.fillRect(110, 186, 206, 54);
-    ctx.fillRect(92, 196, 242, 44);
-    ctx.fillRect(68, 208, 290, 32);
-    ctx.fillStyle = '#f5a962';
-    ctx.fillRect(110, 186, 206, 2);
-
-    // Swaying grass tufts & tiny flowers
-    for (let gx = 122; gx < 306; gx += 22) {
-      const sw = Math.sin(frame * 0.06 + gx) > 0 ? 1 : 0;
-      ctx.fillStyle = '#3a6b54';
-      ctx.fillRect(gx, 182, 2, 4); ctx.fillRect(gx + 3 + sw, 183, 2, 3);
-      if (gx % 44 === 0) { ctx.fillStyle = '#ff9aa2'; ctx.fillRect(gx + 1, 181, 2, 2); }
-    }
-
-    // Both characters sitting side-by-side watching the sunrise/sunset (legs swaying!)
-    const swing = Math.sin(frame * 0.07) * 1.5;
-
-    // LEFT: Công chúa (twin space buns with golden rim highlight)
-    const gx = 194, gy = 166;
-    ctx.fillStyle = '#1e141a';
-    ctx.fillRect(gx - 3, gy - 4, 5, 5); ctx.fillRect(gx + 8, gy - 4, 5, 5);
-    ctx.fillStyle = '#ffb86c'; // golden sunset rim light
-    ctx.fillRect(gx - 2, gy - 4, 3, 1); ctx.fillRect(gx + 9, gy - 4, 3, 1);
-    ctx.fillStyle = '#2f1c16'; ctx.fillRect(gx, gy - 2, 10, 9);
-    ctx.fillStyle = '#f8f9fa'; ctx.fillRect(gx + 1, gy + 7, 8, 7);
-    ctx.fillStyle = '#1e2228'; ctx.fillRect(gx, gy + 14, 10, 5);
-    ctx.fillStyle = '#ffe0c7'; ctx.fillRect(gx + 2, gy + 19, 2, 5 + swing); ctx.fillRect(gx + 6, gy + 19, 2, 5 - swing);
-
-    // RIGHT: Hoàng tử (messy hair, glinting crown, white tee, beige pants)
-    const bx = 220, by = 164;
-    ctx.fillStyle = '#ffd54f';
-    ctx.fillRect(bx + 2, by - 5, 7, 3); ctx.fillRect(bx + 5, by - 7, 2, 2);
-    ctx.fillStyle = '#1c1c24'; ctx.fillRect(bx, by - 2, 11, 8);
-    ctx.fillStyle = '#f8f9fa'; ctx.fillRect(bx + 1, by + 6, 9, 9);
-    ctx.fillStyle = '#c4b99d'; ctx.fillRect(bx + 1, by + 15, 9, 5);
-    ctx.fillStyle = '#c4b99d'; ctx.fillRect(bx + 2, by + 20, 3, 5 - swing); ctx.fillRect(bx + 6, by + 20, 3, 5 + swing);
-    ctx.fillStyle = '#fff'; ctx.fillRect(bx + 2, by + 25 - swing, 3, 2); ctx.fillRect(bx + 6, by + 25 + swing, 3, 2);
-
-    // Golden fireflies & soft rising pixel hearts
-    for (const f of fireflies) {
-      const a = 0.4 + Math.sin(frame * 0.1 + f.phase) * 0.45;
-      ctx.fillStyle = `rgba(255, 240, 140, ${a.toFixed(2)})`;
-      ctx.fillRect(Math.round(f.x), Math.round(f.y), 2, 2);
-    }
-    for (const h of hearts) {
-      ctx.fillStyle = '#ff80ab';
-      ctx.fillRect(Math.round(h.x), Math.round(h.y), 3, 3);
-    }
-
-    // Floating Vietnamese Caption
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 14px "Pixelify Sans", sans-serif';
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
-    ctx.fillText(`${playerName} giải cứu ${getTargetTitle()}`, W / 2 + 1, 31);
-    ctx.fillStyle = '#ffe082';
-    ctx.fillText(`${playerName} giải cứu ${getTargetTitle()}`, W / 2, 30);
-    ctx.font = 'bold 10px "Pixelify Sans", sans-serif';
-    ctx.fillStyle = '#fff';
-    ctx.fillText('Cùng nhau ngắm bình minh lặn ✨', W / 2, 47);
-    ctx.textAlign = 'left';
-
-    if (sunsetFade > 0) {
-      ctx.fillStyle = `rgba(255, 210, 130, ${sunsetFade.toFixed(2)})`;
-      ctx.fillRect(0, 0, W, H);
-    }
-  }
-
-  // --- Main Draw Loop ---
-  function draw() {
-    if (!cur) return;
-
-    if (state === 'transition') {
-      ctx.fillStyle = '#0d101f'; ctx.fillRect(0, 0, W, H);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 18px "Pixelify Sans", sans-serif';
-      ctx.fillText('WORLD ' + cur.name, W / 2, H / 2 - 18);
-      drawProtagonist(W / 2 - 28, H / 2 + 2, 1, 0, true, false);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px "Pixelify Sans", sans-serif';
-      ctx.fillText(`${playerName}  x ${lives}`, W / 2 + 22, H / 2 + 18);
-      ctx.textAlign = 'left';
-      return;
-    }
-
-    if (state === 'rescue') { drawRescueChamber(); return; }
-    if (state === 'sunset') { drawSunsetScene(); return; }
-
-    // Sky / Ocean
-    if (cur.theme === 'overworld') { ctx.fillStyle = '#5c94fc'; ctx.fillRect(0, 0, W, H); }
-    else if (cur.theme === 'underground') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
-    else if (cur.theme === 'underwater') {
-      const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, '#1c44ec'); grad.addColorStop(1, '#102a8c');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-    } else { ctx.fillStyle = '#1d1414'; ctx.fillRect(0, 0, W, H); }
-
-    ctx.save();
-    ctx.translate(-Math.round(camX), 0);
-
-    if (cur.waterZones.length > 0) {
-      for (const [a, b] of cur.waterZones) {
-        const wx = a * TILE, ww = (b - a) * TILE;
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, '#1c44ec'); grad.addColorStop(1, '#102a8c');
-        ctx.fillStyle = grad; ctx.fillRect(wx, 0, ww, H);
-        for (let sx = wx + 20; sx < wx + ww; sx += 64) drawSeaweed(sx, GROUND_Y);
-      }
-    }
-
-    if (cur.theme === 'overworld') {
-      for (let i = 0; i < 9; i++) {
-        const base = i * 240;
-        drawCloud(base + 24, 34, false); drawCloud(base + 144, 42, true);
-        drawHill(base + 42, GROUND_Y); drawBush(base + 128, GROUND_Y);
-      }
-    } else if (cur.theme === 'underwater') {
-      ctx.fillStyle = '#70e0ff';
-      for (let wx = Math.floor(camX / 16) * 16; wx < camX + W + 16; wx += 16) {
-        ctx.fillRect(wx, WATER_TOP_Y - 4 + Math.sin(frame * 0.08 + wx * 0.1) * 2, 14, 3);
-      }
-      for (let sx = 40; sx < cur.width; sx += 90) drawSeaweed(sx, GROUND_Y);
-    } else if (cur.theme === 'castle') {
-      for (let i = 0; i < 12; i++) {
-        const tx = i * 160 + 56;
-        if (!isWaterAt(tx)) drawTorch(tx + 24, 96);
-      }
-    }
-
-    for (let tx = 0; tx < cur.width / TILE; tx++) {
-      if (cur.pits.some(([a, b]) => tx >= a && tx <= b)) {
-        if (cur.theme === 'castle') {
-          ctx.fillStyle = '#c62828'; ctx.fillRect(tx * TILE, GROUND_Y + 6, TILE, TILE * 2);
-          ctx.fillStyle = frame % 16 < 8 ? '#ff5722' : '#ff9800';
-          ctx.fillRect(tx * TILE, GROUND_Y + 6, TILE, 4);
-        }
-        continue;
-      }
-      const t = isWaterAt(tx * TILE + 8) ? 'underwater' : cur.theme;
-      drawGroundTile(tx * TILE, GROUND_Y, t);
-      drawGroundTile(tx * TILE, GROUND_Y + TILE, t);
-    }
-
-    if (cur.type === 'flag') drawCastle(cur.goalX + 38, GROUND_Y);
-
-    for (const p of cur.pipes) {
-      const px = p.tx * TILE, ph = p.h * TILE;
-      if (p.piranha) drawPiranha(px, ph, p.tx, p.style === 'white');
-      drawPipe(px, ph, p.style || 'green');
-    }
-
-    for (const b of blocks) {
-      if (axeTriggered && b.t === 'BR') continue;
-      drawBlock(b);
-    }
-
-    for (const c of coinList) {
-      if (c.got) continue;
-      ctx.fillStyle = '#000'; ctx.fillRect(c.x - 0.5, c.y - 0.5, 8, 11);
-      ctx.fillStyle = '#ffd54f'; ctx.fillRect(c.x, c.y, 7, 10);
-      ctx.fillStyle = '#fff9c4'; ctx.fillRect(c.x + 1, c.y + 2, 2, 6);
-    }
-
-    for (const e of enemies) {
-      if (!e.alive) {
-        if (e.squishT > 0) { ctx.fillStyle = '#8b4513'; ctx.fillRect(Math.round(e.x), Math.round(e.y + 8), e.w, 4); }
-        continue;
-      }
-      const ex = Math.round(e.x), ey = Math.round(e.y);
-      if (e.kind === 'koopa') {
-        ctx.fillStyle = '#00a800'; ctx.fillRect(ex, ey + (e.shell ? 4 : 2), e.w, e.shell ? 8 : 10);
-        if (!e.shell) { ctx.fillStyle = '#ffd54f'; ctx.fillRect(ex + 2, ey, 6, 5); }
-      } else if (e.kind === 'buzzy') {
-        ctx.fillStyle = '#263238'; ctx.fillRect(ex, ey + 2, e.w, 9);
-        ctx.fillStyle = '#90a4ae'; ctx.fillRect(ex + 2, ey + 3, 10, 3);
-      } else if (e.kind === 'hammerbro') {
-        ctx.fillStyle = '#00a800'; ctx.fillRect(ex + 1, ey, 12, 18);
-        ctx.fillStyle = '#fff'; ctx.fillRect(ex + 3, ey + 4, 6, 4);
-      } else {
-        ctx.fillStyle = '#8b4513'; ctx.fillRect(ex, ey, e.w, 8);
-        ctx.fillStyle = '#d7ccc8'; ctx.fillRect(ex + 2, ey + 8, 10, 4);
-        ctx.fillStyle = '#000'; ctx.fillRect(ex + 3, ey + 3, 2, 2); ctx.fillRect(ex + 9, ey + 3, 2, 2);
-      }
-    }
-
-    for (const h of hammers) {
-      ctx.save(); ctx.translate(Math.round(h.x), Math.round(h.y)); ctx.rotate(h.rot);
-      ctx.fillStyle = '#5d4037'; ctx.fillRect(-1, -4, 2, 8);
-      ctx.fillStyle = '#eceff1'; ctx.fillRect(-4, -5, 8, 4);
-      ctx.restore();
-    }
-
-    for (const b of bloopers) drawBlooper(b);
-    for (const c of cheeps) drawCheep(c);
-
-    for (const fb of cur.firebars) {
-      ctx.fillStyle = '#455a64'; ctx.fillRect(fb.x - 4, fb.y - 4, 8, 8);
-      for (let i = 1; i <= (fb.balls || 4); i++) {
-        ctx.fillStyle = frame % 8 < 4 ? '#ff3d00' : '#ffea00';
-        ctx.fillRect(Math.round(fb.x + Math.cos(fb.angle) * (i * 8) - 3), Math.round(fb.y + Math.sin(fb.angle) * (i * 8) - 3), 6, 6);
-      }
-    }
-
-    if (cur.axeX && !axeTriggered) {
-      ctx.fillStyle = '#ffd54f'; ctx.fillRect(cur.axeX + 4, 10 * TILE - 4, 6, 12);
-      ctx.fillStyle = '#ffeb3b'; ctx.fillRect(cur.axeX + 1, 9.5 * TILE, 12, 6);
-    }
-
-    if (cur.type === 'flag') {
-      ctx.fillStyle = '#eceff1'; ctx.fillRect(cur.goalX, 5 * TILE, 4, 8 * TILE);
-      ctx.fillStyle = '#00b800'; ctx.fillRect(cur.goalX - 14, 5 * TILE + 2, 14, 10);
-      ctx.fillStyle = '#ffd54f'; ctx.fillRect(cur.goalX - 2, 5 * TILE - 4, 8, 6);
-    } else if (cur.type === 'watergate') {
-      ctx.fillStyle = '#ffd54f'; ctx.fillRect(cur.goalX, 6 * TILE, 8, 7 * TILE);
-      ctx.fillStyle = '#00e5ff'; ctx.fillRect(cur.goalX + 8, 7 * TILE, 10, 6 * TILE);
-    } else {
-      drawRescuedNPC(cur.goalX + 8, GROUND_Y - 24, -1, false);
-    }
-
-    ctx.fillStyle = 'rgba(220, 248, 255, 0.85)';
-    for (const b of bubbles) ctx.fillRect(Math.round(b.x), Math.round(b.y), b.r * 2, b.r * 2);
-
-    if (state === 'playing' || state === 'gameover') drawExamMonster(exam.x, exam.y);
-
-    if (player.invuln <= 0 || Math.floor(frame / 4) % 2 === 0 || state === 'title') {
-      drawProtagonist(player.x, player.y, player.facing, player.anim, player.grounded, false);
-    }
-
-    for (const p of particles) { ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
-    ctx.font = 'bold 7px "Pixelify Sans", sans-serif'; ctx.textAlign = 'center';
-    for (const pop of popups) {
-      ctx.fillStyle = '#000'; ctx.fillText(pop.text, Math.round(pop.x) + 1, Math.round(pop.y) + 1);
-      ctx.fillStyle = pop.color; ctx.fillText(pop.text, Math.round(pop.x), Math.round(pop.y));
-    }
-    ctx.textAlign = 'left';
-    ctx.restore();
-
-    if (state === 'playing' && !exam.frozen && exam.x + exam.w < camX && frame % 24 < 16) {
-      ctx.fillStyle = 'rgba(213, 0, 0, 0.9)'; ctx.fillRect(6, 52, 46, 16);
-      ctx.strokeStyle = '#fff'; ctx.strokeRect(6.5, 52.5, 45, 15);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 9px "Pixelify Sans", sans-serif';
-      ctx.fillText('⚠ 0Đ!', 11, 63);
-    }
-    if (flashTimer > 0) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${(flashTimer * 2).toFixed(2)})`;
-      ctx.fillRect(0, 0, W, H);
-    }
   }
 
   let lastTime = performance.now();
