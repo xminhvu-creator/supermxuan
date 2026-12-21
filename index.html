@@ -340,6 +340,32 @@
       image-rendering: pixelated;
     }
 
+    .diff-btn {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(10px, 1.45vw, 13px);
+      padding: 3px 11px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .diff-btn.active.easy {
+      border-color: #86efac;
+      background: #15803d;
+      color: #fff;
+      box-shadow: 0 2px 0 #000;
+    }
+
+    .diff-btn.active.hard {
+      border-color: #fca5a5;
+      background: #b91c1c;
+      color: #fff;
+      box-shadow: 0 2px 0 #000;
+    }
+
     .stage-pill {
       font-family: 'Pixelify Sans', sans-serif;
       font-weight: 700;
@@ -587,6 +613,11 @@
           </button>
         </div>
         <div class="panel-row">
+          <span class="name-label">ĐỘ KHÓ:</span>
+          <button class="diff-btn easy active" id="diff-easy" type="button">🌿 DỄ</button>
+          <button class="diff-btn hard" id="diff-hard" type="button">🔥 KHÓ</button>
+        </div>
+        <div class="panel-row">
           <span class="name-label">CHỌN MÀN:</span>
           <button class="stage-pill" data-stage="0" type="button">1-1</button>
           <button class="stage-pill" data-stage="1" type="button">1-2</button>
@@ -674,6 +705,8 @@
   const nameInput = document.getElementById('name-input');
   const rolePrincessBtn = document.getElementById('role-princess');
   const rolePrinceBtn = document.getElementById('role-prince');
+  const diffEasyBtn = document.getElementById('diff-easy');
+  const diffHardBtn = document.getElementById('diff-hard');
   const ecKicker = document.getElementById('ec-kicker');
   const ecMain = document.getElementById('ec-main');
   const ecSub = document.getElementById('ec-sub');
@@ -684,12 +717,11 @@
   const touchControls = document.getElementById('touch-controls');
 
   // =========================================================================
-  // 2. ÂM THANH WEB AUDIO API (CHIPTUNE RETRO + NHẠC BÌNH MINH)
+  // 2. HỆ THỐNG ÂM THANH CHIPTUNE (WEB AUDIO API)
   // =========================================================================
   let audioCtx = null;
   let soundOn = true;
   let lullabyTimer = null;
-  let lullabyStep = 0;
 
   function ensureAudio() {
     try {
@@ -698,13 +730,13 @@
         if (AC) audioCtx = new AC();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        const res = audioCtx.resume();
-        if (res && typeof res.catch === 'function') res.catch(() => {});
+        const p = audioCtx.resume();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     } catch (_) {}
   }
 
-  function playTone(freq, dur, type = 'square', vol = 0.05, endFreq = null, delay = 0) {
+  function playTone(freq, dur, type = 'square', vol = 0.06, slide = 0, delay = 0) {
     if (!soundOn || !audioCtx) return;
     try {
       const now = audioCtx.currentTime + delay;
@@ -712,8 +744,8 @@
       const g = audioCtx.createGain();
       o.type = type;
       o.frequency.setValueAtTime(freq, now);
-      if (endFreq !== null) {
-        o.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
+      if (slide) {
+        o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), now + dur);
       }
       g.gain.setValueAtTime(vol, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + dur);
@@ -725,64 +757,126 @@
   }
 
   const sfx = {
-    jump:   () => playTone(260, 0.14, 'square', 0.05, 620),
-    djump:  () => playTone(380, 0.13, 'triangle', 0.06, 820),
-    swim:   () => playTone(320, 0.09, 'sine', 0.06, 520),
-    coin:   () => { playTone(988, 0.07, 'square', 0.05, null, 0); playTone(1319, 0.15, 'square', 0.05, null, 0.07); },
-    power:  () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.09, 'triangle', 0.07, null, i * 0.06)),
-    freeze: () => [1047, 880, 1319].forEach((f, i) => playTone(f, 0.12, 'sine', 0.07, 660, i * 0.06)),
-    crumble:() => playTone(110, 0.14, 'sawtooth', 0.06, 45),
-    ink:    () => playTone(260, 0.1, 'sawtooth', 0.05, 110),
-    pov:    () => playTone(440, 0.14, 'sine', 0.05, 660),
-    stomp:  () => playTone(210, 0.09, 'triangle', 0.1, 75),
-    kick:   () => playTone(160, 0.08, 'sawtooth', 0.08, 360),
-    bump:   () => playTone(125, 0.08, 'triangle', 0.1, 55),
-    hammer: () => playTone(440, 0.05, 'triangle', 0.04, 220),
-    axe:    () => { playTone(220, 0.14, 'sawtooth', 0.09, 55, 0); playTone(660, 0.25, 'square', 0.06, 330, 0.12); },
-    die:    () => [494, 440, 392, 330, 262, 196].forEach((f, i) => playTone(f, 0.11, 'square', 0.06, f * 0.88, i * 0.085)),
-    clear:  () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.14, 'square', 0.06, null, i * 0.11)),
-    heart:  () => [659, 880, 1175].forEach((f, i) => playTone(f, 0.11, 'triangle', 0.08, null, i * 0.07)),
-    win:    () => {
-      let t = 0;
-      [[523,0.12],[659,0.12],[784,0.12],[1047,0.22],[784,0.11],[1047,0.42]].forEach(([f, d]) => {
-        playTone(f, d, 'square', 0.065, null, t);
-        playTone(f / 2, d, 'triangle', 0.04, null, t);
-        t += d + 0.03;
-      });
-    }
+    jump: () => playTone(260, 0.13, 'square', 0.055, 240),
+    djump: () => { playTone(380, 0.08, 'triangle', 0.06, 220); playTone(560, 0.1, 'square', 0.045, 220, 0.05); },
+    swim: () => playTone(220, 0.1, 'sine', 0.06, 180),
+    coin: () => { playTone(988, 0.06, 'square', 0.05); playTone(1319, 0.14, 'square', 0.05, 0, 0.06); },
+    heart: () => [523, 659, 784, 1047].forEach((n, i) => playTone(n, 0.11, 'triangle', 0.075, 0, i * 0.06)),
+    bump: () => playTone(145, 0.09, 'triangle', 0.09, -60),
+    crumble: () => playTone(120, 0.12, 'sawtooth', 0.05, -50),
+    power: () => [392, 523, 659, 784, 1047].forEach((n, i) => playTone(n, 0.09, 'square', 0.055, 0, i * 0.05)),
+    freeze: () => [1200, 960, 740, 520].forEach((n, i) => playTone(n, 0.1, 'sine', 0.065, -80, i * 0.05)),
+    stomp: () => playTone(210, 0.1, 'triangle', 0.09, -120),
+    kick: () => playTone(300, 0.08, 'square', 0.06, 120),
+    hammer: () => playTone(320, 0.09, 'sawtooth', 0.045, -140),
+    ink: () => playTone(190, 0.12, 'sawtooth', 0.05, -90),
+    axe: () => [440, 330, 220, 140].forEach((n, i) => playTone(n, 0.14, 'sawtooth', 0.075, -40, i * 0.07)),
+    die: () => {
+      playTone(400, 0.14, 'sawtooth', 0.07, -200);
+      playTone(190, 0.34, 'sawtooth', 0.07, -100, 0.15);
+    },
+    clear: () => [523, 659, 784, 1047].forEach((n, i) => playTone(n, 0.15, 'square', 0.06, 0, i * 0.11)),
+    win: () => [523, 659, 784, 659, 1047, 1319].forEach((n, i) => playTone(n, 0.18, 'square', 0.065, 0, i * 0.13)),
+    pov: () => { playTone(440, 0.08, 'sine', 0.05, 160); playTone(660, 0.12, 'triangle', 0.05, 120, 0.06); }
   };
 
-  const LULLABY_NOTES = [261.6, 329.6, 392.0, 493.9, 523.3, 493.9, 392.0, 329.6, 220.0, 261.6, 329.6, 392.0, 440.0, 392.0, 329.6, 261.6];
+  function stopLullaby() {
+    if (lullabyTimer !== null) {
+      clearInterval(lullabyTimer);
+      lullabyTimer = null;
+    }
+  }
+
   function startLullaby() {
     stopLullaby();
-    lullabyStep = 0;
+    const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63,
+                   220.0, 261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 261.63];
+    let step = 0;
     lullabyTimer = setInterval(() => {
-      if (state !== 'secret_ending' || !soundOn || !audioCtx) return;
-      const f = LULLABY_NOTES[lullabyStep % LULLABY_NOTES.length];
-      playTone(f, 0.42, 'sine', 0.04);
-      if (lullabyStep % 4 === 0) playTone(f * 0.5, 0.85, 'triangle', 0.028);
-      lullabyStep++;
-    }, 340);
-  }
-  function stopLullaby() {
-    if (lullabyTimer) { clearInterval(lullabyTimer); lullabyTimer = null; }
+      if (state !== 'secret_ending') {
+        stopLullaby();
+        return;
+      }
+      if (soundOn && audioCtx) {
+        playTone(notes[step % notes.length], 0.38, 'triangle', 0.04, 0, 0);
+        if (step % 4 === 0) playTone(notes[step % notes.length] / 2, 0.7, 'sine', 0.035, 0, 0);
+      }
+      step++;
+    }, 420);
   }
 
   // =========================================================================
-  // 3. DANH TÍNH NGƯỜI CHƠI & CHỌN VAI (CÔNG CHÚA / HOÀNG TỬ)
+  // 3. DANH TÍNH NGƯỜI CHƠI, CHỌN VAI & ĐỘ KHÓ (DỄ / KHÓ)
   // =========================================================================
   let playerName = 'MXUAN';
   let selectedRole = 'princess'; // 'princess' | 'prince'
+  let difficulty = 'easy'; // 'easy' | 'hard'
   let manualTouch = null;
+
+  // Cấu hình thông số cho 2 chế độ chơi
+  const DIFF_CONFIG = {
+    easy: {
+      label: 'DỄ',
+      icon: '🌿',
+      lives: 5,
+      startShield: true,
+      time: 500,
+      graceTimer: 2.6,
+      invuln: 1.8,
+      coyote: 0.12,
+      examSpeedMult: 0.68,
+      examCatchup: 1.2,
+      examMinBehind: 135,
+      examShootsInk: false,
+      enemySpeedMult: 0.72,
+      firebarSpeedMult: 0.72,
+      piranhaSpeed: 0.032,
+      podobooSpeed: 0.034,
+      hammerCd: 2.6,
+      crumbleTime: 0.85,
+      wingsDur: 18,
+      speedDur: 14,
+      freezeDur: 8
+    },
+    hard: {
+      label: 'KHÓ',
+      icon: '🔥',
+      lives: 3,
+      startShield: false,
+      time: 400,
+      graceTimer: 1.4,
+      invuln: 1.2,
+      coyote: 0.09,
+      examSpeedMult: 1.0,
+      examCatchup: 1.48,
+      examMinBehind: 115,
+      examShootsInk: true,
+      enemySpeedMult: 1.0,
+      firebarSpeedMult: 1.0,
+      piranhaSpeed: 0.045,
+      podobooSpeed: 0.045,
+      hammerCd: 1.45,
+      crumbleTime: 0.42,
+      wingsDur: 12,
+      speedDur: 9,
+      freezeDur: 5
+    }
+  };
+
+  function getDiff() {
+    return DIFF_CONFIG[difficulty] || DIFF_CONFIG.easy;
+  }
 
   try {
     const savedName = localStorage.getItem('super_mxuan_name');
     const savedRole = localStorage.getItem('super_mxuan_role');
+    const savedDiff = localStorage.getItem('super_mxuan_diff');
     if (savedName && savedName.trim()) {
       playerName = savedName.trim().slice(0, 12).toUpperCase();
       nameInput.value = playerName;
     }
     if (savedRole === 'prince' || savedRole === 'princess') selectedRole = savedRole;
+    if (savedDiff === 'easy' || savedDiff === 'hard') difficulty = savedDiff;
   } catch (_) {}
 
   function partnerTitle() {
@@ -795,17 +889,24 @@
     try {
       localStorage.setItem('super_mxuan_name', playerName);
       localStorage.setItem('super_mxuan_role', selectedRole);
+      localStorage.setItem('super_mxuan_diff', difficulty);
     } catch (_) {}
 
     const partner = partnerTitle();
+    const d = getDiff();
     document.title = `SUPER ${playerName} - Giải Cứu ${partner}`;
     hudName.textContent = playerName;
     rolePrincessBtn.classList.toggle('active', selectedRole === 'princess');
     rolePrinceBtn.classList.toggle('active', selectedRole === 'prince');
+    diffEasyBtn.classList.toggle('active', difficulty === 'easy');
+    diffHardBtn.classList.toggle('active', difficulty === 'hard');
 
     if (state === 'title') {
+      lives = d.lives;
+      timer = d.time;
       ovTitle.textContent = `SUPER ${playerName}`;
-      ovSub.textContent = `Chạy thoát Bài Kiểm Tra 0Đ — ${playerName} giải cứu ${partner}!`;
+      ovSub.textContent = `Chạy thoát Bài Kiểm Tra 0Đ — ${playerName} giải cứu ${partner}! (${d.icon} ${d.label})`;
+      updateHUD();
     }
   }
 
@@ -822,6 +923,8 @@
 
   rolePrincessBtn.addEventListener('click', () => { selectedRole = 'princess'; applyIdentityUI(); });
   rolePrinceBtn.addEventListener('click', () => { selectedRole = 'prince'; applyIdentityUI(); });
+  diffEasyBtn.addEventListener('click', () => { difficulty = 'easy'; applyIdentityUI(); });
+  diffHardBtn.addEventListener('click', () => { difficulty = 'hard'; applyIdentityUI(); });
 
   // =========================================================================
   // 4. TRẠNG THÁI GAME & DỮ LIỆU 5 MÀN CHƠI
@@ -1094,9 +1197,10 @@
 
   function loadLevel(idx) {
     const list = makeLevels();
+    const d = getDiff();
     levelIdx = idx;
     cur = list[idx];
-    timer = 400;
+    timer = d.time;
     camX = 0;
     inWaterZone = !!cur.waterAll;
     axeTriggered = false;
@@ -1110,32 +1214,33 @@
     player.grounded = !cur.waterAll;
     player.facing = 1;
     player.anim = 0;
-    player.coyote = COYOTE_MAX;
-    player.invuln = 1.2;
+    player.coyote = d.coyote;
+    player.invuln = d.invuln;
+    if (d.startShield) player.shield = true;
     player.jumpsLeft = player.wingsT > 0 ? 2 : 1;
     jumpBuffer = 0;
 
     exam.x = -104;
     exam.y = cur.waterAll ? 9 * TILE : GROUND_Y;
-    exam.speed = cur.examSpeed;
+    exam.speed = cur.examSpeed * d.examSpeedMult;
     exam.anim = 0;
     exam.frozen = false;
     exam.freezeT = 0;
     exam.shotCd = 3.2;
-    graceTimer = 1.4;
+    graceTimer = d.graceTimer;
 
     enemies = cur.enemies.map(e => ({
       x: e.tx * TILE,
       y: e.kind === 'hammerbro' ? GROUND_Y - 20 : GROUND_Y - 12,
       w: 14,
       h: e.kind === 'hammerbro' ? 20 : 12,
-      vx: e.vx,
+      vx: e.vx * d.enemySpeedMult,
       vy: 0,
       kind: e.kind,
       alive: true,
       shell: false,
       squishT: 0,
-      throwCd: 1.4,
+      throwCd: d.hammerCd,
       hopCd: 1.2 + Math.random() * 0.6,
       baseX: e.tx * TILE
     }));
@@ -1147,7 +1252,7 @@
 
     cheeps = cur.cheeps.map(c => ({
       x: c.tx * TILE, y: c.ty * TILE, baseY: c.ty * TILE,
-      w: 14, h: 12, speed: c.speed, amp: c.amp, phase: Math.random() * 6.28
+      w: 14, h: 12, speed: c.speed * d.enemySpeedMult, amp: c.amp, phase: Math.random() * 6.28
     }));
 
     podoboos = cur.podoboos.map(p => ({ x: p.x, phase: p.phase }));
@@ -1210,8 +1315,9 @@
   }
 
   function showTransitionCard() {
+    const d = getDiff();
     trWorld.textContent = 'WORLD ' + cur.name;
-    trSub.textContent = cur.subtitle;
+    trSub.textContent = `${cur.subtitle} • ${d.icon} CHẾ ĐỘ ${d.label}`;
     trLives.textContent = `${playerName}  ♥ x${lives}`;
     trCard.classList.add('show');
   }
@@ -1236,16 +1342,18 @@
       playBtn.textContent = 'BẮT ĐẦU';
       applyIdentityUI();
     } else if (mode === 'gameover') {
+      const d = getDiff();
       ovTitle.textContent = 'GAME OVER';
-      ovSub.textContent = `Hết 3 mạng rồi! ${playerName} bị Bài Kiểm Tra 0Đ bắt mất rồi!`;
+      ovSub.textContent = `Hết ${d.lives} mạng rồi! ${playerName} bị Bài Kiểm Tra 0Đ bắt mất rồi!` + (difficulty === 'hard' ? ' (Thử chế độ DỄ nhé!)' : '');
       playBtn.textContent = 'CHƠI LẠI';
       changeBtn.classList.remove('hidden');
     } else if (mode === 'rescue') {
+      const d = getDiff();
       ovTitle.classList.add('hidden');
       ovSub.classList.add('hidden');
       playBtn.classList.add('hidden');
       secretBtn.classList.remove('hidden');
-      ecKicker.textContent = 'ĐẠI SẢNH LÂU ĐÀI — CHIẾN THẮNG!';
+      ecKicker.textContent = `ĐẠI SẢNH LÂU ĐÀI — CHIẾN THẮNG (${d.icon} ${d.label})!`;
       ecMain.textContent = `CẢM ƠN ${playerName}!`;
       ecSub.textContent = `${playerName} đã giải cứu ${partner}!`;
     } else if (mode === 'secret_ending') {
@@ -1266,10 +1374,11 @@
   function startAtStage(idx) {
     ensureAudio();
     stopLullaby();
+    const d = getDiff();
     score = 0;
     coins = 0;
-    lives = 3;
-    player.shield = false;
+    lives = d.lives;
+    player.shield = d.startShield;
     player.speedT = 0;
     player.wingsT = 0;
     collectedHearts.clear();
@@ -1285,7 +1394,9 @@
 
   function returnToTitle() {
     stopLullaby();
+    const d = getDiff();
     state = 'title';
+    lives = d.lives;
     player.shield = false;
     player.speedT = 0;
     player.wingsT = 0;
@@ -1508,7 +1619,7 @@
     if (state !== 'playing' || player.invuln > 0) return;
     if (player.shield) {
       player.shield = false;
-      player.invuln = 1.1;
+      player.invuln = getDiff().invuln;
       shakeTimer = 0.22;
       sfx.bump();
       spawnParticles(player.x + 7, player.y + 12, '#fde047', 12);
@@ -1653,6 +1764,8 @@
 
     if (state !== 'playing') return;
 
+    const d = getDiff();
+
     // Timers & Buffs
     timer -= dt;
     if (timer <= 0) { killPlayer(); return; }
@@ -1690,7 +1803,7 @@
       player.coyote = 0;
     } else {
       if (player.grounded) {
-        player.coyote = COYOTE_MAX;
+        player.coyote = d.coyote;
         player.jumpsLeft = player.wingsT > 0 ? 2 : 1;
       } else {
         player.coyote = Math.max(0, player.coyote - dt);
@@ -1755,7 +1868,7 @@
           player.vy = 0;
           player.grounded = true;
           if (s.ref && s.ref.t === 'F' && s.ref.fallT === 0 && !s.ref.falling) {
-            s.ref.fallT = 0.42;
+            s.ref.fallT = d.crumbleTime;
             sfx.crumble();
           }
         } else if (player.vy < 0) {
@@ -1855,18 +1968,18 @@
       if (overlap(player, m)) {
         score += 500;
         if (m.kind === 'wings') {
-          player.wingsT = 12;
+          player.wingsT = d.wingsDur;
           player.jumpsLeft = 2;
           sfx.power();
           spawnParticles(m.x + 6, m.y + 6, '#bae6fd', 12);
           spawnPopup(m.x + 6, m.y - 6, 'NHẢY KÉP!', '#7dd3fc');
         } else if (m.kind === 'speed') {
-          player.speedT = 9;
+          player.speedT = d.speedDur;
           sfx.power();
           spawnParticles(m.x + 6, m.y + 6, '#fef08a', 12);
           spawnPopup(m.x + 6, m.y - 6, 'TỐC ĐỘ!', '#facc15');
         } else if (m.kind === 'freeze') {
-          exam.freezeT = 5;
+          exam.freezeT = d.freezeDur;
           sfx.freeze();
           spawnParticles(exam.x + 17, exam.y - 20, '#38bdf8', 14);
           spawnPopup(m.x + 6, m.y - 6, 'ĐÓNG BĂNG 0Đ!', '#67e8f9');
@@ -1929,7 +2042,7 @@
         if (e.y > GROUND_Y - e.h) { e.y = GROUND_Y - e.h; e.vy = 0; }
         e.throwCd -= dt * enemySlow;
         if (e.throwCd <= 0 && Math.abs(e.x - player.x) < 235) {
-          e.throwCd = 1.45;
+          e.throwCd = d.hammerCd;
           sfx.hammer();
           hammers.push({ x: e.x + 7, y: e.y, vx: player.x < e.x ? -82 : 82, vy: -230, rot: 0 });
         }
@@ -2029,7 +2142,7 @@
         bubbles.push({ x: p.tx * TILE + 12 + Math.random() * 8, y: GROUND_Y - p.h * TILE, vy: -26 - Math.random() * 14, r: 2 });
       }
       if (!p.piranha) continue;
-      const fh = Math.max(0, Math.sin(frame * 0.045 + p.tx) * 15);
+      const fh = Math.max(0, Math.sin(frame * d.piranhaSpeed + p.tx) * 15);
       if (fh > 5) {
         const box = { x: p.tx * TILE + 10, y: GROUND_Y - p.h * TILE - fh, w: 12, h: fh };
         if (overlap(player, box)) {
@@ -2041,7 +2154,7 @@
 
     // Thanh lửa xoay
     for (const fb of cur.firebars) {
-      fb.angle += fb.speed * enemySlow * dt;
+      fb.angle += fb.speed * d.firebarSpeedMult * enemySlow * dt;
       for (let i = 1; i <= fb.balls; i++) {
         const fx = fb.x + Math.cos(fb.angle) * (i * 8);
         const fy = fb.y + Math.sin(fb.angle) * (i * 8);
@@ -2054,7 +2167,7 @@
 
     // Quả cầu lửa dung nham (Podoboo)
     for (const pod of podoboos) {
-      const s = Math.sin(frame * 0.045 + pod.phase);
+      const s = Math.sin(frame * d.podobooSpeed + pod.phase);
       if (s > 0) {
         const py = GROUND_Y + 8 - s * 108;
         if (overlap(player, { x: pod.x + 2, y: py, w: 10, h: 12 })) {
@@ -2069,9 +2182,9 @@
       for (const b of bloopers) {
         b.cd -= dt * enemySlow;
         if (b.cd <= 0) {
-          b.cd = 1.0 + Math.random() * 0.6;
-          b.vx = player.x < b.x ? -52 : 52;
-          b.vy = -56;
+          b.cd = (difficulty === 'easy' ? 1.45 : 1.0) + Math.random() * 0.6;
+          b.vx = (player.x < b.x ? -52 : 52) * d.enemySpeedMult;
+          b.vy = -56 * d.enemySpeedMult;
         }
         b.vx *= 0.96;
         b.vy = Math.min(34, b.vy + 76 * dt);
@@ -2100,18 +2213,18 @@
         if (graceTimer <= 0) {
           const dx = (player.x + player.w * 0.5) - (exam.x + exam.w * 0.5);
           if (dx >= -6) {
-            const catchup = dx > 155 ? 1.48 : 1.0;
+            const catchup = dx > 155 ? d.examCatchup : 1.0;
             exam.x += exam.speed * catchup * dt;
           } else {
             exam.x -= exam.speed * 0.92 * dt;
           }
-          if (exam.x < camX - 115) exam.x = camX - 115;
+          if (exam.x < camX - d.examMinBehind) exam.x = camX - d.examMinBehind;
 
           const minExamY = inWaterZone ? (WATER_TOP_Y + 42) : 58;
           const targetY = Math.max(minExamY, Math.min(GROUND_Y, player.y + player.h + 10));
           exam.y += (targetY - exam.y) * Math.min(1, dt * 4.8);
 
-          if (levelIdx >= 1) {
+          if (d.examShootsInk && levelIdx >= 1) {
             exam.shotCd -= dt;
             if (exam.shotCd <= 0 && Math.abs(dx) < 210 && Math.abs(dx) > 48) {
               exam.shotCd = levelIdx === 4 ? 2.6 : 3.5;
@@ -4038,10 +4151,11 @@
     }
 
     // Ống cống 16-bit 5 dải bóng trụ sắc nét & Hoa ăn thịt
+    const dDraw = getDiff();
     for (const p of cur.pipes) {
       const px = p.tx * TILE, ph = p.h * TILE, py = GROUND_Y - ph;
       if (p.piranha) {
-        const fh = Math.max(0, Math.sin(frame * 0.045 + p.tx) * 15);
+        const fh = Math.max(0, Math.sin(frame * dDraw.piranhaSpeed + p.tx) * 15);
         if (fh > 2) {
           ctx.fillStyle = '#064e3b'; ctx.fillRect(px + 12, py - fh + 6, 8, fh);
           ctx.fillStyle = '#16a34a'; ctx.fillRect(px + 13, py - fh + 6, 6, fh);
@@ -4177,7 +4291,7 @@
 
     // Quả cầu lửa dung nham
     for (const pod of podoboos) {
-      const s = Math.sin(frame * 0.045 + pod.phase);
+      const s = Math.sin(frame * dDraw.podobooSpeed + pod.phase);
       if (s > 0) {
         const py = Math.round(GROUND_Y + 8 - s * 108);
         ctx.fillStyle = '#1a0404'; ctx.fillRect(pod.x + 1, py - 1, 12, 14);
@@ -4275,6 +4389,7 @@
   window.onload = () => {
     buildTileAtlas();
     renderRoleIcons();
+    lives = getDiff().lives;
     loadLevel(0);
     setOverlay('title');
     syncTouchControls();
